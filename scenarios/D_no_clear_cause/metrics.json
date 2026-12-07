@@ -1,0 +1,3750 @@
+{
+ "api-gateway": {
+  "cpu_percent": [
+   {
+    "id": "M-api-gateway-cpu_percent-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 37.11
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 35.51
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 35.19
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 32.48
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 32.33
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 38.38
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 32.48
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 40.64
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 29.93
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 38.29
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 37.43
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 38.95
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 38.53
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 39.31
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 34.44
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 30.38
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 38.42
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 37.17
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 38.11
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 34.44
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 39.56
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 35.57
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 32.87
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 43.59
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 34.9
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 34.38
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 33.47
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 33.56
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 34.16
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 37.15
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 31.68
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 31.27
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 30.33
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 38.26
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 38.3
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 27.46
+   },
+   {
+    "id": "M-api-gateway-cpu_percent-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 44.35
+   }
+  ],
+  "memory_percent": [
+   {
+    "id": "M-api-gateway-memory_percent-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 52.07
+   },
+   {
+    "id": "M-api-gateway-memory_percent-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 53.29
+   },
+   {
+    "id": "M-api-gateway-memory_percent-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 56.13
+   },
+   {
+    "id": "M-api-gateway-memory_percent-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 49.64
+   },
+   {
+    "id": "M-api-gateway-memory_percent-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 53.83
+   },
+   {
+    "id": "M-api-gateway-memory_percent-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 55.38
+   },
+   {
+    "id": "M-api-gateway-memory_percent-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 56.46
+   },
+   {
+    "id": "M-api-gateway-memory_percent-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 52.49
+   },
+   {
+    "id": "M-api-gateway-memory_percent-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 58.8
+   },
+   {
+    "id": "M-api-gateway-memory_percent-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 53.38
+   },
+   {
+    "id": "M-api-gateway-memory_percent-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 55.8
+   },
+   {
+    "id": "M-api-gateway-memory_percent-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 54.04
+   },
+   {
+    "id": "M-api-gateway-memory_percent-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 57.31
+   },
+   {
+    "id": "M-api-gateway-memory_percent-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 52.12
+   },
+   {
+    "id": "M-api-gateway-memory_percent-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 57.46
+   },
+   {
+    "id": "M-api-gateway-memory_percent-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 59.58
+   },
+   {
+    "id": "M-api-gateway-memory_percent-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 57.58
+   },
+   {
+    "id": "M-api-gateway-memory_percent-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 51.98
+   },
+   {
+    "id": "M-api-gateway-memory_percent-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 51.99
+   },
+   {
+    "id": "M-api-gateway-memory_percent-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 54.04
+   },
+   {
+    "id": "M-api-gateway-memory_percent-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 56.94
+   },
+   {
+    "id": "M-api-gateway-memory_percent-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 56.08
+   },
+   {
+    "id": "M-api-gateway-memory_percent-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 53.58
+   },
+   {
+    "id": "M-api-gateway-memory_percent-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 53.85
+   },
+   {
+    "id": "M-api-gateway-memory_percent-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 55.82
+   },
+   {
+    "id": "M-api-gateway-memory_percent-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 57.68
+   },
+   {
+    "id": "M-api-gateway-memory_percent-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 58.88
+   },
+   {
+    "id": "M-api-gateway-memory_percent-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 54.54
+   },
+   {
+    "id": "M-api-gateway-memory_percent-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 50.22
+   },
+   {
+    "id": "M-api-gateway-memory_percent-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 50.85
+   },
+   {
+    "id": "M-api-gateway-memory_percent-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 59.43
+   },
+   {
+    "id": "M-api-gateway-memory_percent-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 57.28
+   },
+   {
+    "id": "M-api-gateway-memory_percent-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 54.56
+   },
+   {
+    "id": "M-api-gateway-memory_percent-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 57.77
+   },
+   {
+    "id": "M-api-gateway-memory_percent-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 57.09
+   },
+   {
+    "id": "M-api-gateway-memory_percent-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 52.72
+   },
+   {
+    "id": "M-api-gateway-memory_percent-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 59.28
+   }
+  ],
+  "error_rate": [
+   {
+    "id": "M-api-gateway-error_rate-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 0.49
+   },
+   {
+    "id": "M-api-gateway-error_rate-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 0.34
+   },
+   {
+    "id": "M-api-gateway-error_rate-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 0.35
+   },
+   {
+    "id": "M-api-gateway-error_rate-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 0.3
+   },
+   {
+    "id": "M-api-gateway-error_rate-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 0.8
+   },
+   {
+    "id": "M-api-gateway-error_rate-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 0.33
+   },
+   {
+    "id": "M-api-gateway-error_rate-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 0.49
+   },
+   {
+    "id": "M-api-gateway-error_rate-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 0.41
+   },
+   {
+    "id": "M-api-gateway-error_rate-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 0.3
+   },
+   {
+    "id": "M-api-gateway-error_rate-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 0.4
+   },
+   {
+    "id": "M-api-gateway-error_rate-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 0.37
+   },
+   {
+    "id": "M-api-gateway-error_rate-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 0.35
+   },
+   {
+    "id": "M-api-gateway-error_rate-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 0.52
+   },
+   {
+    "id": "M-api-gateway-error_rate-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 0.45
+   },
+   {
+    "id": "M-api-gateway-error_rate-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 0.36
+   },
+   {
+    "id": "M-api-gateway-error_rate-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 0.45
+   },
+   {
+    "id": "M-api-gateway-error_rate-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 0.23
+   },
+   {
+    "id": "M-api-gateway-error_rate-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 0.47
+   },
+   {
+    "id": "M-api-gateway-error_rate-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 0.28
+   },
+   {
+    "id": "M-api-gateway-error_rate-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 0.31
+   },
+   {
+    "id": "M-api-gateway-error_rate-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 0.54
+   },
+   {
+    "id": "M-api-gateway-error_rate-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 0.39
+   },
+   {
+    "id": "M-api-gateway-error_rate-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 0.25
+   },
+   {
+    "id": "M-api-gateway-error_rate-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 0.35
+   },
+   {
+    "id": "M-api-gateway-error_rate-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 0.71
+   },
+   {
+    "id": "M-api-gateway-error_rate-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 0.74
+   },
+   {
+    "id": "M-api-gateway-error_rate-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 0.42
+   },
+   {
+    "id": "M-api-gateway-error_rate-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 0.08
+   },
+   {
+    "id": "M-api-gateway-error_rate-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 0.32
+   },
+   {
+    "id": "M-api-gateway-error_rate-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 0.3
+   },
+   {
+    "id": "M-api-gateway-error_rate-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 0.49
+   },
+   {
+    "id": "M-api-gateway-error_rate-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 0.48
+   },
+   {
+    "id": "M-api-gateway-error_rate-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 0.12
+   },
+   {
+    "id": "M-api-gateway-error_rate-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 0.48
+   },
+   {
+    "id": "M-api-gateway-error_rate-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 0.51
+   },
+   {
+    "id": "M-api-gateway-error_rate-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 0.47
+   },
+   {
+    "id": "M-api-gateway-error_rate-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 0.43
+   }
+  ],
+  "latency_p99_ms": [
+   {
+    "id": "M-api-gateway-latency_p99_ms-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 178.92
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 156.55
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 171.49
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 172.57
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 183.94
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 177.95
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 182.18
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 181.28
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 160.41
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 197.48
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 188.97
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 181.95
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 136.26
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 186.78
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 178.79
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 200.24
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 207.82
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 147.79
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 204.5
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 169.64
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 196.54
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 171.53
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 219.31
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 156.84
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 188.57
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 171.05
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 165.22
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 170.97
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 166.11
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 168.17
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 163.49
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 233.34
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 146.27
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 161.95
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 160.91
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 196.52
+   },
+   {
+    "id": "M-api-gateway-latency_p99_ms-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 216.0
+   }
+  ],
+  "request_rate": [
+   {
+    "id": "M-api-gateway-request_rate-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 232.86
+   },
+   {
+    "id": "M-api-gateway-request_rate-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 201.18
+   },
+   {
+    "id": "M-api-gateway-request_rate-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 222.55
+   },
+   {
+    "id": "M-api-gateway-request_rate-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 227.3
+   },
+   {
+    "id": "M-api-gateway-request_rate-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 224.08
+   },
+   {
+    "id": "M-api-gateway-request_rate-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 224.2
+   },
+   {
+    "id": "M-api-gateway-request_rate-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 218.47
+   },
+   {
+    "id": "M-api-gateway-request_rate-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 221.14
+   },
+   {
+    "id": "M-api-gateway-request_rate-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 240.62
+   },
+   {
+    "id": "M-api-gateway-request_rate-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 218.21
+   },
+   {
+    "id": "M-api-gateway-request_rate-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 213.39
+   },
+   {
+    "id": "M-api-gateway-request_rate-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 220.86
+   },
+   {
+    "id": "M-api-gateway-request_rate-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 195.78
+   },
+   {
+    "id": "M-api-gateway-request_rate-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 220.66
+   },
+   {
+    "id": "M-api-gateway-request_rate-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 217.48
+   },
+   {
+    "id": "M-api-gateway-request_rate-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 220.67
+   },
+   {
+    "id": "M-api-gateway-request_rate-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 197.16
+   },
+   {
+    "id": "M-api-gateway-request_rate-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 225.16
+   },
+   {
+    "id": "M-api-gateway-request_rate-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 204.3
+   },
+   {
+    "id": "M-api-gateway-request_rate-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 219.77
+   },
+   {
+    "id": "M-api-gateway-request_rate-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 203.83
+   },
+   {
+    "id": "M-api-gateway-request_rate-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 223.41
+   },
+   {
+    "id": "M-api-gateway-request_rate-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 201.57
+   },
+   {
+    "id": "M-api-gateway-request_rate-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 241.98
+   },
+   {
+    "id": "M-api-gateway-request_rate-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 233.8
+   },
+   {
+    "id": "M-api-gateway-request_rate-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 250.13
+   },
+   {
+    "id": "M-api-gateway-request_rate-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 227.48
+   },
+   {
+    "id": "M-api-gateway-request_rate-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 242.31
+   },
+   {
+    "id": "M-api-gateway-request_rate-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 213.64
+   },
+   {
+    "id": "M-api-gateway-request_rate-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 197.43
+   },
+   {
+    "id": "M-api-gateway-request_rate-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 196.05
+   },
+   {
+    "id": "M-api-gateway-request_rate-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 199.98
+   },
+   {
+    "id": "M-api-gateway-request_rate-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 214.02
+   },
+   {
+    "id": "M-api-gateway-request_rate-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 220.37
+   },
+   {
+    "id": "M-api-gateway-request_rate-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 209.74
+   },
+   {
+    "id": "M-api-gateway-request_rate-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 199.61
+   },
+   {
+    "id": "M-api-gateway-request_rate-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 227.49
+   }
+  ]
+ },
+ "checkout": {
+  "cpu_percent": [
+   {
+    "id": "M-checkout-cpu_percent-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 39.04
+   },
+   {
+    "id": "M-checkout-cpu_percent-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 33.43
+   },
+   {
+    "id": "M-checkout-cpu_percent-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 39.16
+   },
+   {
+    "id": "M-checkout-cpu_percent-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 34.41
+   },
+   {
+    "id": "M-checkout-cpu_percent-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 36.59
+   },
+   {
+    "id": "M-checkout-cpu_percent-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 30.05
+   },
+   {
+    "id": "M-checkout-cpu_percent-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 32.5
+   },
+   {
+    "id": "M-checkout-cpu_percent-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 38.86
+   },
+   {
+    "id": "M-checkout-cpu_percent-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 39.13
+   },
+   {
+    "id": "M-checkout-cpu_percent-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 38.3
+   },
+   {
+    "id": "M-checkout-cpu_percent-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 42.83
+   },
+   {
+    "id": "M-checkout-cpu_percent-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 40.29
+   },
+   {
+    "id": "M-checkout-cpu_percent-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 38.76
+   },
+   {
+    "id": "M-checkout-cpu_percent-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 32.16
+   },
+   {
+    "id": "M-checkout-cpu_percent-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 34.01
+   },
+   {
+    "id": "M-checkout-cpu_percent-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 34.36
+   },
+   {
+    "id": "M-checkout-cpu_percent-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 26.83
+   },
+   {
+    "id": "M-checkout-cpu_percent-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 31.53
+   },
+   {
+    "id": "M-checkout-cpu_percent-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 31.75
+   },
+   {
+    "id": "M-checkout-cpu_percent-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 42.02
+   },
+   {
+    "id": "M-checkout-cpu_percent-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 38.85
+   },
+   {
+    "id": "M-checkout-cpu_percent-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 28.95
+   },
+   {
+    "id": "M-checkout-cpu_percent-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 39.68
+   },
+   {
+    "id": "M-checkout-cpu_percent-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 37.16
+   },
+   {
+    "id": "M-checkout-cpu_percent-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 38.29
+   },
+   {
+    "id": "M-checkout-cpu_percent-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 37.43
+   },
+   {
+    "id": "M-checkout-cpu_percent-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 32.23
+   },
+   {
+    "id": "M-checkout-cpu_percent-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 30.93
+   },
+   {
+    "id": "M-checkout-cpu_percent-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 31.86
+   },
+   {
+    "id": "M-checkout-cpu_percent-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 37.39
+   },
+   {
+    "id": "M-checkout-cpu_percent-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 36.47
+   },
+   {
+    "id": "M-checkout-cpu_percent-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 34.01
+   },
+   {
+    "id": "M-checkout-cpu_percent-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 37.22
+   },
+   {
+    "id": "M-checkout-cpu_percent-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 39.01
+   },
+   {
+    "id": "M-checkout-cpu_percent-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 30.14
+   },
+   {
+    "id": "M-checkout-cpu_percent-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 34.48
+   },
+   {
+    "id": "M-checkout-cpu_percent-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 33.31
+   }
+  ],
+  "memory_percent": [
+   {
+    "id": "M-checkout-memory_percent-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 50.04
+   },
+   {
+    "id": "M-checkout-memory_percent-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 52.79
+   },
+   {
+    "id": "M-checkout-memory_percent-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 54.21
+   },
+   {
+    "id": "M-checkout-memory_percent-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 56.4
+   },
+   {
+    "id": "M-checkout-memory_percent-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 52.91
+   },
+   {
+    "id": "M-checkout-memory_percent-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 52.09
+   },
+   {
+    "id": "M-checkout-memory_percent-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 55.11
+   },
+   {
+    "id": "M-checkout-memory_percent-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 53.17
+   },
+   {
+    "id": "M-checkout-memory_percent-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 54.92
+   },
+   {
+    "id": "M-checkout-memory_percent-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 50.67
+   },
+   {
+    "id": "M-checkout-memory_percent-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 50.54
+   },
+   {
+    "id": "M-checkout-memory_percent-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 57.08
+   },
+   {
+    "id": "M-checkout-memory_percent-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 53.29
+   },
+   {
+    "id": "M-checkout-memory_percent-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 53.26
+   },
+   {
+    "id": "M-checkout-memory_percent-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 55.79
+   },
+   {
+    "id": "M-checkout-memory_percent-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 51.88
+   },
+   {
+    "id": "M-checkout-memory_percent-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 57.74
+   },
+   {
+    "id": "M-checkout-memory_percent-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 56.81
+   },
+   {
+    "id": "M-checkout-memory_percent-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 58.46
+   },
+   {
+    "id": "M-checkout-memory_percent-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 51.85
+   },
+   {
+    "id": "M-checkout-memory_percent-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 55.77
+   },
+   {
+    "id": "M-checkout-memory_percent-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 53.53
+   },
+   {
+    "id": "M-checkout-memory_percent-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 55.77
+   },
+   {
+    "id": "M-checkout-memory_percent-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 57.61
+   },
+   {
+    "id": "M-checkout-memory_percent-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 55.01
+   },
+   {
+    "id": "M-checkout-memory_percent-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 55.52
+   },
+   {
+    "id": "M-checkout-memory_percent-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 58.47
+   },
+   {
+    "id": "M-checkout-memory_percent-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 55.84
+   },
+   {
+    "id": "M-checkout-memory_percent-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 54.36
+   },
+   {
+    "id": "M-checkout-memory_percent-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 56.74
+   },
+   {
+    "id": "M-checkout-memory_percent-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 53.41
+   },
+   {
+    "id": "M-checkout-memory_percent-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 54.24
+   },
+   {
+    "id": "M-checkout-memory_percent-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 55.3
+   },
+   {
+    "id": "M-checkout-memory_percent-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 56.48
+   },
+   {
+    "id": "M-checkout-memory_percent-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 57.82
+   },
+   {
+    "id": "M-checkout-memory_percent-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 55.93
+   },
+   {
+    "id": "M-checkout-memory_percent-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 59.15
+   }
+  ],
+  "error_rate": [
+   {
+    "id": "M-checkout-error_rate-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 0.5
+   },
+   {
+    "id": "M-checkout-error_rate-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 0.49
+   },
+   {
+    "id": "M-checkout-error_rate-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 0.53
+   },
+   {
+    "id": "M-checkout-error_rate-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 0.31
+   },
+   {
+    "id": "M-checkout-error_rate-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 0.43
+   },
+   {
+    "id": "M-checkout-error_rate-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 0.53
+   },
+   {
+    "id": "M-checkout-error_rate-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 0.43
+   },
+   {
+    "id": "M-checkout-error_rate-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 0.52
+   },
+   {
+    "id": "M-checkout-error_rate-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 0.53
+   },
+   {
+    "id": "M-checkout-error_rate-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 0.47
+   },
+   {
+    "id": "M-checkout-error_rate-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 0.45
+   },
+   {
+    "id": "M-checkout-error_rate-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 0.13
+   },
+   {
+    "id": "M-checkout-error_rate-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 0.29
+   },
+   {
+    "id": "M-checkout-error_rate-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 0.49
+   },
+   {
+    "id": "M-checkout-error_rate-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 0.43
+   },
+   {
+    "id": "M-checkout-error_rate-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 0.34
+   },
+   {
+    "id": "M-checkout-error_rate-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 0.24
+   },
+   {
+    "id": "M-checkout-error_rate-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 0.59
+   },
+   {
+    "id": "M-checkout-error_rate-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 0.1
+   },
+   {
+    "id": "M-checkout-error_rate-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 0.22
+   },
+   {
+    "id": "M-checkout-error_rate-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 0.47
+   },
+   {
+    "id": "M-checkout-error_rate-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 0.41
+   },
+   {
+    "id": "M-checkout-error_rate-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 0.51
+   },
+   {
+    "id": "M-checkout-error_rate-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 0.5
+   },
+   {
+    "id": "M-checkout-error_rate-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 0.46
+   },
+   {
+    "id": "M-checkout-error_rate-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 0.32
+   },
+   {
+    "id": "M-checkout-error_rate-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 0.17
+   },
+   {
+    "id": "M-checkout-error_rate-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 0.42
+   },
+   {
+    "id": "M-checkout-error_rate-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 0.41
+   },
+   {
+    "id": "M-checkout-error_rate-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 0.31
+   },
+   {
+    "id": "M-checkout-error_rate-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 0.28
+   },
+   {
+    "id": "M-checkout-error_rate-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 0.31
+   },
+   {
+    "id": "M-checkout-error_rate-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 0.22
+   },
+   {
+    "id": "M-checkout-error_rate-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 0.11
+   },
+   {
+    "id": "M-checkout-error_rate-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 0.54
+   },
+   {
+    "id": "M-checkout-error_rate-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 0.31
+   },
+   {
+    "id": "M-checkout-error_rate-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 0.53
+   }
+  ],
+  "latency_p99_ms": [
+   {
+    "id": "M-checkout-latency_p99_ms-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 194.46
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 170.77
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 178.68
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 180.72
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 168.83
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 159.78
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 140.9
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 173.12
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 155.2
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 183.74
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 180.84
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 189.21
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 217.19
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 212.6
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 201.05
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 176.59
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 175.72
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 203.49
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 196.46
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 197.01
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 190.29
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 153.9
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 168.98
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 183.99
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 195.12
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 180.83
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 166.62
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 194.22
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 146.23
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 189.84
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 199.46
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 197.33
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 165.1
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 180.71
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 188.98
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 176.13
+   },
+   {
+    "id": "M-checkout-latency_p99_ms-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 164.8
+   }
+  ],
+  "request_rate": [
+   {
+    "id": "M-checkout-request_rate-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 199.87
+   },
+   {
+    "id": "M-checkout-request_rate-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 210.81
+   },
+   {
+    "id": "M-checkout-request_rate-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 217.9
+   },
+   {
+    "id": "M-checkout-request_rate-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 222.03
+   },
+   {
+    "id": "M-checkout-request_rate-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 218.32
+   },
+   {
+    "id": "M-checkout-request_rate-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 212.51
+   },
+   {
+    "id": "M-checkout-request_rate-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 225.95
+   },
+   {
+    "id": "M-checkout-request_rate-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 243.46
+   },
+   {
+    "id": "M-checkout-request_rate-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 228.88
+   },
+   {
+    "id": "M-checkout-request_rate-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 222.0
+   },
+   {
+    "id": "M-checkout-request_rate-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 206.46
+   },
+   {
+    "id": "M-checkout-request_rate-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 232.51
+   },
+   {
+    "id": "M-checkout-request_rate-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 230.34
+   },
+   {
+    "id": "M-checkout-request_rate-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 236.0
+   },
+   {
+    "id": "M-checkout-request_rate-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 224.5
+   },
+   {
+    "id": "M-checkout-request_rate-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 204.42
+   },
+   {
+    "id": "M-checkout-request_rate-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 205.59
+   },
+   {
+    "id": "M-checkout-request_rate-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 219.2
+   },
+   {
+    "id": "M-checkout-request_rate-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 207.78
+   },
+   {
+    "id": "M-checkout-request_rate-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 258.11
+   },
+   {
+    "id": "M-checkout-request_rate-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 225.77
+   },
+   {
+    "id": "M-checkout-request_rate-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 231.48
+   },
+   {
+    "id": "M-checkout-request_rate-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 233.03
+   },
+   {
+    "id": "M-checkout-request_rate-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 222.39
+   },
+   {
+    "id": "M-checkout-request_rate-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 241.68
+   },
+   {
+    "id": "M-checkout-request_rate-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 204.47
+   },
+   {
+    "id": "M-checkout-request_rate-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 232.08
+   },
+   {
+    "id": "M-checkout-request_rate-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 211.99
+   },
+   {
+    "id": "M-checkout-request_rate-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 201.54
+   },
+   {
+    "id": "M-checkout-request_rate-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 218.35
+   },
+   {
+    "id": "M-checkout-request_rate-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 226.58
+   },
+   {
+    "id": "M-checkout-request_rate-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 227.47
+   },
+   {
+    "id": "M-checkout-request_rate-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 240.24
+   },
+   {
+    "id": "M-checkout-request_rate-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 211.71
+   },
+   {
+    "id": "M-checkout-request_rate-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 207.82
+   },
+   {
+    "id": "M-checkout-request_rate-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 220.38
+   },
+   {
+    "id": "M-checkout-request_rate-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 193.84
+   }
+  ]
+ },
+ "payments": {
+  "cpu_percent": [
+   {
+    "id": "M-payments-cpu_percent-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 34.21
+   },
+   {
+    "id": "M-payments-cpu_percent-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 35.95
+   },
+   {
+    "id": "M-payments-cpu_percent-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 35.23
+   },
+   {
+    "id": "M-payments-cpu_percent-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 36.3
+   },
+   {
+    "id": "M-payments-cpu_percent-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 34.3
+   },
+   {
+    "id": "M-payments-cpu_percent-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 34.93
+   },
+   {
+    "id": "M-payments-cpu_percent-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 36.03
+   },
+   {
+    "id": "M-payments-cpu_percent-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 37.74
+   },
+   {
+    "id": "M-payments-cpu_percent-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 35.09
+   },
+   {
+    "id": "M-payments-cpu_percent-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 37.71
+   },
+   {
+    "id": "M-payments-cpu_percent-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 43.58
+   },
+   {
+    "id": "M-payments-cpu_percent-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 30.83
+   },
+   {
+    "id": "M-payments-cpu_percent-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 21.61
+   },
+   {
+    "id": "M-payments-cpu_percent-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 30.11
+   },
+   {
+    "id": "M-payments-cpu_percent-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 35.82
+   },
+   {
+    "id": "M-payments-cpu_percent-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 30.06
+   },
+   {
+    "id": "M-payments-cpu_percent-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 38.56
+   },
+   {
+    "id": "M-payments-cpu_percent-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 32.15
+   },
+   {
+    "id": "M-payments-cpu_percent-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 41.36
+   },
+   {
+    "id": "M-payments-cpu_percent-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 33.16
+   },
+   {
+    "id": "M-payments-cpu_percent-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 33.29
+   },
+   {
+    "id": "M-payments-cpu_percent-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 33.02
+   },
+   {
+    "id": "M-payments-cpu_percent-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 35.54
+   },
+   {
+    "id": "M-payments-cpu_percent-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 46.8
+   },
+   {
+    "id": "M-payments-cpu_percent-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 33.16
+   },
+   {
+    "id": "M-payments-cpu_percent-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 36.02
+   },
+   {
+    "id": "M-payments-cpu_percent-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 35.48
+   },
+   {
+    "id": "M-payments-cpu_percent-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 30.06
+   },
+   {
+    "id": "M-payments-cpu_percent-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 36.94
+   },
+   {
+    "id": "M-payments-cpu_percent-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 31.39
+   },
+   {
+    "id": "M-payments-cpu_percent-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 38.1
+   },
+   {
+    "id": "M-payments-cpu_percent-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 31.55
+   },
+   {
+    "id": "M-payments-cpu_percent-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 31.51
+   },
+   {
+    "id": "M-payments-cpu_percent-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 32.2
+   },
+   {
+    "id": "M-payments-cpu_percent-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 34.13
+   },
+   {
+    "id": "M-payments-cpu_percent-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 38.43
+   },
+   {
+    "id": "M-payments-cpu_percent-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 26.86
+   }
+  ],
+  "memory_percent": [
+   {
+    "id": "M-payments-memory_percent-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 57.6
+   },
+   {
+    "id": "M-payments-memory_percent-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 59.47
+   },
+   {
+    "id": "M-payments-memory_percent-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 58.88
+   },
+   {
+    "id": "M-payments-memory_percent-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 54.88
+   },
+   {
+    "id": "M-payments-memory_percent-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 47.03
+   },
+   {
+    "id": "M-payments-memory_percent-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 56.05
+   },
+   {
+    "id": "M-payments-memory_percent-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 54.7
+   },
+   {
+    "id": "M-payments-memory_percent-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 54.73
+   },
+   {
+    "id": "M-payments-memory_percent-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 55.98
+   },
+   {
+    "id": "M-payments-memory_percent-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 58.34
+   },
+   {
+    "id": "M-payments-memory_percent-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 54.51
+   },
+   {
+    "id": "M-payments-memory_percent-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 56.5
+   },
+   {
+    "id": "M-payments-memory_percent-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 50.99
+   },
+   {
+    "id": "M-payments-memory_percent-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 55.16
+   },
+   {
+    "id": "M-payments-memory_percent-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 53.61
+   },
+   {
+    "id": "M-payments-memory_percent-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 57.24
+   },
+   {
+    "id": "M-payments-memory_percent-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 58.43
+   },
+   {
+    "id": "M-payments-memory_percent-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 49.92
+   },
+   {
+    "id": "M-payments-memory_percent-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 50.53
+   },
+   {
+    "id": "M-payments-memory_percent-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 58.79
+   },
+   {
+    "id": "M-payments-memory_percent-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 53.66
+   },
+   {
+    "id": "M-payments-memory_percent-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 60.55
+   },
+   {
+    "id": "M-payments-memory_percent-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 56.11
+   },
+   {
+    "id": "M-payments-memory_percent-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 49.84
+   },
+   {
+    "id": "M-payments-memory_percent-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 53.87
+   },
+   {
+    "id": "M-payments-memory_percent-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 52.5
+   },
+   {
+    "id": "M-payments-memory_percent-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 55.29
+   },
+   {
+    "id": "M-payments-memory_percent-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 53.15
+   },
+   {
+    "id": "M-payments-memory_percent-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 54.0
+   },
+   {
+    "id": "M-payments-memory_percent-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 53.24
+   },
+   {
+    "id": "M-payments-memory_percent-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 51.83
+   },
+   {
+    "id": "M-payments-memory_percent-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 57.92
+   },
+   {
+    "id": "M-payments-memory_percent-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 53.41
+   },
+   {
+    "id": "M-payments-memory_percent-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 55.85
+   },
+   {
+    "id": "M-payments-memory_percent-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 52.05
+   },
+   {
+    "id": "M-payments-memory_percent-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 52.61
+   },
+   {
+    "id": "M-payments-memory_percent-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 54.34
+   }
+  ],
+  "error_rate": [
+   {
+    "id": "M-payments-error_rate-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 0.55
+   },
+   {
+    "id": "M-payments-error_rate-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 0.59
+   },
+   {
+    "id": "M-payments-error_rate-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 0.33
+   },
+   {
+    "id": "M-payments-error_rate-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 0.5
+   },
+   {
+    "id": "M-payments-error_rate-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 0.67
+   },
+   {
+    "id": "M-payments-error_rate-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 0.55
+   },
+   {
+    "id": "M-payments-error_rate-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 0.26
+   },
+   {
+    "id": "M-payments-error_rate-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 0.55
+   },
+   {
+    "id": "M-payments-error_rate-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 0.37
+   },
+   {
+    "id": "M-payments-error_rate-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 0.57
+   },
+   {
+    "id": "M-payments-error_rate-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 0.48
+   },
+   {
+    "id": "M-payments-error_rate-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 0.43
+   },
+   {
+    "id": "M-payments-error_rate-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 0.74
+   },
+   {
+    "id": "M-payments-error_rate-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 0.23
+   },
+   {
+    "id": "M-payments-error_rate-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 0.16
+   },
+   {
+    "id": "M-payments-error_rate-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 0.37
+   },
+   {
+    "id": "M-payments-error_rate-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 0.2
+   },
+   {
+    "id": "M-payments-error_rate-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 0.21
+   },
+   {
+    "id": "M-payments-error_rate-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 0.17
+   },
+   {
+    "id": "M-payments-error_rate-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 0.62
+   },
+   {
+    "id": "M-payments-error_rate-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 0.16
+   },
+   {
+    "id": "M-payments-error_rate-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 0.2
+   },
+   {
+    "id": "M-payments-error_rate-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 0.75
+   },
+   {
+    "id": "M-payments-error_rate-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 0.5
+   },
+   {
+    "id": "M-payments-error_rate-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 0.41
+   },
+   {
+    "id": "M-payments-error_rate-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 0.39
+   },
+   {
+    "id": "M-payments-error_rate-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 0.44
+   },
+   {
+    "id": "M-payments-error_rate-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 0.34
+   },
+   {
+    "id": "M-payments-error_rate-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 0.3
+   },
+   {
+    "id": "M-payments-error_rate-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 0.69
+   },
+   {
+    "id": "M-payments-error_rate-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 0.54
+   },
+   {
+    "id": "M-payments-error_rate-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 0.69
+   },
+   {
+    "id": "M-payments-error_rate-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 0.42
+   },
+   {
+    "id": "M-payments-error_rate-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 0.64
+   },
+   {
+    "id": "M-payments-error_rate-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 0.59
+   },
+   {
+    "id": "M-payments-error_rate-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 0.01
+   },
+   {
+    "id": "M-payments-error_rate-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 0.33
+   }
+  ],
+  "latency_p99_ms": [
+   {
+    "id": "M-payments-latency_p99_ms-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 186.04
+   },
+   {
+    "id": "M-payments-latency_p99_ms-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 207.54
+   },
+   {
+    "id": "M-payments-latency_p99_ms-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 167.35
+   },
+   {
+    "id": "M-payments-latency_p99_ms-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 175.85
+   },
+   {
+    "id": "M-payments-latency_p99_ms-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 158.82
+   },
+   {
+    "id": "M-payments-latency_p99_ms-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 191.36
+   },
+   {
+    "id": "M-payments-latency_p99_ms-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 195.59
+   },
+   {
+    "id": "M-payments-latency_p99_ms-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 197.14
+   },
+   {
+    "id": "M-payments-latency_p99_ms-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 195.81
+   },
+   {
+    "id": "M-payments-latency_p99_ms-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 168.34
+   },
+   {
+    "id": "M-payments-latency_p99_ms-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 188.73
+   },
+   {
+    "id": "M-payments-latency_p99_ms-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 166.87
+   },
+   {
+    "id": "M-payments-latency_p99_ms-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 173.54
+   },
+   {
+    "id": "M-payments-latency_p99_ms-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 197.7
+   },
+   {
+    "id": "M-payments-latency_p99_ms-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 174.91
+   },
+   {
+    "id": "M-payments-latency_p99_ms-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 191.87
+   },
+   {
+    "id": "M-payments-latency_p99_ms-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 196.55
+   },
+   {
+    "id": "M-payments-latency_p99_ms-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 192.1
+   },
+   {
+    "id": "M-payments-latency_p99_ms-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 174.08
+   },
+   {
+    "id": "M-payments-latency_p99_ms-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 180.17
+   },
+   {
+    "id": "M-payments-latency_p99_ms-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 218.26
+   },
+   {
+    "id": "M-payments-latency_p99_ms-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 162.49
+   },
+   {
+    "id": "M-payments-latency_p99_ms-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 158.4
+   },
+   {
+    "id": "M-payments-latency_p99_ms-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 170.9
+   },
+   {
+    "id": "M-payments-latency_p99_ms-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 174.6
+   },
+   {
+    "id": "M-payments-latency_p99_ms-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 200.78
+   },
+   {
+    "id": "M-payments-latency_p99_ms-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 158.85
+   },
+   {
+    "id": "M-payments-latency_p99_ms-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 178.65
+   },
+   {
+    "id": "M-payments-latency_p99_ms-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 193.74
+   },
+   {
+    "id": "M-payments-latency_p99_ms-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 188.91
+   },
+   {
+    "id": "M-payments-latency_p99_ms-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 157.13
+   },
+   {
+    "id": "M-payments-latency_p99_ms-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 185.61
+   },
+   {
+    "id": "M-payments-latency_p99_ms-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 181.14
+   },
+   {
+    "id": "M-payments-latency_p99_ms-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 197.05
+   },
+   {
+    "id": "M-payments-latency_p99_ms-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 177.25
+   },
+   {
+    "id": "M-payments-latency_p99_ms-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 162.25
+   },
+   {
+    "id": "M-payments-latency_p99_ms-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 136.04
+   }
+  ],
+  "request_rate": [
+   {
+    "id": "M-payments-request_rate-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 224.9
+   },
+   {
+    "id": "M-payments-request_rate-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 219.41
+   },
+   {
+    "id": "M-payments-request_rate-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 209.49
+   },
+   {
+    "id": "M-payments-request_rate-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 214.64
+   },
+   {
+    "id": "M-payments-request_rate-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 227.74
+   },
+   {
+    "id": "M-payments-request_rate-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 198.21
+   },
+   {
+    "id": "M-payments-request_rate-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 226.33
+   },
+   {
+    "id": "M-payments-request_rate-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 209.06
+   },
+   {
+    "id": "M-payments-request_rate-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 220.26
+   },
+   {
+    "id": "M-payments-request_rate-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 232.47
+   },
+   {
+    "id": "M-payments-request_rate-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 210.47
+   },
+   {
+    "id": "M-payments-request_rate-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 208.3
+   },
+   {
+    "id": "M-payments-request_rate-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 196.7
+   },
+   {
+    "id": "M-payments-request_rate-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 217.63
+   },
+   {
+    "id": "M-payments-request_rate-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 229.73
+   },
+   {
+    "id": "M-payments-request_rate-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 239.56
+   },
+   {
+    "id": "M-payments-request_rate-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 212.15
+   },
+   {
+    "id": "M-payments-request_rate-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 187.56
+   },
+   {
+    "id": "M-payments-request_rate-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 218.3
+   },
+   {
+    "id": "M-payments-request_rate-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 220.48
+   },
+   {
+    "id": "M-payments-request_rate-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 212.85
+   },
+   {
+    "id": "M-payments-request_rate-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 219.07
+   },
+   {
+    "id": "M-payments-request_rate-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 246.23
+   },
+   {
+    "id": "M-payments-request_rate-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 255.9
+   },
+   {
+    "id": "M-payments-request_rate-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 189.71
+   },
+   {
+    "id": "M-payments-request_rate-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 216.79
+   },
+   {
+    "id": "M-payments-request_rate-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 224.27
+   },
+   {
+    "id": "M-payments-request_rate-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 194.93
+   },
+   {
+    "id": "M-payments-request_rate-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 219.58
+   },
+   {
+    "id": "M-payments-request_rate-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 202.73
+   },
+   {
+    "id": "M-payments-request_rate-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 230.57
+   },
+   {
+    "id": "M-payments-request_rate-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 232.28
+   },
+   {
+    "id": "M-payments-request_rate-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 234.21
+   },
+   {
+    "id": "M-payments-request_rate-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 195.36
+   },
+   {
+    "id": "M-payments-request_rate-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 213.87
+   },
+   {
+    "id": "M-payments-request_rate-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 219.32
+   },
+   {
+    "id": "M-payments-request_rate-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 212.02
+   }
+  ]
+ },
+ "inventory": {
+  "cpu_percent": [
+   {
+    "id": "M-inventory-cpu_percent-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 34.85
+   },
+   {
+    "id": "M-inventory-cpu_percent-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 31.53
+   },
+   {
+    "id": "M-inventory-cpu_percent-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 35.81
+   },
+   {
+    "id": "M-inventory-cpu_percent-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 34.18
+   },
+   {
+    "id": "M-inventory-cpu_percent-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 35.54
+   },
+   {
+    "id": "M-inventory-cpu_percent-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 34.99
+   },
+   {
+    "id": "M-inventory-cpu_percent-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 40.01
+   },
+   {
+    "id": "M-inventory-cpu_percent-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 38.19
+   },
+   {
+    "id": "M-inventory-cpu_percent-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 38.63
+   },
+   {
+    "id": "M-inventory-cpu_percent-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 24.52
+   },
+   {
+    "id": "M-inventory-cpu_percent-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 31.75
+   },
+   {
+    "id": "M-inventory-cpu_percent-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 31.83
+   },
+   {
+    "id": "M-inventory-cpu_percent-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 33.85
+   },
+   {
+    "id": "M-inventory-cpu_percent-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 33.46
+   },
+   {
+    "id": "M-inventory-cpu_percent-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 29.14
+   },
+   {
+    "id": "M-inventory-cpu_percent-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 34.92
+   },
+   {
+    "id": "M-inventory-cpu_percent-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 40.72
+   },
+   {
+    "id": "M-inventory-cpu_percent-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 28.04
+   },
+   {
+    "id": "M-inventory-cpu_percent-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 38.52
+   },
+   {
+    "id": "M-inventory-cpu_percent-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 35.48
+   },
+   {
+    "id": "M-inventory-cpu_percent-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 33.31
+   },
+   {
+    "id": "M-inventory-cpu_percent-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 30.34
+   },
+   {
+    "id": "M-inventory-cpu_percent-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 31.03
+   },
+   {
+    "id": "M-inventory-cpu_percent-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 34.48
+   },
+   {
+    "id": "M-inventory-cpu_percent-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 26.52
+   },
+   {
+    "id": "M-inventory-cpu_percent-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 33.53
+   },
+   {
+    "id": "M-inventory-cpu_percent-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 32.3
+   },
+   {
+    "id": "M-inventory-cpu_percent-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 36.39
+   },
+   {
+    "id": "M-inventory-cpu_percent-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 28.88
+   },
+   {
+    "id": "M-inventory-cpu_percent-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 35.87
+   },
+   {
+    "id": "M-inventory-cpu_percent-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 38.32
+   },
+   {
+    "id": "M-inventory-cpu_percent-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 41.49
+   },
+   {
+    "id": "M-inventory-cpu_percent-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 38.24
+   },
+   {
+    "id": "M-inventory-cpu_percent-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 36.05
+   },
+   {
+    "id": "M-inventory-cpu_percent-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 34.28
+   },
+   {
+    "id": "M-inventory-cpu_percent-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 32.56
+   },
+   {
+    "id": "M-inventory-cpu_percent-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 31.11
+   }
+  ],
+  "memory_percent": [
+   {
+    "id": "M-inventory-memory_percent-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 54.29
+   },
+   {
+    "id": "M-inventory-memory_percent-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 53.76
+   },
+   {
+    "id": "M-inventory-memory_percent-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 52.32
+   },
+   {
+    "id": "M-inventory-memory_percent-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 57.57
+   },
+   {
+    "id": "M-inventory-memory_percent-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 56.55
+   },
+   {
+    "id": "M-inventory-memory_percent-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 53.44
+   },
+   {
+    "id": "M-inventory-memory_percent-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 57.96
+   },
+   {
+    "id": "M-inventory-memory_percent-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 55.34
+   },
+   {
+    "id": "M-inventory-memory_percent-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 52.57
+   },
+   {
+    "id": "M-inventory-memory_percent-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 57.93
+   },
+   {
+    "id": "M-inventory-memory_percent-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 60.25
+   },
+   {
+    "id": "M-inventory-memory_percent-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 54.92
+   },
+   {
+    "id": "M-inventory-memory_percent-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 57.85
+   },
+   {
+    "id": "M-inventory-memory_percent-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 59.1
+   },
+   {
+    "id": "M-inventory-memory_percent-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 54.34
+   },
+   {
+    "id": "M-inventory-memory_percent-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 57.8
+   },
+   {
+    "id": "M-inventory-memory_percent-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 51.19
+   },
+   {
+    "id": "M-inventory-memory_percent-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 57.05
+   },
+   {
+    "id": "M-inventory-memory_percent-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 53.93
+   },
+   {
+    "id": "M-inventory-memory_percent-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 57.27
+   },
+   {
+    "id": "M-inventory-memory_percent-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 56.29
+   },
+   {
+    "id": "M-inventory-memory_percent-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 59.63
+   },
+   {
+    "id": "M-inventory-memory_percent-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 55.82
+   },
+   {
+    "id": "M-inventory-memory_percent-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 58.87
+   },
+   {
+    "id": "M-inventory-memory_percent-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 52.64
+   },
+   {
+    "id": "M-inventory-memory_percent-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 57.55
+   },
+   {
+    "id": "M-inventory-memory_percent-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 54.16
+   },
+   {
+    "id": "M-inventory-memory_percent-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 57.21
+   },
+   {
+    "id": "M-inventory-memory_percent-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 54.71
+   },
+   {
+    "id": "M-inventory-memory_percent-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 59.04
+   },
+   {
+    "id": "M-inventory-memory_percent-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 49.79
+   },
+   {
+    "id": "M-inventory-memory_percent-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 54.23
+   },
+   {
+    "id": "M-inventory-memory_percent-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 56.82
+   },
+   {
+    "id": "M-inventory-memory_percent-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 58.47
+   },
+   {
+    "id": "M-inventory-memory_percent-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 55.43
+   },
+   {
+    "id": "M-inventory-memory_percent-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 57.69
+   },
+   {
+    "id": "M-inventory-memory_percent-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 55.08
+   }
+  ],
+  "error_rate": [
+   {
+    "id": "M-inventory-error_rate-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 0.34
+   },
+   {
+    "id": "M-inventory-error_rate-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 0.33
+   },
+   {
+    "id": "M-inventory-error_rate-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 0.08
+   },
+   {
+    "id": "M-inventory-error_rate-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 0.42
+   },
+   {
+    "id": "M-inventory-error_rate-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 0.22
+   },
+   {
+    "id": "M-inventory-error_rate-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 0.35
+   },
+   {
+    "id": "M-inventory-error_rate-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 0.47
+   },
+   {
+    "id": "M-inventory-error_rate-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 0.21
+   },
+   {
+    "id": "M-inventory-error_rate-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 0.46
+   },
+   {
+    "id": "M-inventory-error_rate-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 0.14
+   },
+   {
+    "id": "M-inventory-error_rate-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 0.39
+   },
+   {
+    "id": "M-inventory-error_rate-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 0.38
+   },
+   {
+    "id": "M-inventory-error_rate-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 0.45
+   },
+   {
+    "id": "M-inventory-error_rate-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 0.37
+   },
+   {
+    "id": "M-inventory-error_rate-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 0.59
+   },
+   {
+    "id": "M-inventory-error_rate-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 0.33
+   },
+   {
+    "id": "M-inventory-error_rate-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 0.58
+   },
+   {
+    "id": "M-inventory-error_rate-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 0.52
+   },
+   {
+    "id": "M-inventory-error_rate-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 0.17
+   },
+   {
+    "id": "M-inventory-error_rate-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 0.71
+   },
+   {
+    "id": "M-inventory-error_rate-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 0.32
+   },
+   {
+    "id": "M-inventory-error_rate-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 0.63
+   },
+   {
+    "id": "M-inventory-error_rate-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 0.43
+   },
+   {
+    "id": "M-inventory-error_rate-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 0.34
+   },
+   {
+    "id": "M-inventory-error_rate-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 0.22
+   },
+   {
+    "id": "M-inventory-error_rate-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 0.43
+   },
+   {
+    "id": "M-inventory-error_rate-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 0.25
+   },
+   {
+    "id": "M-inventory-error_rate-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 0.48
+   },
+   {
+    "id": "M-inventory-error_rate-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 0.28
+   },
+   {
+    "id": "M-inventory-error_rate-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 0.47
+   },
+   {
+    "id": "M-inventory-error_rate-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 0.48
+   },
+   {
+    "id": "M-inventory-error_rate-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 0.38
+   },
+   {
+    "id": "M-inventory-error_rate-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 0.23
+   },
+   {
+    "id": "M-inventory-error_rate-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 0.6
+   },
+   {
+    "id": "M-inventory-error_rate-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 0.52
+   },
+   {
+    "id": "M-inventory-error_rate-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 0.37
+   },
+   {
+    "id": "M-inventory-error_rate-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 0.37
+   }
+  ],
+  "latency_p99_ms": [
+   {
+    "id": "M-inventory-latency_p99_ms-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 143.27
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 182.69
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 175.96
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 158.1
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 177.0
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 223.57
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 148.47
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 184.78
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 194.93
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 165.19
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 217.61
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 181.56
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 168.36
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 180.17
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 202.51
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 195.81
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 169.28
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 193.81
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 201.99
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 215.41
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 179.97
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 182.62
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 171.62
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 185.67
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 179.49
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 132.57
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 188.41
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 197.72
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 208.23
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 234.27
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 220.25
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 181.87
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 156.74
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 212.59
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 193.44
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 202.05
+   },
+   {
+    "id": "M-inventory-latency_p99_ms-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 193.0
+   }
+  ],
+  "request_rate": [
+   {
+    "id": "M-inventory-request_rate-000",
+    "ts": "2026-03-01T09:00:00Z",
+    "value": 220.4
+   },
+   {
+    "id": "M-inventory-request_rate-001",
+    "ts": "2026-03-01T09:05:00Z",
+    "value": 212.29
+   },
+   {
+    "id": "M-inventory-request_rate-002",
+    "ts": "2026-03-01T09:10:00Z",
+    "value": 204.05
+   },
+   {
+    "id": "M-inventory-request_rate-003",
+    "ts": "2026-03-01T09:15:00Z",
+    "value": 230.21
+   },
+   {
+    "id": "M-inventory-request_rate-004",
+    "ts": "2026-03-01T09:20:00Z",
+    "value": 214.35
+   },
+   {
+    "id": "M-inventory-request_rate-005",
+    "ts": "2026-03-01T09:25:00Z",
+    "value": 218.26
+   },
+   {
+    "id": "M-inventory-request_rate-006",
+    "ts": "2026-03-01T09:30:00Z",
+    "value": 232.43
+   },
+   {
+    "id": "M-inventory-request_rate-007",
+    "ts": "2026-03-01T09:35:00Z",
+    "value": 223.21
+   },
+   {
+    "id": "M-inventory-request_rate-008",
+    "ts": "2026-03-01T09:40:00Z",
+    "value": 224.84
+   },
+   {
+    "id": "M-inventory-request_rate-009",
+    "ts": "2026-03-01T09:45:00Z",
+    "value": 227.6
+   },
+   {
+    "id": "M-inventory-request_rate-010",
+    "ts": "2026-03-01T09:50:00Z",
+    "value": 219.66
+   },
+   {
+    "id": "M-inventory-request_rate-011",
+    "ts": "2026-03-01T09:55:00Z",
+    "value": 210.15
+   },
+   {
+    "id": "M-inventory-request_rate-012",
+    "ts": "2026-03-01T10:00:00Z",
+    "value": 218.63
+   },
+   {
+    "id": "M-inventory-request_rate-013",
+    "ts": "2026-03-01T10:05:00Z",
+    "value": 213.41
+   },
+   {
+    "id": "M-inventory-request_rate-014",
+    "ts": "2026-03-01T10:10:00Z",
+    "value": 236.05
+   },
+   {
+    "id": "M-inventory-request_rate-015",
+    "ts": "2026-03-01T10:15:00Z",
+    "value": 258.46
+   },
+   {
+    "id": "M-inventory-request_rate-016",
+    "ts": "2026-03-01T10:20:00Z",
+    "value": 222.36
+   },
+   {
+    "id": "M-inventory-request_rate-017",
+    "ts": "2026-03-01T10:25:00Z",
+    "value": 240.59
+   },
+   {
+    "id": "M-inventory-request_rate-018",
+    "ts": "2026-03-01T10:30:00Z",
+    "value": 237.47
+   },
+   {
+    "id": "M-inventory-request_rate-019",
+    "ts": "2026-03-01T10:35:00Z",
+    "value": 212.41
+   },
+   {
+    "id": "M-inventory-request_rate-020",
+    "ts": "2026-03-01T10:40:00Z",
+    "value": 209.76
+   },
+   {
+    "id": "M-inventory-request_rate-021",
+    "ts": "2026-03-01T10:45:00Z",
+    "value": 228.74
+   },
+   {
+    "id": "M-inventory-request_rate-022",
+    "ts": "2026-03-01T10:50:00Z",
+    "value": 201.77
+   },
+   {
+    "id": "M-inventory-request_rate-023",
+    "ts": "2026-03-01T10:55:00Z",
+    "value": 222.08
+   },
+   {
+    "id": "M-inventory-request_rate-024",
+    "ts": "2026-03-01T11:00:00Z",
+    "value": 232.29
+   },
+   {
+    "id": "M-inventory-request_rate-025",
+    "ts": "2026-03-01T11:05:00Z",
+    "value": 225.62
+   },
+   {
+    "id": "M-inventory-request_rate-026",
+    "ts": "2026-03-01T11:10:00Z",
+    "value": 243.94
+   },
+   {
+    "id": "M-inventory-request_rate-027",
+    "ts": "2026-03-01T11:15:00Z",
+    "value": 200.47
+   },
+   {
+    "id": "M-inventory-request_rate-028",
+    "ts": "2026-03-01T11:20:00Z",
+    "value": 222.36
+   },
+   {
+    "id": "M-inventory-request_rate-029",
+    "ts": "2026-03-01T11:25:00Z",
+    "value": 233.81
+   },
+   {
+    "id": "M-inventory-request_rate-030",
+    "ts": "2026-03-01T11:30:00Z",
+    "value": 242.24
+   },
+   {
+    "id": "M-inventory-request_rate-031",
+    "ts": "2026-03-01T11:35:00Z",
+    "value": 230.11
+   },
+   {
+    "id": "M-inventory-request_rate-032",
+    "ts": "2026-03-01T11:40:00Z",
+    "value": 246.02
+   },
+   {
+    "id": "M-inventory-request_rate-033",
+    "ts": "2026-03-01T11:45:00Z",
+    "value": 217.85
+   },
+   {
+    "id": "M-inventory-request_rate-034",
+    "ts": "2026-03-01T11:50:00Z",
+    "value": 233.38
+   },
+   {
+    "id": "M-inventory-request_rate-035",
+    "ts": "2026-03-01T11:55:00Z",
+    "value": 224.51
+   },
+   {
+    "id": "M-inventory-request_rate-036",
+    "ts": "2026-03-01T12:00:00Z",
+    "value": 202.63
+   }
+  ]
+ }
+}

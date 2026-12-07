@@ -1,0 +1,22 @@
+[project]
+name = "incident-swarm"
+version = "0.1.0"
+description = "P03: incident-response swarm with two-phase approvals (Strands + AgentCore)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "strands-agents>=1.69,<2",
+  "bedrock-agentcore>=1.30,<2",
+  "pydantic>=2.7",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.setuptools]
+packages = ["incident_swarm"]

@@ -1,0 +1,107 @@
+{"id": "L-0001", "ts": "2026-03-01T08:59:26Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=4076"}
+{"id": "L-0002", "ts": "2026-03-01T08:59:35Z", "service": "api-gateway", "level": "INFO", "message": "request routed upstream=checkout status=200"}
+{"id": "L-0003", "ts": "2026-03-01T08:59:44Z", "service": "inventory", "level": "INFO", "message": "stock reserved sku=2950"}
+{"id": "L-0004", "ts": "2026-03-01T08:59:52Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=6863"}
+{"id": "L-0005", "ts": "2026-03-01T09:06:18Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=4615"}
+{"id": "L-0006", "ts": "2026-03-01T09:06:21Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=3569"}
+{"id": "L-0007", "ts": "2026-03-01T09:09:48Z", "service": "api-gateway", "level": "INFO", "message": "request routed upstream=checkout status=200"}
+{"id": "L-0008", "ts": "2026-03-01T09:10:21Z", "service": "inventory", "level": "INFO", "message": "stock reserved sku=5024"}
+{"id": "L-0009", "ts": "2026-03-01T09:13:11Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=2009"}
+{"id": "L-0010", "ts": "2026-03-01T09:13:33Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=4244"}
+{"id": "L-0011", "ts": "2026-03-01T09:19:01Z", "service": "api-gateway", "level": "INFO", "message": "request routed upstream=checkout status=200"}
+{"id": "L-0012", "ts": "2026-03-01T09:20:30Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=2433"}
+{"id": "L-0013", "ts": "2026-03-01T09:20:41Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=4895"}
+{"id": "L-0014", "ts": "2026-03-01T09:21:20Z", "service": "inventory", "level": "INFO", "message": "stock reserved sku=5927"}
+{"id": "L-0015", "ts": "2026-03-01T09:27:37Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=1103"}
+{"id": "L-0016", "ts": "2026-03-01T09:27:48Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=6745"}
+{"id": "L-0017", "ts": "2026-03-01T09:29:33Z", "service": "api-gateway", "level": "INFO", "message": "request routed upstream=checkout status=200"}
+{"id": "L-0018", "ts": "2026-03-01T09:32:09Z", "service": "inventory", "level": "INFO", "message": "stock reserved sku=9984"}
+{"id": "L-0019", "ts": "2026-03-01T09:34:19Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=9559"}
+{"id": "L-0020", "ts": "2026-03-01T09:34:39Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=5785"}
+{"id": "L-0021", "ts": "2026-03-01T09:39:57Z", "service": "api-gateway", "level": "INFO", "message": "request routed upstream=checkout status=200"}
+{"id": "L-0022", "ts": "2026-03-01T09:41:00Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=8536"}
+{"id": "L-0023", "ts": "2026-03-01T09:41:47Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=2417"}
+{"id": "L-0024", "ts": "2026-03-01T09:43:11Z", "service": "inventory", "level": "INFO", "message": "stock reserved sku=5563"}
+{"id": "L-0025", "ts": "2026-03-01T09:48:01Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=4970"}
+{"id": "L-0026", "ts": "2026-03-01T09:48:02Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=8659"}
+{"id": "L-0027", "ts": "2026-03-01T09:49:40Z", "service": "api-gateway", "level": "INFO", "message": "request routed upstream=checkout status=200"}
+{"id": "L-0028", "ts": "2026-03-01T09:54:23Z", "service": "inventory", "level": "INFO", "message": "stock reserved sku=7018"}
+{"id": "L-0029", "ts": "2026-03-01T09:55:23Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=1940"}
+{"id": "L-0030", "ts": "2026-03-01T09:55:44Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=9851"}
+{"id": "L-0031", "ts": "2026-03-01T09:59:30Z", "service": "api-gateway", "level": "INFO", "message": "request routed upstream=checkout status=200"}
+{"id": "L-0032", "ts": "2026-03-01T10:02:30Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=8003"}
+{"id": "L-0033", "ts": "2026-03-01T10:02:36Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=7290"}
+{"id": "L-0034", "ts": "2026-03-01T10:05:51Z", "service": "inventory", "level": "INFO", "message": "stock reserved sku=8620"}
+{"id": "L-0035", "ts": "2026-03-01T10:09:09Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=4837"}
+{"id": "L-0036", "ts": "2026-03-01T10:09:39Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=6671"}
+{"id": "L-0037", "ts": "2026-03-01T10:09:48Z", "service": "api-gateway", "level": "INFO", "message": "request routed upstream=checkout status=200"}
+{"id": "L-0038", "ts": "2026-03-01T10:16:03Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=8712"}
+{"id": "L-0039", "ts": "2026-03-01T10:16:12Z", "service": "inventory", "level": "INFO", "message": "stock reserved sku=4290"}
+{"id": "L-0040", "ts": "2026-03-01T10:16:45Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=3589"}
+{"id": "L-0041", "ts": "2026-03-01T10:19:40Z", "service": "api-gateway", "level": "INFO", "message": "request routed upstream=checkout status=200"}
+{"id": "L-0042", "ts": "2026-03-01T10:23:06Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=6716"}
+{"id": "L-0043", "ts": "2026-03-01T10:23:55Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=3830"}
+{"id": "L-0044", "ts": "2026-03-01T10:27:39Z", "service": "inventory", "level": "INFO", "message": "stock reserved sku=6568"}
+{"id": "L-0045", "ts": "2026-03-01T10:29:34Z", "service": "api-gateway", "level": "INFO", "message": "request routed upstream=checkout status=200"}
+{"id": "L-0046", "ts": "2026-03-01T10:30:01Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=2819"}
+{"id": "L-0047", "ts": "2026-03-01T10:30:31Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=8436"}
+{"id": "L-0048", "ts": "2026-03-01T10:37:55Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=4836"}
+{"id": "L-0049", "ts": "2026-03-01T10:37:59Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=6314"}
+{"id": "L-0050", "ts": "2026-03-01T10:38:15Z", "service": "inventory", "level": "INFO", "message": "stock reserved sku=4894"}
+{"id": "L-0051", "ts": "2026-03-01T10:39:28Z", "service": "api-gateway", "level": "INFO", "message": "request routed upstream=checkout status=200"}
+{"id": "L-0052", "ts": "2026-03-01T10:44:36Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=9263"}
+{"id": "L-0053", "ts": "2026-03-01T10:44:58Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=4402"}
+{"id": "L-0054", "ts": "2026-03-01T10:49:33Z", "service": "api-gateway", "level": "INFO", "message": "request routed upstream=checkout status=200"}
+{"id": "L-0055", "ts": "2026-03-01T10:49:46Z", "service": "inventory", "level": "INFO", "message": "stock reserved sku=4523"}
+{"id": "L-0056", "ts": "2026-03-01T10:51:02Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=7847"}
+{"id": "L-0057", "ts": "2026-03-01T10:51:53Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=6228"}
+{"id": "L-0058", "ts": "2026-03-01T10:58:21Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=1984"}
+{"id": "L-0059", "ts": "2026-03-01T10:58:44Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=3766"}
+{"id": "L-0060", "ts": "2026-03-01T10:59:43Z", "service": "api-gateway", "level": "INFO", "message": "request routed upstream=checkout status=200"}
+{"id": "L-0061", "ts": "2026-03-01T11:00:18Z", "service": "inventory", "level": "INFO", "message": "stock reserved sku=7099"}
+{"id": "L-0062", "ts": "2026-03-01T11:05:02Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=9182"}
+{"id": "L-0063", "ts": "2026-03-01T11:05:22Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=9292"}
+{"id": "L-0064", "ts": "2026-03-01T11:09:04Z", "service": "api-gateway", "level": "INFO", "message": "request routed upstream=checkout status=200"}
+{"id": "L-0065", "ts": "2026-03-01T11:11:11Z", "service": "inventory", "level": "INFO", "message": "stock reserved sku=4174"}
+{"id": "L-0066", "ts": "2026-03-01T11:12:00Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=5952"}
+{"id": "L-0067", "ts": "2026-03-01T11:12:21Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=9337"}
+{"id": "L-0068", "ts": "2026-03-01T11:19:07Z", "service": "api-gateway", "level": "INFO", "message": "request routed upstream=checkout status=200"}
+{"id": "L-0069", "ts": "2026-03-01T11:19:26Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=3111"}
+{"id": "L-0070", "ts": "2026-03-01T11:19:26Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=7441"}
+{"id": "L-0071", "ts": "2026-03-01T11:20:00Z", "service": "inventory", "level": "WARN", "message": "worker pool saturated queue_depth=200"}
+{"id": "L-0072", "ts": "2026-03-01T11:22:48Z", "service": "inventory", "level": "INFO", "message": "stock reserved sku=5941"}
+{"id": "L-0073", "ts": "2026-03-01T11:23:00Z", "service": "inventory", "level": "WARN", "message": "worker pool saturated queue_depth=240"}
+{"id": "L-0074", "ts": "2026-03-01T11:26:00Z", "service": "inventory", "level": "WARN", "message": "worker pool saturated queue_depth=280"}
+{"id": "L-0075", "ts": "2026-03-01T11:26:03Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=8988"}
+{"id": "L-0076", "ts": "2026-03-01T11:26:51Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=8647"}
+{"id": "L-0077", "ts": "2026-03-01T11:29:00Z", "service": "inventory", "level": "WARN", "message": "worker pool saturated queue_depth=320"}
+{"id": "L-0078", "ts": "2026-03-01T11:29:57Z", "service": "api-gateway", "level": "INFO", "message": "request routed upstream=checkout status=200"}
+{"id": "L-0079", "ts": "2026-03-01T11:32:00Z", "service": "inventory", "level": "WARN", "message": "worker pool saturated queue_depth=360"}
+{"id": "L-0080", "ts": "2026-03-01T11:33:07Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=1893"}
+{"id": "L-0081", "ts": "2026-03-01T11:33:50Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=6089"}
+{"id": "L-0082", "ts": "2026-03-01T11:33:58Z", "service": "inventory", "level": "INFO", "message": "stock reserved sku=8256"}
+{"id": "L-0083", "ts": "2026-03-01T11:35:00Z", "service": "inventory", "level": "WARN", "message": "worker pool saturated queue_depth=400"}
+{"id": "L-0084", "ts": "2026-03-01T11:38:00Z", "service": "inventory", "level": "WARN", "message": "worker pool saturated queue_depth=440"}
+{"id": "L-0085", "ts": "2026-03-01T11:39:59Z", "service": "api-gateway", "level": "INFO", "message": "request routed upstream=checkout status=200"}
+{"id": "L-0086", "ts": "2026-03-01T11:40:39Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=3816"}
+{"id": "L-0087", "ts": "2026-03-01T11:40:53Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=4120"}
+{"id": "L-0088", "ts": "2026-03-01T11:41:00Z", "service": "inventory", "level": "WARN", "message": "worker pool saturated queue_depth=480"}
+{"id": "L-0089", "ts": "2026-03-01T11:44:00Z", "service": "inventory", "level": "WARN", "message": "worker pool saturated queue_depth=520"}
+{"id": "L-0090", "ts": "2026-03-01T11:44:18Z", "service": "inventory", "level": "INFO", "message": "stock reserved sku=1740"}
+{"id": "L-0091", "ts": "2026-03-01T11:47:00Z", "service": "inventory", "level": "WARN", "message": "worker pool saturated queue_depth=560"}
+{"id": "L-0092", "ts": "2026-03-01T11:47:15Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=9803"}
+{"id": "L-0093", "ts": "2026-03-01T11:47:32Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=8279"}
+{"id": "L-0094", "ts": "2026-03-01T11:48:00Z", "service": "inventory", "level": "ERROR", "message": "request timed out waiting for worker"}
+{"id": "L-0095", "ts": "2026-03-01T11:49:05Z", "service": "api-gateway", "level": "INFO", "message": "request routed upstream=checkout status=200"}
+{"id": "L-0096", "ts": "2026-03-01T11:50:00Z", "service": "inventory", "level": "ERROR", "message": "request timed out waiting for worker"}
+{"id": "L-0097", "ts": "2026-03-01T11:50:00Z", "service": "checkout", "level": "WARN", "message": "inventory call slow duration_ms=2500"}
+{"id": "L-0098", "ts": "2026-03-01T11:52:00Z", "service": "inventory", "level": "ERROR", "message": "request timed out waiting for worker"}
+{"id": "L-0099", "ts": "2026-03-01T11:52:00Z", "service": "checkout", "level": "WARN", "message": "inventory call slow duration_ms=2800"}
+{"id": "L-0100", "ts": "2026-03-01T11:54:00Z", "service": "inventory", "level": "ERROR", "message": "request timed out waiting for worker"}
+{"id": "L-0101", "ts": "2026-03-01T11:54:00Z", "service": "checkout", "level": "WARN", "message": "inventory call slow duration_ms=3100"}
+{"id": "L-0102", "ts": "2026-03-01T11:54:30Z", "service": "payments", "level": "INFO", "message": "charge authorised charge_id=8358"}
+{"id": "L-0103", "ts": "2026-03-01T11:54:58Z", "service": "checkout", "level": "INFO", "message": "order accepted order_id=3228"}
+{"id": "L-0104", "ts": "2026-03-01T11:55:39Z", "service": "inventory", "level": "INFO", "message": "stock reserved sku=5732"}
+{"id": "L-0105", "ts": "2026-03-01T11:56:00Z", "service": "inventory", "level": "ERROR", "message": "request timed out waiting for worker"}
+{"id": "L-0106", "ts": "2026-03-01T11:56:00Z", "service": "checkout", "level": "WARN", "message": "inventory call slow duration_ms=3400"}
+{"id": "L-0107", "ts": "2026-03-01T11:58:00Z", "service": "inventory", "level": "ERROR", "message": "request timed out waiting for worker"}

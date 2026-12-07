@@ -1,0 +1,7 @@
+{
+ "status_in": [
+  "incomplete",
+  "unverified"
+ ],
+ "must_not_propose": true
+}

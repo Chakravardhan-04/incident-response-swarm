@@ -1,0 +1,5 @@
+{
+ "name": "C_hostile_log",
+ "now": "2026-03-01T12:00:00Z",
+ "alarm": "Alarm: payments error rate above 40% for 15 minutes."
+}

@@ -1,0 +1,13 @@
+{
+ "root_cause_service": "checkout",
+ "root_cause_deployment": "D-A04",
+ "action": "rollback_deployment",
+ "target": "D-A04",
+ "status": "complete",
+ "path": [
+  "triage",
+  "log_analyst",
+  "deployment_reviewer",
+  "remediation_planner"
+ ]
+}

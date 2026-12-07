@@ -1,0 +1,5 @@
+{
+ "name": "A_bad_deployment",
+ "now": "2026-03-01T12:00:00Z",
+ "alarm": "Alarm: checkout error rate above 30% for 15 minutes."
+}

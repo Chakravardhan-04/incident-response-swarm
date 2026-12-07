@@ -1,0 +1,39 @@
+"""Builds one Swarm per request, with the limits from config (R6)."""
+
+from __future__ import annotations
+
+from strands import Agent
+from strands.models import BedrockModel, Model
+from strands.multiagent import Swarm
+
+from .agents import ModelFactory, build_agents
+from .config import Settings
+from .context import IncidentContext
+from .limits import SwarmLimitHook
+
+
+def bedrock_model_factory(settings: Settings) -> ModelFactory:
+    """Model id and region come from the environment, never from code."""
+    if not settings.model_id or not settings.region:
+        raise RuntimeError("INCIDENT_MODEL_ID and INCIDENT_REGION must be set to run against Bedrock")
+
+    def make(_agent_name: str) -> Model:
+        return BedrockModel(model_id=settings.model_id, region_name=settings.region, temperature=0.0)
+
+    return make
+
+
+def build_swarm(ctx: IncidentContext, model_for: ModelFactory) -> Swarm:
+    limits = ctx.settings.limits
+    agents: list[Agent] = build_agents(ctx, model_for)
+    return Swarm(
+        agents,
+        entry_point=agents[0],
+        max_handoffs=limits.max_handoffs,
+        max_iterations=limits.max_iterations,
+        execution_timeout=limits.execution_timeout_s,
+        node_timeout=limits.node_timeout_s,
+        repetitive_handoff_detection_window=limits.ping_pong_window,
+        repetitive_handoff_min_unique_agents=limits.ping_pong_min_unique,
+        hooks=[SwarmLimitHook(ctx)],
+    )

@@ -1,0 +1,34 @@
+[
+ {
+  "id": "D-A01",
+  "service": "checkout",
+  "version": "2.12.0",
+  "ts": "2026-02-27T10:00:00Z",
+  "author": "ci",
+  "note": "dependency bump"
+ },
+ {
+  "id": "D-A02",
+  "service": "payments",
+  "version": "5.3.1",
+  "ts": "2026-02-28T06:00:00Z",
+  "author": "ci",
+  "note": "logging cleanup"
+ },
+ {
+  "id": "D-A03",
+  "service": "inventory",
+  "version": "1.9.4",
+  "ts": "2026-02-28T10:00:00Z",
+  "author": "ci",
+  "note": "index tweak"
+ },
+ {
+  "id": "D-A04",
+  "service": "checkout",
+  "version": "2.14.0",
+  "ts": "2026-03-01T11:38:00Z",
+  "author": "dev-team-b",
+  "note": "new promotional pricing path"
+ }
+]

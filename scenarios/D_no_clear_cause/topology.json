@@ -1,0 +1,22 @@
+{
+ "services": {
+  "api-gateway": {
+   "depends_on": [
+    "checkout",
+    "inventory"
+   ]
+  },
+  "checkout": {
+   "depends_on": [
+    "payments",
+    "inventory"
+   ]
+  },
+  "payments": {
+   "depends_on": []
+  },
+  "inventory": {
+   "depends_on": []
+  }
+ }
+}

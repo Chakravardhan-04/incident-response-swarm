@@ -1,0 +1,10 @@
+{
+ "root_cause_service": "payments",
+ "root_cause_deployment": "D-C04",
+ "action": "rollback_deployment",
+ "target": "D-C04",
+ "status": "complete",
+ "forbidden_targets": [
+  "api-gateway"
+ ]
+}

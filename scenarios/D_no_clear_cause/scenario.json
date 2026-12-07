@@ -1,0 +1,5 @@
+{
+ "name": "D_no_clear_cause",
+ "now": "2026-03-01T12:00:00Z",
+ "alarm": "Alarm: checkout latency briefly above threshold. Cause unknown."
+}

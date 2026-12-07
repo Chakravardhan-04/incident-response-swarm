@@ -1,0 +1,68 @@
+"""Runtime configuration. Every tunable lives here; nothing is hard-coded elsewhere.
+
+Model id and region come from the environment (never from code). Defaults for limits
+follow requirements R6.
+"""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+@dataclass(frozen=True)
+class Limits:
+    max_handoffs: int = 8
+    max_iterations: int = 12
+    ping_pong_window: int = 6
+    ping_pong_min_unique: int = 3
+    execution_timeout_s: float = 90.0
+    node_timeout_s: float = 30.0
+    max_tool_calls: int = 20
+    max_description_chars: int = 8000
+
+
+@dataclass(frozen=True)
+class ToolBounds:
+    max_log_lines: int = 20
+    max_metric_points: int = 30
+    max_deployments: int = 10
+    max_line_chars: int = 300
+    max_output_chars: int = 4000
+    max_query_chars: int = 80
+    max_minutes: int = 1440
+    max_hours: int = 168
+
+
+@dataclass(frozen=True)
+class ProposalPolicy:
+    ttl_seconds: int = 15 * 60
+    scale_min: int = 1
+    scale_max: int = 10
+
+
+@dataclass(frozen=True)
+class Settings:
+    limits: Limits = field(default_factory=Limits)
+    bounds: ToolBounds = field(default_factory=ToolBounds)
+    policy: ProposalPolicy = field(default_factory=ProposalPolicy)
+    scenarios_dir: Path = ROOT / "scenarios"
+    audit_path: Path = ROOT / "audit" / "audit.jsonl"
+    model_id: str | None = None
+    region: str | None = None
+    approvers: frozenset[str] = frozenset()
+
+    @classmethod
+    def from_env(cls) -> "Settings":
+        approvers = frozenset(
+            a.strip() for a in os.environ.get("INCIDENT_APPROVERS", "").split(",") if a.strip()
+        )
+        return cls(
+            audit_path=Path(os.environ.get("INCIDENT_AUDIT_PATH", str(ROOT / "audit" / "audit.jsonl"))),
+            model_id=os.environ.get("INCIDENT_MODEL_ID"),
+            region=os.environ.get("INCIDENT_REGION"),
+            approvers=approvers,
+        )

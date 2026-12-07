@@ -1,0 +1,11 @@
+{
+ "root_cause_service": "inventory",
+ "action": "scale_service",
+ "target": "inventory",
+ "status": "complete",
+ "path_includes": [
+  "triage",
+  "metrics_analyst",
+  "remediation_planner"
+ ]
+}
