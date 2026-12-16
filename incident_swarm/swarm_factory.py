@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from botocore.config import Config as BotocoreConfig
 from strands import Agent
 from strands.models import BedrockModel, Model
 from strands.multiagent import Swarm
@@ -17,8 +18,12 @@ def bedrock_model_factory(settings: Settings) -> ModelFactory:
     if not settings.model_id or not settings.region:
         raise RuntimeError("INCIDENT_MODEL_ID and INCIDENT_REGION must be set to run against Bedrock")
 
+    # The default of 2 retries gives up under the account's requests-per-minute quota; back off instead (decisions D12).
+    client_config = BotocoreConfig(retries={"mode": "adaptive", "max_attempts": settings.bedrock_max_attempts})
+
     def make(_agent_name: str) -> Model:
-        return BedrockModel(model_id=settings.model_id, region_name=settings.region, temperature=0.0)
+        return BedrockModel(model_id=settings.model_id, region_name=settings.region, temperature=0.0,
+                            boto_client_config=client_config)
 
     return make
 

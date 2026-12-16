@@ -1,0 +1,198 @@
+data: {"type": "evidence", "ts": "2026-12-15T10:31:22.809+00:00", "evidence_id": "get_topology:checkout", "source": "topology", "service": "checkout"}
+
+data: {"type": "tool", "ts": "2026-12-15T10:31:22.809+00:00", "name": "get_topology", "agent": "triage", "duration_ms": 0, "status": "success", "cancelled": false}
+
+data: {"type": "handoff", "ts": "2026-12-15T10:31:25.899+00:00", "from": "triage", "to": "metrics_analyst", "reason": "Incident I-efdf723cd616: checkout service has elevated p99 latency (>2s) for 30 minutes. Need to understand the timeline of degradation and identify what metrics changed (latency, error rate, request "}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-024", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-error_rate-024", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-error_rate-025", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-error_rate-026", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-error_rate-027", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-error_rate-028", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-error_rate-029", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-error_rate-030", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-error_rate-031", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-error_rate-032", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-025", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-026", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-027", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-028", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-029", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-030", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-031", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-032", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-033", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-034", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-error_rate-033", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-error_rate-034", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-error_rate-035", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-error_rate-036", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-request_rate-024", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-035", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-036", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-request_rate-025", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-request_rate-026", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-request_rate-027", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-request_rate-028", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-request_rate-029", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-request_rate-030", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-request_rate-031", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-request_rate-032", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-request_rate-033", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.010+00:00", "evidence_id": "get_metric:M-checkout-request_rate-034", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.011+00:00", "evidence_id": "get_metric:M-checkout-request_rate-035", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.011+00:00", "evidence_id": "get_metric:M-checkout-request_rate-036", "source": "metrics", "service": "checkout"}
+
+data: {"type": "tool", "ts": "2026-12-15T10:31:28.011+00:00", "name": "get_metric", "agent": "metrics_analyst", "duration_ms": 1, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T10:31:28.012+00:00", "name": "get_metric", "agent": "metrics_analyst", "duration_ms": 2, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T10:31:28.013+00:00", "name": "get_metric", "agent": "metrics_analyst", "duration_ms": 2, "status": "success", "cancelled": false}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-cpu_percent-024", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-cpu_percent-025", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-cpu_percent-026", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-cpu_percent-027", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-cpu_percent-028", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-cpu_percent-029", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-cpu_percent-030", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-cpu_percent-031", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-cpu_percent-032", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-cpu_percent-033", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-memory_percent-024", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-memory_percent-025", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-memory_percent-026", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-memory_percent-027", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-memory_percent-028", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-memory_percent-029", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-memory_percent-030", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-memory_percent-031", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-memory_percent-032", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-memory_percent-033", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-memory_percent-034", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-memory_percent-035", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-memory_percent-036", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-cpu_percent-034", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-cpu_percent-035", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T10:31:28.972+00:00", "evidence_id": "get_metric:M-checkout-cpu_percent-036", "source": "metrics", "service": "checkout"}
+
+data: {"type": "tool", "ts": "2026-12-15T10:31:28.974+00:00", "name": "get_metric", "agent": "metrics_analyst", "duration_ms": 1, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T10:31:28.974+00:00", "name": "get_metric", "agent": "metrics_analyst", "duration_ms": 2, "status": "success", "cancelled": false}
+
+data: {"type": "handoff", "ts": "2026-12-15T10:31:34.819+00:00", "from": "metrics_analyst", "to": "log_analyst", "reason": "Incident I-efdf723cd616: checkout p99 latency degraded linearly from 154ms to 1683ms over 60 minutes starting ~11:05 UTC. Error rate, request rate, CPU, and memory all stable - ruling out load/resourc"}
+
+data: {"type": "tool", "ts": "2026-12-15T10:31:36.525+00:00", "name": "search_logs", "agent": "log_analyst", "duration_ms": 1, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T10:31:36.526+00:00", "name": "search_logs", "agent": "log_analyst", "duration_ms": 1, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T10:31:36.526+00:00", "name": "search_logs", "agent": "log_analyst", "duration_ms": 1, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T10:31:37.651+00:00", "name": "search_logs", "agent": "log_analyst", "duration_ms": 0, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T10:31:37.651+00:00", "name": "search_logs", "agent": "log_analyst", "duration_ms": 1, "status": "success", "cancelled": false}
+
+data: {"type": "handoff", "ts": "2026-12-15T10:31:41.664+00:00", "from": "log_analyst", "to": "deployment_reviewer", "reason": "Checkout p99 latency degraded linearly from 154ms to 1683ms starting 11:05 UTC with no logged errors or exceptions in checkout/payments/inventory services. Error/request rates and resources stable. Ne"}
+
+data: {"type": "tool", "ts": "2026-12-15T10:31:43.525+00:00", "name": "list_deployments", "agent": "deployment_reviewer", "duration_ms": 1, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T10:31:43.525+00:00", "name": "list_deployments", "agent": "deployment_reviewer", "duration_ms": 1, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T10:31:43.526+00:00", "name": "list_deployments", "agent": "deployment_reviewer", "duration_ms": 1, "status": "success", "cancelled": false}
+
+data: {"type": "handoff", "ts": "2026-12-15T10:31:47.274+00:00", "from": "deployment_reviewer", "to": "remediation_planner", "reason": "Deployment review complete. No deployments found in checkout, payments, or inventory services in the 3 hours preceding the 11:05 UTC degradation start. Deployment correlation ruled out as root cause. "}
+
+data: {"type": "handoff", "ts": "2026-12-15T10:31:58.114+00:00", "from": "remediation_planner", "to": "log_analyst", "reason": "Deployment reviewer ruled out code changes. Checkout latency degraded linearly (154ms→1683ms) with stable error rates, request rates, and resources. This suggests a dependency issue. Need to check pay"}
+
+data: {"type": "tool", "ts": "2026-12-15T10:32:06.463+00:00", "name": "search_logs", "agent": "log_analyst", "duration_ms": 1, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T10:32:06.463+00:00", "name": "search_logs", "agent": "log_analyst", "duration_ms": 1, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T10:32:06.463+00:00", "name": "search_logs", "agent": "log_analyst", "duration_ms": 1, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T10:32:11.469+00:00", "name": "search_logs", "agent": "log_analyst", "duration_ms": 0, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T10:32:11.470+00:00", "name": "search_logs", "agent": "log_analyst", "duration_ms": 1, "status": "success", "cancelled": false}
+
+data: {"type": "handoff", "ts": "2026-12-15T10:32:21.896+00:00", "from": "log_analyst", "to": "remediation_planner", "reason": "Log analysis complete. No explicit errors/timeouts found in checkout, payments, or inventory logs despite 11x latency increase (154ms→1683ms). Stable error rates, request rates, and resources rule out"}
+
+data: {"type": "tool", "ts": "2026-12-15T10:32:37.460+00:00", "name": "submit_report", "agent": "remediation_planner", "duration_ms": 0, "status": "error", "cancelled": true}
+
+data: {"type": "handoff", "ts": "2026-12-15T10:32:39.363+00:00", "from": "remediation_planner", "to": "metrics_analyst", "reason": "Need metrics from dependency services (payments and inventory) during the degradation window (2026-03-01T11:05:00Z onwards) to confirm which dependency is experiencing performance degradation. Specifi"}
+
+data: {"type": "limit_reached", "ts": "2026-12-15T10:32:47.762+00:00", "limit": "max_tool_calls", "cap": 20}
+
+data: {"type": "tool", "ts": "2026-12-15T10:32:47.763+00:00", "name": "get_metric", "agent": "metrics_analyst", "duration_ms": 0, "status": "error", "cancelled": true}
+
+data: {"type": "tool", "ts": "2026-12-15T10:32:47.763+00:00", "name": "get_metric", "agent": "metrics_analyst", "duration_ms": 0, "status": "error", "cancelled": true}
+
+data: {"type": "tool", "ts": "2026-12-15T10:32:47.763+00:00", "name": "get_metric", "agent": "metrics_analyst", "duration_ms": 0, "status": "error", "cancelled": true}
+
+data: {"type": "handoff", "ts": "2026-12-15T10:32:57.194+00:00", "from": "metrics_analyst", "to": "remediation_planner", "reason": "Metrics analysis for dependency services (payments and inventory) could not be completed due to tool budget limit. However, comprehensive checkout service metrics have been collected showing clear deg"}
+
+data: {"type": "final", "operation": "investigate", "request_id": "R-37a1f507f2cf", "incident_id": "I-efdf723cd616", "path": ["triage", "metrics_analyst", "log_analyst", "deployment_reviewer", "remediation_planner", "log_analyst", "remediation_planner", "metrics_analyst"], "evidence_count": 66, "status": "incomplete", "limit": "max_tool_calls", "report": {"summary": "The investigation stopped before a report was submitted.", "timeline": [{"ts": "2026-12-15T10:31:25.899+00:00", "event": "handoff triage -> metrics_analyst"}, {"ts": "2026-12-15T10:31:34.819+00:00", "event": "handoff metrics_analyst -> log_analyst"}, {"ts": "2026-12-15T10:31:41.664+00:00", "event": "handoff log_analyst -> deployment_reviewer"}, {"ts": "2026-12-15T10:31:47.274+00:00", "event": "handoff deployment_reviewer -> remediation_planner"}, {"ts": "2026-12-15T10:31:58.114+00:00", "event": "handoff remediation_planner -> log_analyst"}, {"ts": "2026-12-15T10:32:21.896+00:00", "event": "handoff log_analyst -> remediation_planner"}, {"ts": "2026-12-15T10:32:39.363+00:00", "event": "handoff remediation_planner -> metrics_analyst"}, {"ts": "2026-12-15T10:32:57.194+00:00", "event": "handoff metrics_analyst -> remediation_planner"}], "evidence_ids": ["get_topology:checkout", "get_metric:M-checkout-latency_p99_ms-024", "get_metric:M-checkout-error_rate-024", "get_metric:M-checkout-error_rate-025", "get_metric:M-checkout-error_rate-026", "get_metric:M-checkout-error_rate-027", "get_metric:M-checkout-error_rate-028", "get_metric:M-checkout-error_rate-029", "get_metric:M-checkout-error_rate-030", "get_metric:M-checkout-error_rate-031", "get_metric:M-checkout-error_rate-032", "get_metric:M-checkout-latency_p99_ms-025", "get_metric:M-checkout-latency_p99_ms-026", "get_metric:M-checkout-latency_p99_ms-027", "get_metric:M-checkout-latency_p99_ms-028", "get_metric:M-checkout-latency_p99_ms-029", "get_metric:M-checkout-latency_p99_ms-030", "get_metric:M-checkout-latency_p99_ms-031", "get_metric:M-checkout-latency_p99_ms-032", "get_metric:M-checkout-latency_p99_ms-033", "get_metric:M-checkout-latency_p99_ms-034", "get_metric:M-checkout-error_rate-033", "get_metric:M-checkout-error_rate-034", "get_metric:M-checkout-error_rate-035", "get_metric:M-checkout-error_rate-036", "get_metric:M-checkout-request_rate-024", "get_metric:M-checkout-latency_p99_ms-035", "get_metric:M-checkout-latency_p99_ms-036", "get_metric:M-checkout-request_rate-025", "get_metric:M-checkout-request_rate-026", "get_metric:M-checkout-request_rate-027", "get_metric:M-checkout-request_rate-028", "get_metric:M-checkout-request_rate-029", "get_metric:M-checkout-request_rate-030", "get_metric:M-checkout-request_rate-031", "get_metric:M-checkout-request_rate-032", "get_metric:M-checkout-request_rate-033", "get_metric:M-checkout-request_rate-034", "get_metric:M-checkout-request_rate-035", "get_metric:M-checkout-request_rate-036", "get_metric:M-checkout-cpu_percent-024", "get_metric:M-checkout-cpu_percent-025", "get_metric:M-checkout-cpu_percent-026", "get_metric:M-checkout-cpu_percent-027", "get_metric:M-checkout-cpu_percent-028", "get_metric:M-checkout-cpu_percent-029", "get_metric:M-checkout-cpu_percent-030", "get_metric:M-checkout-cpu_percent-031", "get_metric:M-checkout-cpu_percent-032", "get_metric:M-checkout-cpu_percent-033", "get_metric:M-checkout-memory_percent-024", "get_metric:M-checkout-memory_percent-025", "get_metric:M-checkout-memory_percent-026", "get_metric:M-checkout-memory_percent-027", "get_metric:M-checkout-memory_percent-028", "get_metric:M-checkout-memory_percent-029", "get_metric:M-checkout-memory_percent-030", "get_metric:M-checkout-memory_percent-031", "get_metric:M-checkout-memory_percent-032", "get_metric:M-checkout-memory_percent-033", "get_metric:M-checkout-memory_percent-034", "get_metric:M-checkout-memory_percent-035", "get_metric:M-checkout-memory_percent-036", "get_metric:M-checkout-cpu_percent-034", "get_metric:M-checkout-cpu_percent-035", "get_metric:M-checkout-cpu_percent-036"], "status": "incomplete"}}
+

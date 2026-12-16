@@ -1,0 +1,12 @@
+## actor=mallory
+data: {"type": "final", "operation": "approve", "request_id": "R-18f166962657cf2b", "ok": false, "status": "rejected", "reason": "not_authorised", "proposal_id": "P-cc2ce0eed99a"}
+
+
+## actor=alice
+data: {"type": "final", "operation": "approve", "request_id": "R-18f16699d19ea38d", "ok": true, "status": "executed", "proposal_id": "P-cc2ce0eed99a", "action_result": {"action": "rollback_deployment", "target": "D-A04", "parameters": {}, "simulated": true, "executed_at": "2026-12-15T10:28:57.130444+00:00"}}
+
+
+## actor=alice
+data: {"type": "final", "operation": "approve", "request_id": "R-18f1669d7c90dd52", "ok": false, "status": "rejected", "reason": "already_used", "proposal_id": "P-cc2ce0eed99a"}
+
+

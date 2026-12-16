@@ -1,0 +1,16 @@
+## alice claims approver id, no token
+data: {"type": "final", "operation": "approve", "request_id": "R-18f168f4474b337a", "ok": false, "status": "rejected", "reason": "not_authorised", "proposal_id": "P-e47cf0575134"}
+
+
+## mallory with alice's token (misbound)
+data: {"type": "final", "operation": "approve", "request_id": "R-18f168f7f3e0c654", "ok": false, "status": "rejected", "reason": "not_authorised", "proposal_id": "P-e47cf0575134"}
+
+
+## alice with valid signed token
+data: {"type": "final", "operation": "approve", "request_id": "R-18f168fba0527e5d", "ok": true, "status": "executed", "proposal_id": "P-e47cf0575134", "action_result": {"action": "rollback_deployment", "target": "D-A04", "parameters": {}, "simulated": true, "executed_at": "2026-12-15T11:12:36.233431+00:00"}}
+
+
+## alice replays the same token
+data: {"type": "final", "operation": "approve", "request_id": "R-18f168ff62cf7f60", "ok": false, "status": "rejected", "reason": "already_used", "proposal_id": "P-e47cf0575134"}
+
+

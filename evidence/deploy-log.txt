@@ -1,0 +1,13 @@
+Deploy log, IR_Swarm_incident-F7RIRR7PBI (ap-south-1). Commands are in docs/deploy.md.
+
+2026-12-09 09:15 UTC  role IR_Swarm_RuntimeRole + policy, bucket ir-swarm-artifacts-705229834629 created
+2026-12-09 09:17 UTC  create-agent-runtime -> v1
+2026-12-09            v2: smoke run of A-D, all matched expected.json (decisions D12)
+2026-12-09 10:16 UTC  v3: adaptive retries, timeout overrides (D12)
+2026-12-15 10:5x UTC  backup s3://.../ir_swarm_v3_backup.zip; v4: signed approver token (D3), audit to stdout (D15), prompt budget rules (D13)
+2026-12-15 11:0x UTC  v5: log analyst searches by level (D13). B passes.
+2026-12-15 ~14:1x UTC Transaction Search enabled (logs resource policy IR_Swarm_TransactionSearch, xray update-trace-segment-destination CloudWatchLogs, ACTIVE)
+2026-12-15 ~14:1x UTC v6: package rebuilt from scratch with aws-opentelemetry-distro 0.24.0; OTEL env vars set. Spans visible in aws/spans.
+2026-12-15 ~14:3x UTC v7: handoff reason removed from audit (D15); OTEL_LOGS_EXPORTER=none (D17). Status READY.
+Every update: get-agent-runtime READY polled, then smoke test (evidence/smoke-test.txt).
+Approver key: generated locally (~/.ir_swarm_approver_key, mode 600), set as runtime env var INCIDENT_APPROVER_KEY; not in repo or logs.

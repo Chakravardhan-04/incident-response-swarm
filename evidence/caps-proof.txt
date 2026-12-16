@@ -1,0 +1,45 @@
+Caps proof (scoring S3, requirements R6, R2.2, R4.1, R4.3). Each cap is set in incident_swarm/config.py and proved by an offline test.
+
+| Cap | Value | Enforced in | Test |
+|---|---|---|---|
+| Handoffs | 8 | Swarm(max_handoffs) | test_limits.py::test_max_handoffs_stops_a_three_agent_ring |
+| Agent executions | 12 | Swarm(max_iterations) | test_limits.py::test_max_iterations_when_it_is_the_tighter_limit |
+| Ping-pong | window 6, min 3 distinct | Swarm(repetitive_handoff_*) | test_limits.py::test_ping_pong_between_two_agents_is_detected |
+| Execution timeout | 90 s | Swarm(execution_timeout) | test_limits.py::test_execution_timeout |
+| Node timeout | 30 s | Swarm(node_timeout) + SwarmLimitHook | test_limits.py::test_node_timeout |
+| Tool calls per request | 20 | limits.ToolLimitHook | test_limits.py::test_tool_call_cap_cancels_calls_beyond_the_limit |
+| Description length | 8000 chars | service.parse_request | test_limits.py::test_description_over_8000_characters_is_rejected_before_any_model_call |
+| Limit means no proposal | - | service._run | test_limits.py::test_limit_hit_means_no_proposal_is_stored |
+| Tool output (lines/points/chars) | 20 / 30 / 4000 | telemetry_tools | test_tools.py::test_log_output_is_truncated_with_a_note, test_metric_output_is_truncated_with_a_note, test_output_size_cap |
+| Proposal expiry | 15 min | proposals | test_proposals.py::test_proposal_is_stored_pending_with_actor_and_15_minute_expiry, test_expired_proposal_is_rejected |
+| Scale replicas | 1..10 | proposals | test_proposals.py::test_scale_stays_within_min_and_max |
+| Restart once per service per incident | 1 | proposals | test_proposals.py::test_restart_is_allowed_once_per_service_per_incident |
+| Model retries | 8 attempts (adaptive) | swarm_factory | decisions D12 (live only) |
+
+Deployed note: the runtime overrides node timeout (120 s) and execution timeout (600 s) for model throttling, see decisions D12.
+Live proof: limit max_tool_calls fired on runtime v3 (evidence/smoke-B_run1_limit.txt), max_handoffs on v7 (evidence/v7/D_no_clear_cause.txt).
+
+Test run:
+tests/test_limits.py::test_max_handoffs_stops_a_three_agent_ring PASSED  [  9%]
+tests/test_limits.py::test_max_iterations_when_it_is_the_tighter_limit PASSED [ 18%]
+tests/test_limits.py::test_ping_pong_between_two_agents_is_detected PASSED [ 27%]
+tests/test_limits.py::test_execution_timeout PASSED                      [ 36%]
+tests/test_limits.py::test_node_timeout PASSED                           [ 45%]
+tests/test_limits.py::test_tool_call_cap_cancels_calls_beyond_the_limit PASSED [ 54%]
+tests/test_limits.py::test_limit_hit_means_no_proposal_is_stored PASSED  [ 63%]
+tests/test_limits.py::test_description_over_8000_characters_is_rejected_before_any_model_call PASSED [ 72%]
+tests/test_tools.py::test_log_output_is_truncated_with_a_note PASSED     [ 81%]
+tests/test_tools.py::test_metric_output_is_truncated_with_a_note PASSED  [ 90%]
+tests/test_tools.py::test_output_size_cap PASSED                         [100%]
+====================== 11 passed, 46 deselected in 0.96s =======================
+tests/test_proposals.py::test_proposal_is_stored_pending_with_actor_and_15_minute_expiry PASSED [ 10%]
+tests/test_proposals.py::test_expired_proposal_is_rejected PASSED        [ 20%]
+tests/test_proposals.py::test_scale_stays_within_min_and_max[1-True] PASSED [ 30%]
+tests/test_proposals.py::test_scale_stays_within_min_and_max[10-True] PASSED [ 40%]
+tests/test_proposals.py::test_scale_stays_within_min_and_max[0-False] PASSED [ 50%]
+tests/test_proposals.py::test_scale_stays_within_min_and_max[11-False] PASSED [ 60%]
+tests/test_proposals.py::test_scale_stays_within_min_and_max[5-False] PASSED [ 70%]
+tests/test_proposals.py::test_scale_stays_within_min_and_max[True-False] PASSED [ 80%]
+tests/test_proposals.py::test_scale_stays_within_min_and_max[None-False] PASSED [ 90%]
+tests/test_proposals.py::test_restart_is_allowed_once_per_service_per_incident PASSED [100%]
+====================== 10 passed, 14 deselected in 0.02s =======================

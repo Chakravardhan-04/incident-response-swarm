@@ -16,7 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .agents import ModelFactory
 from .audit import AuditLog
-from .authz import AllowlistAuthenticator, Authenticator
+from .authz import AllowlistAuthenticator, Authenticator, SignedTokenAuthenticator
 from .config import Settings
 from .context import IncidentContext
 from .proposals import ApprovalService, InMemoryProposalStore, ProposalStore
@@ -47,6 +47,7 @@ class ApproveRequest(_Strict):
     incident_id: str = Field(pattern=ID_PATTERN)
     proposal_id: str = Field(pattern=ID_PATTERN)
     decision: Literal["approve", "reject"]
+    approval_token: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
 
 
 def error_event(code: str, message: str) -> dict[str, Any]:
@@ -82,8 +83,11 @@ class IncidentService:
         audit: AuditLog | None = None,
     ) -> None:
         self.settings = settings
-        self.audit = audit or AuditLog(settings.audit_path)
-        self.authenticator = authenticator or AllowlistAuthenticator(settings.approvers)
+        self.audit = audit or AuditLog(settings.audit_path, settings.audit_stdout)
+        if authenticator is None:
+            authenticator = (SignedTokenAuthenticator(settings.approver_key) if settings.approver_key
+                             else AllowlistAuthenticator(settings.approvers))
+        self.authenticator = authenticator
         self.approvals = ApprovalService(settings.policy, store or InMemoryProposalStore(), self.audit)
         self._model_factory = model_factory
 
@@ -94,7 +98,11 @@ class IncidentService:
         except ValueError as exc:
             yield error_event("invalid_request", str(exc))
             return
-        identity = self.authenticator.authenticate(request.actor_id, context)
+        if isinstance(request, ApproveRequest):
+            identity = self.authenticator.authenticate(request.actor_id, context, proof=request.approval_token,
+                                                       scope=f"{request.incident_id}:{request.proposal_id}")
+        else:
+            identity = self.authenticator.authenticate(request.actor_id, context)
         if isinstance(request, ApproveRequest):
             yield self._approve(request, identity)
             return

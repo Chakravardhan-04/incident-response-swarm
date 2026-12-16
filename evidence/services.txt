@@ -1,0 +1,15 @@
+AgentCore and AWS services used (account 705229834629, ap-south-1)
+
+| Service | Resource | Used for | Proof |
+|---|---|---|---|
+| AgentCore Runtime | IR_Swarm_incident-F7RIRR7PBI (v7, code zip, Python 3.12, PUBLIC) | streaming entrypoint for investigate and approve | evidence/smoke-test.txt |
+| AgentCore Observability | spans in CloudWatch log group aws/spans (Transaction Search on, X-Ray destination CloudWatchLogs) | trace of swarm: invoke_swarm > invoke_agent per agent > execute_tool | evidence/trace-success.txt, trace-limited.txt, trace-rejected.txt |
+| CloudWatch Logs | /aws/bedrock-agentcore/runtimes/IR_Swarm_incident-F7RIRR7PBI-DEFAULT | runtime stdout, audit lines (prefix AUDIT), EMF metrics | evidence/audit-deployed.jsonl |
+| Workload identity | default/workload-identity/IR_Swarm_incident-F7RIRR7PBI (created by Runtime) | not used by the code | - |
+| IAM | role IR_Swarm_RuntimeRole, inline policy IR_Swarm_RuntimePolicy | execution role | docs/decisions.md D16 |
+| Bedrock | in.anthropic.claude-haiku-4-5-20251001-v1:0 (inference profile) | model for all five agents | trace spans (chat ...) |
+| S3 | ir-swarm-artifacts-705229834629 (ir_swarm.zip, ir_swarm_v3_backup.zip) | code artifact | docs/deploy.md |
+| CloudWatch Logs resource policy | IR_Swarm_TransactionSearch | lets X-Ray write spans to aws/spans | docs/deploy.md |
+
+Not used: AgentCore Memory, Gateway, Identity inbound auth (approver role uses a signed token instead, decisions D3),
+Code Interpreter, Browser. Proposal store is in process memory, valid only within one session (decisions D4).

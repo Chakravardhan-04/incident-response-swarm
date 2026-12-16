@@ -1,0 +1,10 @@
+Traces: approval calls on runtime v7, session v7-A-1797345150-session-xxxxxxxxxxxxxx, in call order (see evidence/v7/A-approval.txt).
+Source: CloudWatch aws/spans. Approval never runs a model, so each trace is the single HTTP span.
+
+traceId 6b2150e22af7d4884d7896e04a1ba4b7  133.6ms http 200  bob (non-approver), no token -> not_authorised
+traceId 6b2150e322d12c917c098a8a6dd4ef25    2.1ms http 200  alice claims approver id, no token -> not_authorised
+traceId 6b2150e41957581418e0bc801ff9f2e7    2.0ms http 200  mallory reuses alice's token -> not_authorised
+traceId 6b2150e504946a983b97d31979dd62f4    2.0ms http 200  alice token for another incident -> not_authorised
+traceId 6b2150e622831012283efd661a3ae87f    2.0ms http 200  alice with valid signed token -> executed
+traceId 6b2150e70326f78055d5ced6105bce62    2.7ms http 200  alice repeats -> already_used
+traceId 6b2150e86eac115531cd659321a4c237    1.8ms http 200  valid token, wrong incident id -> wrong_incident

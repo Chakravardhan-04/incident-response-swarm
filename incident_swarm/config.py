@@ -54,15 +54,26 @@ class Settings:
     model_id: str | None = None
     region: str | None = None
     approvers: frozenset[str] = frozenset()
+    bedrock_max_attempts: int = 8
+    approver_key: str | None = None
+    audit_stdout: bool = False
 
     @classmethod
     def from_env(cls) -> "Settings":
         approvers = frozenset(
             a.strip() for a in os.environ.get("INCIDENT_APPROVERS", "").split(",") if a.strip()
         )
+        limits = Limits(
+            node_timeout_s=float(os.environ.get("INCIDENT_NODE_TIMEOUT_S", Limits.node_timeout_s)),
+            execution_timeout_s=float(os.environ.get("INCIDENT_EXECUTION_TIMEOUT_S", Limits.execution_timeout_s)),
+        )
         return cls(
+            limits=limits,
+            bedrock_max_attempts=int(os.environ.get("INCIDENT_BEDROCK_MAX_ATTEMPTS", cls.bedrock_max_attempts)),
             audit_path=Path(os.environ.get("INCIDENT_AUDIT_PATH", str(ROOT / "audit" / "audit.jsonl"))),
             model_id=os.environ.get("INCIDENT_MODEL_ID"),
             region=os.environ.get("INCIDENT_REGION"),
             approvers=approvers,
+            approver_key=os.environ.get("INCIDENT_APPROVER_KEY") or None,
+            audit_stdout=os.environ.get("INCIDENT_AUDIT_STDOUT", "") == "1",
         )

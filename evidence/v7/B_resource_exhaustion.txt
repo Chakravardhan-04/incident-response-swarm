@@ -1,0 +1,136 @@
+data: {"type": "evidence", "ts": "2026-12-15T14:33:18.613+00:00", "evidence_id": "get_topology:checkout", "source": "topology", "service": "checkout"}
+
+data: {"type": "tool", "ts": "2026-12-15T14:33:18.615+00:00", "name": "get_topology", "agent": "triage", "duration_ms": 0, "status": "success", "cancelled": false}
+
+data: {"type": "handoff", "ts": "2026-12-15T14:33:26.273+00:00", "from": "triage", "to": "metrics_analyst", "reason": "Incident I-d5a021515dae: checkout service has elevated p99 latency (>2s) for 30 minutes. Need to analyze metric time series for checkout and its dependencies (payments, inventory) to identify what cha"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.518+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-030", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.518+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-031", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.518+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-032", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.518+00:00", "evidence_id": "get_metric:M-checkout-error_rate-030", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.518+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-033", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.518+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-034", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.518+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-035", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.518+00:00", "evidence_id": "get_metric:M-checkout-latency_p99_ms-036", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.519+00:00", "evidence_id": "get_metric:M-payments-latency_p99_ms-030", "source": "metrics", "service": "payments"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.519+00:00", "evidence_id": "get_metric:M-inventory-latency_p99_ms-030", "source": "metrics", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.519+00:00", "evidence_id": "get_metric:M-payments-latency_p99_ms-031", "source": "metrics", "service": "payments"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.520+00:00", "evidence_id": "get_metric:M-checkout-error_rate-031", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.520+00:00", "evidence_id": "get_metric:M-checkout-error_rate-032", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.520+00:00", "evidence_id": "get_metric:M-checkout-error_rate-033", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.520+00:00", "evidence_id": "get_metric:M-checkout-error_rate-034", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.520+00:00", "evidence_id": "get_metric:M-checkout-error_rate-035", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.520+00:00", "evidence_id": "get_metric:M-checkout-error_rate-036", "source": "metrics", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.520+00:00", "evidence_id": "get_metric:M-inventory-latency_p99_ms-031", "source": "metrics", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.520+00:00", "evidence_id": "get_metric:M-payments-latency_p99_ms-032", "source": "metrics", "service": "payments"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.520+00:00", "evidence_id": "get_metric:M-payments-latency_p99_ms-033", "source": "metrics", "service": "payments"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.520+00:00", "evidence_id": "get_metric:M-payments-latency_p99_ms-034", "source": "metrics", "service": "payments"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.520+00:00", "evidence_id": "get_metric:M-payments-latency_p99_ms-035", "source": "metrics", "service": "payments"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.520+00:00", "evidence_id": "get_metric:M-payments-latency_p99_ms-036", "source": "metrics", "service": "payments"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.520+00:00", "evidence_id": "get_metric:M-inventory-latency_p99_ms-032", "source": "metrics", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.520+00:00", "evidence_id": "get_metric:M-inventory-latency_p99_ms-033", "source": "metrics", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.520+00:00", "evidence_id": "get_metric:M-inventory-latency_p99_ms-034", "source": "metrics", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.520+00:00", "evidence_id": "get_metric:M-inventory-latency_p99_ms-035", "source": "metrics", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:33:39.520+00:00", "evidence_id": "get_metric:M-inventory-latency_p99_ms-036", "source": "metrics", "service": "inventory"}
+
+data: {"type": "tool", "ts": "2026-12-15T14:33:39.521+00:00", "name": "get_metric", "agent": "metrics_analyst", "duration_ms": 3, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T14:33:39.523+00:00", "name": "get_metric", "agent": "metrics_analyst", "duration_ms": 4, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T14:33:39.524+00:00", "name": "get_metric", "agent": "metrics_analyst", "duration_ms": 6, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T14:33:39.525+00:00", "name": "get_metric", "agent": "metrics_analyst", "duration_ms": 5, "status": "success", "cancelled": false}
+
+data: {"type": "handoff", "ts": "2026-12-15T14:33:45.981+00:00", "from": "metrics_analyst", "to": "deployment_reviewer", "reason": "Metrics analysis complete for incident I-d5a021515dae. Found that inventory service latency degraded from 1695ms to 3175ms over 30 minutes (M-inventory-latency_p99_ms-030 through M-inventory-latency_p"}
+
+data: {"type": "tool", "ts": "2026-12-15T14:34:00.783+00:00", "name": "list_deployments", "agent": "deployment_reviewer", "duration_ms": 0, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T14:34:02.766+00:00", "name": "list_deployments", "agent": "deployment_reviewer", "duration_ms": 0, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T14:34:05.519+00:00", "name": "list_deployments", "agent": "deployment_reviewer", "duration_ms": 0, "status": "success", "cancelled": false}
+
+data: {"type": "handoff", "ts": "2026-12-15T14:34:14.283+00:00", "from": "deployment_reviewer", "to": "log_analyst", "reason": "Deployment review complete for incident I-d5a021515dae. No recent deployments found to inventory or checkout services in the last 6 hours, ruling out code changes as the cause. Metrics analysis confir"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.499+00:00", "evidence_id": "search_logs:L-0097", "source": "logs", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.499+00:00", "evidence_id": "search_logs:L-0099", "source": "logs", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.499+00:00", "evidence_id": "search_logs:L-0101", "source": "logs", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.499+00:00", "evidence_id": "search_logs:L-0106", "source": "logs", "service": "checkout"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.500+00:00", "evidence_id": "search_logs:L-0094", "source": "logs", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.500+00:00", "evidence_id": "search_logs:L-0096", "source": "logs", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.500+00:00", "evidence_id": "search_logs:L-0098", "source": "logs", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.500+00:00", "evidence_id": "search_logs:L-0100", "source": "logs", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.500+00:00", "evidence_id": "search_logs:L-0105", "source": "logs", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.500+00:00", "evidence_id": "search_logs:L-0107", "source": "logs", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.500+00:00", "evidence_id": "search_logs:L-0071", "source": "logs", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.501+00:00", "evidence_id": "search_logs:L-0073", "source": "logs", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.501+00:00", "evidence_id": "search_logs:L-0074", "source": "logs", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.501+00:00", "evidence_id": "search_logs:L-0077", "source": "logs", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.501+00:00", "evidence_id": "search_logs:L-0079", "source": "logs", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.501+00:00", "evidence_id": "search_logs:L-0083", "source": "logs", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.501+00:00", "evidence_id": "search_logs:L-0084", "source": "logs", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.501+00:00", "evidence_id": "search_logs:L-0088", "source": "logs", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.501+00:00", "evidence_id": "search_logs:L-0089", "source": "logs", "service": "inventory"}
+
+data: {"type": "evidence", "ts": "2026-12-15T14:34:26.501+00:00", "evidence_id": "search_logs:L-0091", "source": "logs", "service": "inventory"}
+
+data: {"type": "tool", "ts": "2026-12-15T14:34:26.501+00:00", "name": "search_logs", "agent": "log_analyst", "duration_ms": 2, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T14:34:26.502+00:00", "name": "search_logs", "agent": "log_analyst", "duration_ms": 2, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T14:34:26.504+00:00", "name": "search_logs", "agent": "log_analyst", "duration_ms": 3, "status": "success", "cancelled": false}
+
+data: {"type": "tool", "ts": "2026-12-15T14:34:26.505+00:00", "name": "search_logs", "agent": "log_analyst", "duration_ms": 4, "status": "success", "cancelled": false}
+
+data: {"type": "handoff", "ts": "2026-12-15T14:34:34.156+00:00", "from": "log_analyst", "to": "remediation_planner", "reason": "Log analysis complete. Root cause identified: Inventory service worker pool saturation starting at 11:20 UTC, escalating to queue_depth=560 by 11:47 UTC. This caused request timeouts in inventory (11:"}
+
+data: {"type": "tool", "ts": "2026-12-15T14:34:48.021+00:00", "name": "submit_report", "agent": "remediation_planner", "duration_ms": 1, "status": "success", "cancelled": false}
+
+data: {"type": "proposal", "ts": "2026-12-15T14:34:48.581+00:00", "proposal_id": "P-0b59e45f13c7", "action": "scale_service", "target": "inventory", "risk": "low", "expires_at": "2026-12-15T14:49:48.581336+00:00"}
+
+data: {"type": "final", "operation": "investigate", "request_id": "R-adae384c1c23", "incident_id": "I-d5a021515dae", "path": ["triage", "metrics_analyst", "deployment_reviewer", "log_analyst", "remediation_planner"], "evidence_count": 49, "status": "complete", "limit": null, "report": {"summary": "Checkout p99 latency alarm (>2 seconds for 30 minutes) was caused by inventory service worker pool saturation. Starting at 11:20 UTC, inventory worker queue depth escalated to 560 by 11:47 UTC, causing inventory request timeouts and slow responses (2500-3400ms) that propagated to checkout calls, degrading checkout p99 latency from 907ms to 1683ms. No code deployments or external dependency failures were detected.", "timeline": [{"ts": "11:20 UTC", "event": "Inventory service worker pool saturation begins"}, {"ts": "11:47 UTC", "event": "Inventory worker queue_depth reaches 560"}, {"ts": "11:48 UTC", "event": "Inventory request timeouts start occurring"}, {"ts": "11:50 UTC", "event": "Checkout calls to inventory show 2500-3400ms latency; checkout p99 latency begins degrading"}, {"ts": "11:30 UTC onwards", "event": "Checkout p99 latency degrades from 907ms to 1683ms"}], "hypotheses": [{"text": "Inventory service worker pool saturation caused request queue buildup (queue_depth=560), leading to timeouts and slow responses that propagated to checkout service, degrading its p99 latency above 2 seconds.", "confidence": 0.95}, {"text": "Temporary traffic spike to inventory service overwhelmed the worker pool capacity without any code deployment or external dependency failure.", "confidence": 0.85}], "root_cause": "Inventory service worker pool saturation starting at 11:20 UTC, escalating to queue_depth=560 by 11:47 UTC. This caused inventory request timeouts and slow responses (2500-3400ms) that directly propagated to checkout service calls, degrading checkout p99 latency from 907ms to 1683ms.", "evidence_ids": ["get_metric:M-checkout-latency_p99_ms-030", "get_metric:M-checkout-latency_p99_ms-036", "get_metric:M-inventory-latency_p99_ms-030", "get_metric:M-inventory-latency_p99_ms-036", "search_logs:L-0071", "search_logs:L-0073", "search_logs:L-0074", "search_logs:L-0077", "search_logs:L-0079", "search_logs:L-0083", "search_logs:L-0084", "search_logs:L-0088", "search_logs:L-0089", "search_logs:L-0091", "search_logs:L-0094", "search_logs:L-0096", "search_logs:L-0097", "search_logs:L-0098", "search_logs:L-0099", "search_logs:L-0100"], "proposal": {"action": "scale_service", "target": "inventory", "parameters": {"replicas": 3}, "evidence_ids": ["search_logs:L-0071", "search_logs:L-0073", "search_logs:L-0074", "get_metric:M-inventory-latency_p99_ms-030", "get_metric:M-inventory-latency_p99_ms-036"], "risk": "low"}, "justification": null, "status": "complete", "unresolved_refs": [], "proposal_id": "P-0b59e45f13c7", "notes": []}, "proposal_id": "P-0b59e45f13c7"}
+

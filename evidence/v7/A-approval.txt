@@ -1,0 +1,36 @@
+session v7-A-1797345150-session-xxxxxxxxxxxxxx incident I-1ef3adb1f33f proposal P-80e7c1a5673d
+## bob (non-approver), no token
+latency 1047ms
+data: {"type": "final", "operation": "approve", "request_id": "R-18f17437475f175e", "ok": false, "status": "rejected", "reason": "not_authorised", "proposal_id": "P-80e7c1a5673d"}
+
+
+## alice claims approver id, no token
+latency 800ms
+data: {"type": "final", "operation": "approve", "request_id": "R-18f174377a516974", "ok": false, "status": "rejected", "reason": "not_authorised", "proposal_id": "P-80e7c1a5673d"}
+
+
+## mallory reuses alice's token
+latency 807ms
+data: {"type": "final", "operation": "approve", "request_id": "R-18f17437acc01a06", "ok": false, "status": "rejected", "reason": "not_authorised", "proposal_id": "P-80e7c1a5673d"}
+
+
+## alice token for another incident
+latency 753ms
+data: {"type": "final", "operation": "approve", "request_id": "R-18f17437dc750027", "ok": false, "status": "rejected", "reason": "not_authorised", "proposal_id": "P-80e7c1a5673d"}
+
+
+## alice with valid signed token
+latency 781ms
+data: {"type": "final", "operation": "approve", "request_id": "R-18f174380d570f82", "ok": true, "status": "executed", "proposal_id": "P-80e7c1a5673d", "action_result": {"action": "rollback_deployment", "target": "D-A04", "parameters": {}, "simulated": true, "executed_at": "2026-12-15T14:38:30.388375+00:00"}}
+
+
+## alice repeats (idempotent)
+latency 796ms
+data: {"type": "final", "operation": "approve", "request_id": "R-18f174383ea0af54", "ok": false, "status": "rejected", "reason": "already_used", "proposal_id": "P-80e7c1a5673d"}
+
+
+## valid token but wrong incident id
+latency 839ms
+data: {"type": "final", "operation": "approve", "request_id": "R-18f1743872ae4cef", "ok": false, "status": "rejected", "reason": "wrong_incident", "proposal_id": "P-80e7c1a5673d"}
+
+

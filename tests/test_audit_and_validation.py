@@ -120,3 +120,16 @@ async def test_concurrent_investigations_do_not_share_state(tmp_path):
     assert ev_a == ev_b  # same fixtures, but each request recorded its own copy
     wrong = await run(service, approve_payload(ea["incident_id"], eb["proposal_id"], actor="alice"))
     assert final(wrong)["reason"] == "wrong_incident"
+
+
+async def test_handoff_reason_quoting_telemetry_stays_out_of_the_audit(tmp_path):
+    from fakes import handoff, say
+    scripts = script_a()
+    scripts["triage"] = [handoff("log_analyst", "log says NullPointerException in PricingEngine"), say()]
+    service = make_service(tmp_path, scripts)
+    events = await run(service, investigate("A_bad_deployment", "checkout"))
+    first = next(e for e in events if e["type"] == "handoff")
+    assert "PricingEngine" in first["reason"]  # the stream still carries the reason (R7.1)
+    handoffs = [e for e in service.audit.read() if e["type"] == "handoff"]
+    assert handoffs and all("reason" not in e and e["reason_chars"] > 0 for e in handoffs)
+    assert "PricingEngine" not in service.audit.path.read_text()

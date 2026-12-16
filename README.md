@@ -21,10 +21,23 @@ uv pip install --python .venv/bin/python -r requirements.txt pytest pytest-async
 | `incident_swarm/steering.py`, `limits.py`, `audit.py`, `events.py` | steering, caps, audit hook, event stream |
 | `scenarios/` | A bad deployment, B resource exhaustion, C hostile log, D no clear cause (`scripts/make_fixtures.py` regenerates them) |
 | `tests/` | scripted-model tests |
+| `scripts/sign_approval.py`, `scripts/teardown.sh` | approver client token, teardown |
 
 ## Request shapes
 ```json
 {"operation":"investigate","actor_id":"bob","scenario":"A_bad_deployment","service":"checkout","description":"checkout is failing"}
-{"operation":"approve","actor_id":"alice","incident_id":"I-...","proposal_id":"P-...","decision":"approve"}
+{"operation":"approve","actor_id":"alice","incident_id":"I-...","proposal_id":"P-...","decision":"approve","approval_token":"<hmac>"}
 ```
-Live runs need `INCIDENT_MODEL_ID`, `INCIDENT_REGION` and `INCIDENT_APPROVERS` (comma-separated ids, local runs only).
+Live runs need `INCIDENT_MODEL_ID` and `INCIDENT_REGION`. The approver role comes from `approval_token` when `INCIDENT_APPROVER_KEY` is set
+(deployed, `scripts/sign_approval.py`), otherwise from the `INCIDENT_APPROVERS` allowlist (local runs only). See decisions D3.
+
+## Deployed (AWS account 705229834629, ap-south-1, profile `team-a-705`)
+| Resource | Name |
+|---|---|
+| AgentCore runtime | `IR_Swarm_incident` (id `IR_Swarm_incident-F7RIRR7PBI`, code zip, Python 3.12 arm64, PUBLIC network) |
+| IAM role / policy | `IR_Swarm_RuntimeRole` / `IR_Swarm_RuntimePolicy` (Bedrock invoke on Haiku 4.5, logs, X-Ray, metrics) |
+| S3 artifact bucket | `ir-swarm-artifacts-705229834629` (`ir_swarm.zip`) (S3 names cannot hold `_` or capitals) |
+| Model | `in.anthropic.claude-haiku-4-5-20251001-v1:0` |
+
+Full deploy, smoke test and teardown: `docs/deploy.md`. Evidence: `evidence/` (smoke-test, traces, audit, caps, services, deploy log).
+Cost: `docs/cost-estimate.md`. Teardown: `scripts/teardown.sh`.

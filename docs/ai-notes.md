@@ -16,3 +16,10 @@ Re-run the named test yourself before the viva.
    deployed mechanism is still open.
 6. **Mutation check.** I broke six rules on purpose (fail-open steering, no single-use check, no regeneration, no tool cap, no ping-pong window, no audit hook).
    Each made tests fail, then I restored the code. Without this, passing tests would not prove the tests check anything.
+7. **Green offline, red live.** Scenario B passed with the scripted model but hit the 20-call cap twice on the live model. The event stream
+   showed why: 9 parallel metric calls in one turn, and log searches for "error" that missed WARN lines. Fixed in prompts (D13), not by raising the cap.
+8. **"Observability is on" was assumed.** The runtime used `opentelemetry-instrument`, but the package lacked the AWS distro, so no spans existed.
+   Caught by looking for `aws/spans` and finding nothing (D14).
+9. **Turning tracing on leaked prompts.** The distro's log exporter wrote full conversations to CloudWatch. Caught by searching the log group for fixture
+   text; fixed with `OTEL_LOGS_EXPORTER=none` and re-checked (D17). Same search found model handoff reasons quoting log lines in the audit (D15).
+10. **Payload identity was trusted when deployed.** Replaced by a signed token and proved live with a spoofed `actor_id` (D3).

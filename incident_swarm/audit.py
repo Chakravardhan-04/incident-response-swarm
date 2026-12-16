@@ -8,6 +8,7 @@ contents are never written: only tool names, validated arguments, ids and counts
 from __future__ import annotations
 
 import json
+import sys
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,8 +23,9 @@ _SAFE_ARG_TOOLS = {"search_logs", "get_metric", "list_deployments", "get_topolog
 class AuditLog:
     """Thread-safe JSON-lines writer. Opened in append mode only."""
 
-    def __init__(self, path: Path) -> None:
+    def __init__(self, path: Path, mirror_stdout: bool = False) -> None:
         self.path = Path(path)
+        self._mirror = mirror_stdout  # on AgentCore, stdout reaches CloudWatch Logs; the local file is lost with the session
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
 
@@ -32,6 +34,8 @@ class AuditLog:
         line = json.dumps(entry, default=str, separators=(",", ":"))
         with self._lock, self.path.open("a", encoding="utf-8") as fh:
             fh.write(line + "\n")
+            if self._mirror:
+                print(f"AUDIT {line}", file=sys.stdout, flush=True)
         return entry
 
     def read(self) -> list[dict[str, Any]]:
@@ -62,8 +66,9 @@ class AuditHook(HookProvider):
         if name == "handoff_to_agent":
             reason = str(tool_input.get("message", ""))[:REASON_LIMIT]
             target = str(tool_input.get("agent_name", ""))
+            # The reason is model text that may quote telemetry, so the audit keeps only its length (R7.2).
             self._audit.record("handoff", **self._ids, tool_use_id=event.tool_use["toolUseId"], from_agent=agent,
-                               to_agent=target, reason=reason, status=status, cancelled=cancelled)
+                               to_agent=target, reason_chars=len(reason), status=status, cancelled=cancelled)
             if status == "success" and not cancelled:
                 self._sink.emit("handoff", **{"from": agent, "to": target, "reason": reason})
             return

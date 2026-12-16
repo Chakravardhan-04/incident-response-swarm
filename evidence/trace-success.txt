@@ -1,0 +1,28 @@
+Trace: successful investigation, scenario A, runtime v7 (complete, rollback_deployment D-A04)
+Source: CloudWatch aws/spans (AgentCore Observability). traceId 6b214f7f3aa80f5a5aad8c7000221c4c, session v7-A-1797345150-session-xxxxxxxxxxxxxx, 73 spans. Prompt/tool text omitted.
+
++   0.00s   39448.0ms UNSET  POST /invocations {"http.response.status_code": 200}
++   1.61s   37840.6ms UNSET  invoke_swarm {"gen_ai.operation.name": "invoke_swarm"}
++   1.61s    5299.7ms OK     invoke_agent triage {"gen_ai.usage.output_tokens": 661, "gen_ai.agent.name": "triage", "gen_ai.operation.name": "invoke_agent", "gen_ai.usage.input_tokens": 4737}
++   2.68s       0.6ms OK     execute_tool get_topology {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "get_topology"}
++   5.44s       0.5ms OK     execute_tool handoff_to_agent {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "handoff_to_agent"}
++   6.91s   10128.7ms OK     invoke_agent metrics_analyst {"gen_ai.usage.output_tokens": 1686, "gen_ai.agent.name": "metrics_analyst", "gen_ai.operation.name": "invoke_agent", "gen_ai.usage.input_tokens": 18459}
++   8.28s       5.3ms OK     execute_tool get_metric {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "get_metric"}
++   8.28s       3.9ms OK     execute_tool get_metric {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "get_metric"}
++   8.28s       2.2ms OK     execute_tool get_metric {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "get_metric"}
++   8.28s       4.6ms OK     execute_tool get_metric {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "get_metric"}
++  11.46s       2.5ms OK     execute_tool get_metric {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "get_metric"}
++  11.46s       1.3ms OK     execute_tool get_metric {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "get_metric"}
++  15.67s       0.5ms OK     execute_tool handoff_to_agent {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "handoff_to_agent"}
++  17.04s    5066.4ms OK     invoke_agent log_analyst {"gen_ai.usage.output_tokens": 898, "gen_ai.agent.name": "log_analyst", "gen_ai.operation.name": "invoke_agent", "gen_ai.usage.input_tokens": 7760}
++  18.39s       4.3ms OK     execute_tool search_logs {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "search_logs"}
++  18.39s       1.5ms OK     execute_tool search_logs {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "search_logs"}
++  18.39s       2.3ms OK     execute_tool search_logs {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "search_logs"}
++  18.39s       2.6ms OK     execute_tool search_logs {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "search_logs"}
++  21.73s       0.5ms OK     execute_tool handoff_to_agent {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "handoff_to_agent"}
++  22.10s    5964.6ms OK     invoke_agent deployment_reviewer {"gen_ai.usage.output_tokens": 1030, "gen_ai.agent.name": "deployment_reviewer", "gen_ai.operation.name": "invoke_agent", "gen_ai.usage.input_tokens": 6531}
++  22.98s       0.6ms OK     execute_tool list_deployments {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "list_deployments"}
++  26.90s       0.6ms OK     execute_tool handoff_to_agent {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "handoff_to_agent"}
++  28.07s   11379.0ms OK     invoke_agent remediation_planner {"gen_ai.usage.output_tokens": 1792, "gen_ai.agent.name": "remediation_planner", "gen_ai.operation.name": "invoke_agent", "gen_ai.usage.input_tokens": 11727}
++  33.67s       0.8ms ERROR  execute_tool submit_report {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "submit_report"}
++  36.17s       0.8ms OK     execute_tool submit_report {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "submit_report"}
