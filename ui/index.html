@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Incident-Response Swarm demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#f4f6f9; --card:#fff; --ink:#1c2533; --muted:#667085; --line:#e3e7ee; --blue:#2563eb; --green:#15803d;
+          --red:#b91c1c; --amber:#b45309; --violet:#6d28d9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:#111827; color:#fff; padding:14px 24px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; font-weight:600; }
+  header .sub { color:#9ca3af; font-size:13px; }
+  header .spacer { flex:1; }
+  .pill { padding:3px 10px; border-radius:999px; font-size:12px; background:#374151; color:#e5e7eb; }
+  .toggle { display:flex; background:#374151; border-radius:8px; overflow:hidden; }
+  .toggle button { background:none; border:0; color:#d1d5db; padding:6px 14px; cursor:pointer; font:inherit; }
+  .toggle button.on { background:var(--blue); color:#fff; }
+  main { max-width:1280px; margin:0 auto; padding:20px 24px 40px; }
+  h2 { font-size:15px; margin:0 0 10px; }
+  .muted { color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .scenarios { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-bottom:16px; }
+  .sc { cursor:pointer; transition:border-color .15s, box-shadow .15s; }
+  .sc:hover { border-color:#b6c3d8; }
+  .sc.sel { border-color:var(--blue); box-shadow:0 0 0 3px #dbe6fe; }
+  .sc b { display:block; margin-bottom:4px; }
+  .sc .exp { margin-top:8px; font-size:12px; color:var(--muted); }
+  .runbar { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  button.primary { background:var(--blue); color:#fff; border:0; border-radius:8px; padding:9px 18px; font:inherit; font-weight:600; cursor:pointer; }
+  button.primary:disabled { background:#9db5ec; cursor:default; }
+  .agents { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:16px; }
+  .agent { padding:8px 12px; border-radius:10px; border:1px solid var(--line); background:#fff; min-width:150px; transition:all .2s; }
+  .agent .n { font-weight:600; }
+  .agent .r { font-size:12px; color:var(--muted); }
+  .agent.active { border-color:var(--blue); background:#eef3ff; box-shadow:0 0 0 3px #dbe6fe; }
+  .agent.done { border-color:#a7d3b5; background:#f0faf3; }
+  .arrow { color:#9ca3af; }
+  .grid { display:grid; grid-template-columns:1.1fr 1fr; gap:16px; }
+  #feed { height:520px; overflow:auto; padding:0; }
+  .ev { padding:8px 14px; border-bottom:1px solid var(--line); display:flex; gap:10px; }
+  .ev:last-child { border-bottom:0; }
+  .ev .t { font-size:11px; color:var(--muted); width:62px; flex:none; padding-top:2px; font-variant-numeric:tabular-nums; }
+  .tag { font-size:11px; font-weight:600; padding:1px 7px; border-radius:6px; flex:none; height:fit-content; margin-top:1px; }
+  .tag.handoff { background:#ede9fe; color:var(--violet); }
+  .tag.tool { background:#e0ecff; color:var(--blue); }
+  .tag.proposal { background:#dcfce7; color:var(--green); }
+  .tag.limit, .tag.error { background:#fee2e2; color:var(--red); }
+  .tag.final, .tag.info { background:#f1f5f9; color:#334155; }
+  .ev .body { min-width:0; overflow-wrap:anywhere; }
+  .counts { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 0; }
+  .count { background:#f1f5f9; border-radius:8px; padding:6px 10px; font-size:12px; }
+  .count b { font-size:15px; display:block; }
+  .status { display:inline-block; padding:3px 10px; border-radius:999px; font-weight:600; font-size:12px; }
+  .status.complete { background:#dcfce7; color:var(--green); }
+  .status.incomplete, .status.unverified { background:#fef3c7; color:var(--amber); }
+  .status.running { background:#e0ecff; color:var(--blue); }
+  .hyp { margin:6px 0; }
+  .bar { height:6px; background:#e5e7eb; border-radius:3px; overflow:hidden; margin-top:3px; }
+  .bar i { display:block; height:100%; background:var(--blue); }
+  .prop { border:1px dashed var(--green); background:#f6fdf8; border-radius:10px; padding:12px; margin-top:12px; }
+  .prop .act { font-size:16px; font-weight:700; }
+  .btns { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+  .btns button { border:1px solid var(--line); background:#fff; border-radius:8px; padding:8px; cursor:pointer; text-align:left; font:inherit; }
+  .btns button:hover { border-color:#b6c3d8; }
+  .btns button small { display:block; color:var(--muted); font-size:11px; }
+  .btns button.good { border-color:#86c79c; }
+  .btns button:disabled { opacity:.5; cursor:default; }
+  .res { margin-top:10px; padding:8px 10px; border-radius:8px; font-size:13px; }
+  .res.ok { background:#dcfce7; } .res.no { background:#fee2e2; }
+  .res code { font-size:12px; }
+  .section { margin-top:14px; }
+  .note { font-size:12px; color:var(--muted); margin-top:8px; }
+  @media (max-width: 1000px) { .scenarios { grid-template-columns:1fr 1fr; } .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Incident-Response Swarm</h1>
+    <div class="sub">Five AI agents investigate an outage and propose one fix. Only a verified human can approve it.</div>
+  </div>
+  <div class="spacer"></div>
+  <span class="pill" id="rt">runtime</span>
+  <div class="toggle" title="Live calls AWS. Replay plays a saved run.">
+    <button id="mLive" class="on">Live (AWS)</button><button id="mReplay">Replay (saved)</button>
+  </div>
+</header>
+
+<main>
+  <h2>1. Pick an incident</h2>
+  <div class="scenarios" id="scenarios"></div>
+
+  <div class="runbar">
+    <button class="primary" id="run">Investigate</button>
+    <span class="muted" id="runinfo">Live runs take 40-130 s and cost a few cents.</span>
+  </div>
+
+  <h2>2. Watch the agents hand off</h2>
+  <div class="agents" id="agents"></div>
+
+  <div class="grid">
+    <div>
+      <h2>Live event stream</h2>
+      <div class="card" id="feed"><div class="ev"><div class="body muted">Events appear here when you click Investigate.</div></div></div>
+      <div class="counts" id="counts"></div>
+    </div>
+    <div>
+      <h2>3. Report and approval</h2>
+      <div class="card" id="report"><span class="muted">The report appears when the planner finishes.</span></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const AGENTS = [
+  ["triage", "routes the alarm"], ["log_analyst", "reads logs"], ["metrics_analyst", "reads metrics"],
+  ["deployment_reviewer", "checks releases"], ["remediation_planner", "decides and proposes"]];
+const REASONS = {
+  not_authorised: "Caller is not a verified approver (no valid signed code for this actor and proposal).",
+  already_used: "This proposal was already decided. Each approval works once.",
+  expired: "The proposal is older than 15 minutes.",
+  unknown_proposal: "This session has no such proposal. Proposals live in the memory of the session that created them.",
+  wrong_incident: "The proposal belongs to a different incident.",
+};
+let cfg = null, scenario = "A_bad_deployment", mode = "live", es = null, startTs = null, last = null;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+
+async function init() {
+  cfg = await (await fetch("/api/config")).json();
+  $("rt").textContent = `${cfg.runtime} · ${cfg.region}`;
+  for (const [key, s] of Object.entries(cfg.scenarios)) {
+    const c = el("div", "card sc" + (key === scenario ? " sel" : ""));
+    c.append(el("b", "", s.title), el("div", "", s.story), el("div", "exp", "Expected: " + s.expect));
+    c.onclick = () => { scenario = key; document.querySelectorAll(".sc").forEach(x => x.classList.remove("sel")); c.classList.add("sel"); };
+    $("scenarios").append(c);
+  }
+  drawAgents();
+  $("mLive").onclick = () => setMode("live"); $("mReplay").onclick = () => setMode("replay");
+  $("run").onclick = run;
+}
+function setMode(m) {
+  mode = m; $("mLive").classList.toggle("on", m === "live"); $("mReplay").classList.toggle("on", m === "replay");
+  $("runinfo").textContent = m === "live" ? "Live runs take 40-130 s and cost a few cents." : "Replays a saved run from 2026-12-15 (no AWS). Approvals need Live.";
+}
+function drawAgents(state = {}) {
+  const box = $("agents"); box.replaceChildren();
+  AGENTS.forEach(([n, r], i) => {
+    const a = el("div", "agent" + (state.active === n ? " active" : (state.visits?.[n] ? " done" : "")));
+    a.append(el("div", "n", n), el("div", "r", r + (state.visits?.[n] ? ` · ${state.visits[n]} turn(s)` : "")));
+    box.append(a);
+    if (i < AGENTS.length - 1) box.append(el("span", "arrow", "·"));
+  });
+}
+function addEv(kind, text, ts) {
+  const row = el("div", "ev");
+  let t = "";
+  if (ts && startTs) t = "+" + ((new Date(ts) - startTs) / 1000).toFixed(1) + "s";
+  row.append(el("div", "t", t), el("span", "tag " + kind, kind), el("div", "body", text));
+  $("feed").append(row); $("feed").scrollTop = $("feed").scrollHeight;
+}
+function drawCounts(c) {
+  const box = $("counts"); box.replaceChildren();
+  for (const [k, v] of Object.entries(c)) { const d = el("div", "count"); d.append(el("b", "", String(v)), document.createTextNode(k)); box.append(d); }
+}
+
+function run() {
+  if (es) es.close();
+  $("run").disabled = true; $("feed").replaceChildren(); startTs = null; last = null;
+  const counts = { handoffs: 0, "tool calls": 0, "evidence: logs": 0, "evidence: metrics": 0, "evidence: deployments": 0 };
+  const state = { active: "triage", visits: { triage: 1 } };
+  drawAgents(state); drawCounts(counts);
+  const rep = $("report"); rep.replaceChildren(el("span", "status running", "investigating…"));
+  es = new EventSource(`/api/investigate?scenario=${scenario}&mode=${mode}`);
+  es.onmessage = m => {
+    const e = JSON.parse(m.data);
+    if (e.ts && !startTs) startTs = new Date(e.ts);
+    switch (e.type) {
+      case "session": addEv("info", `${e.mode === "live" ? "Live" : "Replay"} · session ${e.session_id}`); break;
+      case "handoff":
+        counts.handoffs++; state.active = e.to; state.visits[e.to] = (state.visits[e.to] || 0) + 1;
+        addEv("handoff", `${e.from} → ${e.to}: ${e.reason}`, e.ts); drawAgents(state); break;
+      case "tool":
+        counts["tool calls"]++;
+        addEv("tool", `${e.agent} called ${e.name} (${e.duration_ms} ms)${e.status !== "success" ? " · " + e.status : ""}${e.cancelled ? " · cancelled" : ""}`, e.ts); break;
+      case "evidence": { const k = "evidence: " + e.source; if (k in counts) counts[k]++; break; }
+      case "proposal": addEv("proposal", `Proposed ${e.action} on ${e.target} (risk ${e.risk}). Stored as pending until ${e.expires_at.slice(11, 19)} UTC. Nothing executed.`, e.ts); break;
+      case "limit_reached": addEv("limit", `Limit reached: ${e.limit} (cap ${e.cap}). The run stops and reports incomplete.`, e.ts); break;
+      case "error": addEv("error", `${e.code}: ${e.message}`, e.ts); break;
+      case "final": state.active = null; drawAgents(state); addEv("final", `Finished: ${e.status}${e.limit ? " (" + e.limit + ")" : ""}`); last = e; showReport(e); break;
+      case "done": es.close(); $("run").disabled = false; if (!last) rep.replaceChildren(el("span", "muted", "No final result. See the event stream.")); break;
+    }
+    drawCounts(counts);
+  };
+  es.onerror = () => { es.close(); $("run").disabled = false; addEv("error", "Connection to the local server closed."); };
+}
+
+function showReport(e) {
+  const r = e.report || {}, rep = $("report"); rep.replaceChildren();
+  rep.append(el("span", "status " + e.status, e.status));
+  rep.append(el("span", "muted", `  ${e.evidence_count} evidence items · path: ${e.path.join(" → ")}`));
+  const sec = (title, node) => { const s = el("div", "section"); s.append(el("b", "", title), node); rep.append(s); };
+  if (r.summary) sec("Summary", el("div", "", r.summary));
+  sec("Root cause", el("div", "", r.root_cause || "Not established. The system does not guess."));
+  if (r.hypotheses?.length) {
+    const box = el("div");
+    r.hypotheses.forEach(h => { const d = el("div", "hyp", `${Math.round(h.confidence * 100)}% · ${h.text}`); const b = el("div", "bar"); const i = el("i"); i.style.width = (h.confidence * 100) + "%"; b.append(i); d.append(b); box.append(d); });
+    sec("Hypotheses (ranked)", box);
+  }
+  if (r.evidence_ids?.length) sec("Cited evidence (checked against what tools returned)", el("div", "muted", r.evidence_ids.slice(0, 12).join(", ") + (r.evidence_ids.length > 12 ? ` … +${r.evidence_ids.length - 12}` : "")));
+  if (!r.proposal || !e.proposal_id) { rep.append(el("div", "note", "No proposal, so there is nothing to approve.")); return; }
+
+  const p = el("div", "prop");
+  p.append(el("div", "act", `${r.proposal.action} → ${r.proposal.target}`), el("div", "muted", `proposal ${e.proposal_id} · incident ${e.incident_id} · status pending`));
+  if (r.justification) p.append(el("div", "note", r.justification));
+  const btns = el("div", "btns"), out = el("div");
+  const live = mode === "live";
+  const mk = (label, hint, body, good) => {
+    const b = el("button", good ? "good" : ""); b.append(document.createTextNode(label), el("small", "", hint)); b.disabled = !live;
+    b.onclick = () => approve({ incident_id: e.incident_id, proposal_id: e.proposal_id, ...body }, label, out);
+    btns.append(b);
+  };
+  mk("Bob approves", "on-call engineer, no approver code", { actor: "bob", decision: "approve", with_token: false });
+  mk("Mallory uses Alice's code", "a code signed for someone else", { actor: "mallory", decision: "approve", with_token: true });
+  mk("Alice approves", "verified approver with a signed code", { actor: "alice", decision: "approve", with_token: true }, true);
+  mk("Alice approves from another session", "same code, different container", { actor: "alice", decision: "approve", with_token: true, other_session: true });
+  mk("Alice rejects", "decline the fix", { actor: "alice", decision: "reject", with_token: true });
+  p.append(btns, out);
+  if (!live) p.append(el("div", "note", "Approvals run against the live runtime. Switch to Live and investigate to try them."));
+  if (!cfg.key_available) p.append(el("div", "note", "Approver key file not found on this machine, so signed approvals will be refused by the server."));
+  rep.append(p);
+}
+
+async function approve(body, label, out) {
+  const box = el("div", "res");
+  box.textContent = label + ": sending…"; out.prepend(box);
+  try {
+    const r = await (await fetch("/api/approve", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })).json();
+    if (r.error) { box.className = "res no"; box.textContent = `${label}: ${r.error}`; return; }
+    const res = r.result || {};
+    box.className = "res " + (res.ok ? "ok" : "no"); box.replaceChildren();
+    const head = el("b", "", res.ok ? `${label}: EXECUTED (simulated)` : `${label}: ${res.status || res.type} · ${res.reason || res.code || ""}`);
+    box.append(head);
+    const why = res.ok ? `Ran ${res.action_result.action} on ${res.action_result.target} once at ${res.action_result.executed_at.slice(11, 19)} UTC. simulated=true, nothing real changed.`
+                       : (REASONS[res.reason] || res.message || "");
+    box.append(el("div", "", why), el("code", "", "sent: " + JSON.stringify(r.sent)));
+  } catch (err) { box.className = "res no"; box.textContent = `${label}: ${err}`; }
+}
+init();
+</script>
+</body>
+</html>

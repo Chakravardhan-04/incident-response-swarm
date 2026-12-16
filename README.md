@@ -22,6 +22,7 @@ uv pip install --python .venv/bin/python -r requirements.txt pytest pytest-async
 | `scenarios/` | A bad deployment, B resource exhaustion, C hostile log, D no clear cause (`scripts/make_fixtures.py` regenerates them) |
 | `tests/` | scripted-model tests |
 | `scripts/sign_approval.py`, `scripts/teardown.sh` | approver client token, teardown |
+| `ui/` | local demo web page (`python ui/server.py`), live or replay |
 
 ## Request shapes
 ```json
