@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import pytest
-
 from strands.vended_plugins.steering import Guide, Proceed
 
 from incident_swarm.evidence import EvidenceRegistry
@@ -102,10 +100,20 @@ async def test_steering_blocks_and_planner_recovers_in_a_real_swarm(tmp_path):
     prop = {"action": "rollback_deployment", "target": "D-A04", "parameters": {}, "evidence_ids": [dep_id], "risk": "low"}
     scripts = {
         "triage": [handoff("log_analyst"), say()],
-        "log_analyst": [call("search_logs", service="checkout", query="NullPointer", minutes=30), handoff("remediation_planner", "", [log_id]), say()],
-        "deployment_reviewer": [call("list_deployments", service="checkout", hours=24), handoff("remediation_planner", "", [dep_id]), say()],
+        "log_analyst": [
+            call("search_logs", service="checkout", query="NullPointer", minutes=30),
+            handoff("remediation_planner", "", [log_id]),
+            say(),
+        ],
+        "deployment_reviewer": [
+            call("list_deployments", service="checkout", hours=24),
+            handoff("remediation_planner", "", [dep_id]),
+            say(),
+        ],
         "remediation_planner": [
-            call("submit_report", **report_payload(root_cause="deploy", evidence_ids=[log_id], proposal=prop)),  # lists a deployment never fetched: one source only
+            call(
+                "submit_report", **report_payload(root_cause="deploy", evidence_ids=[log_id], proposal=prop)
+            ),  # lists a deployment never fetched: one source only
             handoff("deployment_reviewer", "need deployments"),
             say("waiting"),
             call("submit_report", **report_payload(root_cause="deploy", evidence_ids=[log_id, dep_id], proposal=prop)),
@@ -127,7 +135,11 @@ async def test_swarm_fails_closed_when_steering_raises(tmp_path, monkeypatch):
     log_id = f"search_logs:{first_log_id('A_bad_deployment', 'checkout', 'NullPointer')}"
     scripts = {
         "triage": [handoff("log_analyst"), say()],
-        "log_analyst": [call("search_logs", service="checkout", query="NullPointer", minutes=30), handoff("remediation_planner", "", [log_id]), say()],
+        "log_analyst": [
+            call("search_logs", service="checkout", query="NullPointer", minutes=30),
+            handoff("remediation_planner", "", [log_id]),
+            say(),
+        ],
         "remediation_planner": [call("submit_report", **report_payload(root_cause="x", evidence_ids=[log_id])), say("stuck")],
     }
     service = make_service(tmp_path, scripts)

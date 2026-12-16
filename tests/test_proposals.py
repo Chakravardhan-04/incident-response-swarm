@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import threading
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -21,7 +21,7 @@ USER = Identity("bob")
 
 class Clock:
     def __init__(self):
-        self.now = datetime(2026, 3, 1, 12, 0, tzinfo=timezone.utc)
+        self.now = datetime(2026, 3, 1, 12, 0, tzinfo=UTC)
 
     def __call__(self):
         return self.now
@@ -174,9 +174,9 @@ def test_audit_log_records_proposal_and_every_decision(svc):
     svc.approve(APPROVER, "I-1", p.proposal_id, "approve", "R-b")
     svc.approve(APPROVER, "I-1", p.proposal_id, "approve", "R-c")
     lines = svc._audit.read()
-    assert [l["type"] for l in lines] == ["proposal", "approval", "approval", "approval"]
-    assert [l["outcome"] for l in lines[1:]] == ["rejected", "executed", "rejected"]
-    assert all(l["proposal_id"] == p.proposal_id and "ts" in l for l in lines)
+    assert [rec["type"] for rec in lines] == ["proposal", "approval", "approval", "approval"]
+    assert [rec["outcome"] for rec in lines[1:]] == ["rejected", "executed", "rejected"]
+    assert all(rec["proposal_id"] == p.proposal_id and "ts" in rec for rec in lines)
 
 
 def test_authenticator_assigns_the_approver_role_outside_the_model():

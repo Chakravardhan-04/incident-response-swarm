@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from dataclasses import replace
-
 import pytest
 
 from incident_swarm.config import Settings, ToolBounds
@@ -46,12 +44,15 @@ def test_output_size_cap():
     assert len(out) < 300 + 600
 
 
-@pytest.mark.parametrize("call", [
-    lambda s: s.search_logs("billing", "x", 10),
-    lambda s: s.get_metric("billing", "cpu_percent", 10),
-    lambda s: s.list_deployments("billing", 10),
-    lambda s: s.get_topology("billing"),
-])
+@pytest.mark.parametrize(
+    "call",
+    [
+        lambda s: s.search_logs("billing", "x", 10),
+        lambda s: s.get_metric("billing", "cpu_percent", 10),
+        lambda s: s.list_deployments("billing", 10),
+        lambda s: s.get_topology("billing"),
+    ],
+)
 def test_unknown_service_is_rejected_by_every_tool(call):
     svc, reg = make()
     with pytest.raises(ToolInputError, match="unknown service"):
@@ -59,18 +60,21 @@ def test_unknown_service_is_rejected_by_every_tool(call):
     assert len(reg) == 0
 
 
-@pytest.mark.parametrize("args", [
-    ("checkout", "a;rm -rf /", 10),
-    ("checkout", "a" * 81, 10),
-    ("checkout", "<script>", 10),
-    ("checkout", "x", 0),
-    ("checkout", "x", 1441),
-    ("checkout", "x", "10"),
-    ("checkout", "x", True),
-    ("checkout", None, 10),
-    ("../etc", "x", 10),
-    ("CHECKOUT", "x", 10),
-])
+@pytest.mark.parametrize(
+    "args",
+    [
+        ("checkout", "a;rm -rf /", 10),
+        ("checkout", "a" * 81, 10),
+        ("checkout", "<script>", 10),
+        ("checkout", "x", 0),
+        ("checkout", "x", 1441),
+        ("checkout", "x", "10"),
+        ("checkout", "x", True),
+        ("checkout", None, 10),
+        ("../etc", "x", 10),
+        ("CHECKOUT", "x", 10),
+    ],
+)
 def test_search_logs_rejects_bad_input(args):
     svc, _ = make()
     with pytest.raises(ToolInputError):
@@ -128,6 +132,6 @@ def test_unknown_scenario_name_cannot_reach_the_filesystem():
 
 def test_each_request_gets_its_own_registry():
     a, reg_a = make()
-    b, reg_b = make()
+    _b, reg_b = make()
     a.search_logs("checkout", "NullPointer", 30)
     assert len(reg_a) > 0 and len(reg_b) == 0

@@ -12,6 +12,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
+from strands.types.tools import ToolUse
 from strands.vended_plugins.steering import Guide, Proceed, SteeringHandler, ToolSteeringAction
 
 from .evidence import EvidenceRegistry
@@ -28,14 +29,14 @@ class PlannerSteering(SteeringHandler):
         super().__init__()
         self._registry = registry
 
-    async def steer_before_tool(self, *, agent: Any, tool_use: dict, **kwargs: Any) -> ToolSteeringAction:
+    async def steer_before_tool(self, *, agent: Any, tool_use: ToolUse, **kwargs: Any) -> ToolSteeringAction:
         try:
             return self._evaluate(tool_use)
         except Exception:  # fail closed: any internal error blocks the call
             logger.exception("steering evaluation failed; blocking the tool call")
             return Guide(reason="The policy check failed internally, so this call is blocked.")
 
-    def _evaluate(self, tool_use: dict) -> ToolSteeringAction:
+    def _evaluate(self, tool_use: ToolUse) -> ToolSteeringAction:
         if tool_use["name"] != "submit_report":
             return Proceed(reason="not the report tool")
         report = tool_use["input"]["report"]

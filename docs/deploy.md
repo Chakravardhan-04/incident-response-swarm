@@ -2,24 +2,18 @@
 
 Account 705229834629, region ap-south-1, profile `team-a-705`. Requires `uv`, `zip`, AWS CLI.
 
-## 1. Offline check
-    uv venv --python 3.12 .venv
-    uv pip install --python .venv/bin/python -r requirements.txt pytest pytest-asyncio
-    .venv/bin/python -m pytest -q          # expect 109 passed
-
-## 2. Build the code zip (arm64, Python 3.12)
-    rm -rf build && mkdir -p build/pkg
-    uv pip install --python-platform aarch64-manylinux2014 --python-version 3.12 \
-      --target build/pkg --only-binary=:all: -r requirements.txt
-    cp -r incident_swarm scenarios entrypoint.py build/pkg/
-    (cd build/pkg && zip -qr ../ir_swarm.zip .)
-
 ## 0. Before the first deploy
 Create a USD 10 budget with four alerts (actual 50/80/100 %, forecast 100 %):
 
     aws budgets create-budget --region us-east-1 --account-id 705229834629 \
       --budget '{"BudgetName":"P03-incident-response-swarm","BudgetLimit":{"Amount":"10","Unit":"USD"},"TimeUnit":"MONTHLY","BudgetType":"COST"}' \
       --notifications-with-subscribers file://budget-notifications.json   # four entries, EMAIL subscriber
+
+## 1. Offline check
+    make install && make check          # expect 118 passed, lint and type check clean
+
+## 2. Build the code zip (arm64, Python 3.12)
+    make package                        # writes build/ir_swarm.zip
 
 ## 3. Upload and create or update the runtime
     aws s3 cp build/ir_swarm.zip s3://ir-swarm-artifacts-705229834629/ir_swarm.zip

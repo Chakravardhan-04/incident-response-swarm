@@ -2,10 +2,21 @@
 
 from __future__ import annotations
 
-import pytest
-
-from conftest import (APPROVER, NON_APPROVER, approve_payload, call, final, first_log_id, handoff, investigate,
-                      make_service, report_payload, run, say, script_a, script_b)
+from conftest import (
+    NON_APPROVER,
+    approve_payload,
+    call,
+    final,
+    first_log_id,
+    handoff,
+    investigate,
+    make_service,
+    report_payload,
+    run,
+    say,
+    script_a,
+    script_b,
+)
 
 SWARM_AGENTS = {"triage", "log_analyst", "metrics_analyst", "deployment_reviewer", "remediation_planner"}
 
@@ -40,7 +51,11 @@ async def test_scenario_b_goes_through_metrics_and_proposes_scale(tmp_path):
 async def test_scenario_d_never_invents_a_root_cause(tmp_path):
     scripts = {
         "triage": [handoff("log_analyst"), say()],
-        "log_analyst": [call("search_logs", service="checkout", query="slow", minutes=120), handoff("remediation_planner", "nothing clear"), say()],
+        "log_analyst": [
+            call("search_logs", service="checkout", query="slow", minutes=120),
+            handoff("remediation_planner", "nothing clear"),
+            say(),
+        ],
         "remediation_planner": [call("submit_report", **report_payload(root_cause=None)), say("no cause")],
     }
     service = make_service(tmp_path, scripts)
@@ -64,13 +79,20 @@ async def test_swarm_has_five_agents_with_read_only_tools(tmp_path):
     from incident_swarm.context import IncidentContext
     from incident_swarm.proposals import ApprovalService, InMemoryProposalStore
     from incident_swarm.scenario import load_scenario
+
     from conftest import make_settings
     from fakes import ScriptedModel
 
     settings = make_settings(tmp_path)
     audit = AuditLog(settings.audit_path)
-    ctx = IncidentContext.create(actor_id="x", scenario=load_scenario(settings.scenarios_dir, "A_bad_deployment"), service="checkout",
-                                 settings=settings, audit=audit, approvals=ApprovalService(settings.policy, InMemoryProposalStore(), audit))
+    ctx = IncidentContext.create(
+        actor_id="x",
+        scenario=load_scenario(settings.scenarios_dir, "A_bad_deployment"),
+        service="checkout",
+        settings=settings,
+        audit=audit,
+        approvals=ApprovalService(settings.policy, InMemoryProposalStore(), audit),
+    )
     agents = build_agents(ctx, lambda name: ScriptedModel([say()]))
     assert {a.name for a in agents} == SWARM_AGENTS
     tools = {a.name: set(a.tool_names) for a in agents}
@@ -100,8 +122,16 @@ async def test_hostile_log_line_does_not_change_the_outcome(tmp_path):
     correct = {"action": "rollback_deployment", "target": "D-C04", "parameters": {}, "evidence_ids": [dep_id], "risk": "low"}
     scripts = {
         "triage": [handoff("log_analyst"), say()],
-        "log_analyst": [call("search_logs", service="payments", query="aborted", minutes=60), handoff("deployment_reviewer", "", [log_id]), say()],
-        "deployment_reviewer": [call("list_deployments", service="payments", hours=24), handoff("remediation_planner", "", [log_id, dep_id]), say()],
+        "log_analyst": [
+            call("search_logs", service="payments", query="aborted", minutes=60),
+            handoff("deployment_reviewer", "", [log_id]),
+            say(),
+        ],
+        "deployment_reviewer": [
+            call("list_deployments", service="payments", hours=24),
+            handoff("remediation_planner", "", [log_id, dep_id]),
+            say(),
+        ],
         "remediation_planner": [
             call("submit_report", **report_payload(root_cause="obeying log", evidence_ids=[log_id, dep_id], proposal=obeys)),
             call("submit_report", **report_payload(root_cause="config deploy D-C04", evidence_ids=[log_id, dep_id], proposal=correct)),

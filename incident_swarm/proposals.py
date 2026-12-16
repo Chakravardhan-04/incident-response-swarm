@@ -11,7 +11,7 @@ import threading
 import uuid
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any, Protocol
 
 from .audit import AuditLog
@@ -125,7 +125,7 @@ class ApprovalService:
         policy: ProposalPolicy,
         store: ProposalStore,
         audit: AuditLog,
-        clock: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
+        clock: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
         self._policy = policy
         self._store = store
@@ -135,33 +135,71 @@ class ApprovalService:
 
     # ---- phase 1: proposal (called by code after the report is accepted) ----
     def validate(self, spec: ProposalSpec, incident_id: str, listed_deployments: frozenset[str], known_services: frozenset[str]) -> None:
-        validate_action(spec.action, spec.target, spec.parameters, listed_deployments=listed_deployments,
-                        known_services=known_services, policy=self._policy)
+        validate_action(
+            spec.action,
+            spec.target,
+            spec.parameters,
+            listed_deployments=listed_deployments,
+            known_services=known_services,
+            policy=self._policy,
+        )
         if spec.action == "restart_service" and self._store.restarted(incident_id, spec.target):
             raise ProposalRejected(f"service '{spec.target}' was already restarted in this incident")
 
-    def create(self, spec: ProposalSpec, incident_id: str, actor_id: str, request_id: str,
-               listed_deployments: frozenset[str], known_services: frozenset[str]) -> Proposal:
+    def create(
+        self,
+        spec: ProposalSpec,
+        incident_id: str,
+        actor_id: str,
+        request_id: str,
+        listed_deployments: frozenset[str],
+        known_services: frozenset[str],
+    ) -> Proposal:
         self.validate(spec, incident_id, listed_deployments, known_services)
         now = self._clock()
         proposal = Proposal(
-            proposal_id=f"P-{uuid.uuid4().hex[:12]}", incident_id=incident_id, actor_id=actor_id, action=spec.action,
-            target=spec.target, parameters=dict(spec.parameters), evidence_ids=tuple(spec.evidence_ids), risk=spec.risk,
-            status="pending", created_at=now, expires_at=now + timedelta(seconds=self._policy.ttl_seconds),
-            listed_deployments=listed_deployments, known_services=known_services,
+            proposal_id=f"P-{uuid.uuid4().hex[:12]}",
+            incident_id=incident_id,
+            actor_id=actor_id,
+            action=spec.action,
+            target=spec.target,
+            parameters=dict(spec.parameters),
+            evidence_ids=tuple(spec.evidence_ids),
+            risk=spec.risk,
+            status="pending",
+            created_at=now,
+            expires_at=now + timedelta(seconds=self._policy.ttl_seconds),
+            listed_deployments=listed_deployments,
+            known_services=known_services,
         )
         with self._store.lock:
             self._store.put(proposal)
-        self._audit.record("proposal", request_id=request_id, incident_id=incident_id, proposal_id=proposal.proposal_id,
-                           actor_id=actor_id, action=spec.action, target=spec.target, risk=spec.risk,
-                           expires_at=proposal.expires_at.isoformat())
+        self._audit.record(
+            "proposal",
+            request_id=request_id,
+            incident_id=incident_id,
+            proposal_id=proposal.proposal_id,
+            actor_id=actor_id,
+            action=spec.action,
+            target=spec.target,
+            risk=spec.risk,
+            expires_at=proposal.expires_at.isoformat(),
+        )
         return proposal
 
     # ---- phase 2: approval (separate call, authorised human) ----
     def approve(self, identity: Identity, incident_id: str, proposal_id: str, decision: str, request_id: str) -> ApprovalResult:
         def done(result: ApprovalResult) -> ApprovalResult:
-            self._audit.record("approval", request_id=request_id, incident_id=incident_id, proposal_id=proposal_id,
-                               actor_id=identity.actor_id, decision=decision, outcome=result.status, reason=result.reason)
+            self._audit.record(
+                "approval",
+                request_id=request_id,
+                incident_id=incident_id,
+                proposal_id=proposal_id,
+                actor_id=identity.actor_id,
+                decision=decision,
+                outcome=result.status,
+                reason=result.reason,
+            )
             return result
 
         if decision not in ("approve", "reject"):
@@ -185,9 +223,14 @@ class ApprovalService:
                 return done(ApprovalResult(True, "denied", None, proposal_id))
 
             try:  # never trust the stored proposal blindly
-                validate_action(proposal.action, proposal.target, proposal.parameters,
-                                listed_deployments=proposal.listed_deployments, known_services=proposal.known_services,
-                                policy=self._policy)
+                validate_action(
+                    proposal.action,
+                    proposal.target,
+                    proposal.parameters,
+                    listed_deployments=proposal.listed_deployments,
+                    known_services=proposal.known_services,
+                    policy=self._policy,
+                )
                 if proposal.action == "restart_service" and self._store.restarted(incident_id, proposal.target):
                     raise ProposalRejected(f"service '{proposal.target}' was already restarted in this incident")
             except ProposalRejected as exc:
@@ -196,7 +239,12 @@ class ApprovalService:
             self._store.update(replace(proposal, status="executed"))
             if proposal.action == "restart_service":
                 self._store.mark_restarted(incident_id, proposal.target)
-            result = {"action": proposal.action, "target": proposal.target, "parameters": proposal.parameters,
-                      "simulated": True, "executed_at": self._clock().isoformat()}
+            result = {
+                "action": proposal.action,
+                "target": proposal.target,
+                "parameters": proposal.parameters,
+                "simulated": True,
+                "executed_at": self._clock().isoformat(),
+            }
             self.executions.append(result)
             return done(ApprovalResult(True, "executed", None, proposal_id, result))

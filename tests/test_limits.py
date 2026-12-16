@@ -26,15 +26,19 @@ async def test_max_handoffs_stops_a_three_agent_ring(tmp_path):
 async def test_max_iterations_when_it_is_the_tighter_limit(tmp_path):
     scripts = rotation(["log_analyst", "metrics_analyst", "deployment_reviewer"])
     scripts["triage"] = [handoff("log_analyst"), say()]
-    service = make_service(tmp_path, scripts, cycle={"log_analyst", "metrics_analyst", "deployment_reviewer"},
-                           max_handoffs=20, max_iterations=5)
+    service = make_service(
+        tmp_path, scripts, cycle={"log_analyst", "metrics_analyst", "deployment_reviewer"}, max_handoffs=20, max_iterations=5
+    )
     end = final(await run(service, investigate("A_bad_deployment", "checkout")))
     assert end["limit"] == "max_iterations" and len(end["path"]) == 5
 
 
 async def test_ping_pong_between_two_agents_is_detected(tmp_path):
-    scripts = {"triage": [handoff("log_analyst"), say()], "log_analyst": [handoff("metrics_analyst"), say()],
-               "metrics_analyst": [handoff("log_analyst"), say()]}
+    scripts = {
+        "triage": [handoff("log_analyst"), say()],
+        "log_analyst": [handoff("metrics_analyst"), say()],
+        "metrics_analyst": [handoff("log_analyst"), say()],
+    }
     service = make_service(tmp_path, scripts, cycle={"log_analyst", "metrics_analyst"})
     end = final(await run(service, investigate("A_bad_deployment", "checkout")))
     assert end["status"] == "incomplete" and end["limit"] == "ping_pong"
@@ -69,7 +73,11 @@ async def test_tool_call_cap_cancels_calls_beyond_the_limit(tmp_path):
 
 
 async def test_limit_hit_means_no_proposal_is_stored(tmp_path):
-    scripts = {"triage": [handoff("log_analyst"), say()], "log_analyst": [handoff("metrics_analyst"), say()], "metrics_analyst": [handoff("log_analyst"), say()]}
+    scripts = {
+        "triage": [handoff("log_analyst"), say()],
+        "log_analyst": [handoff("metrics_analyst"), say()],
+        "metrics_analyst": [handoff("log_analyst"), say()],
+    }
     service = make_service(tmp_path, scripts, cycle={"log_analyst", "metrics_analyst"})
     end = final(await run(service, investigate("A_bad_deployment", "checkout")))
     assert "proposal_id" not in end

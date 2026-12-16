@@ -40,8 +40,9 @@ class IncidentContext:
     lock: threading.Lock = field(default_factory=threading.Lock)
 
     @classmethod
-    def create(cls, *, actor_id: str, scenario: Scenario, service: str, settings: Settings, audit: AuditLog,
-               approvals: ApprovalService) -> "IncidentContext":
+    def create(
+        cls, *, actor_id: str, scenario: Scenario, service: str, settings: Settings, audit: AuditLog, approvals: ApprovalService
+    ) -> IncidentContext:
         sink = EventSink()
         registry = EvidenceRegistry(on_add=lambda e: sink.emit("evidence", evidence_id=e.evidence_id, source=e.source, service=e.service))
         incident_id = f"I-{uuid.uuid4().hex[:12]}"
@@ -50,9 +51,18 @@ class IncidentContext:
             approvals.validate(spec, incident_id, frozenset(registry.deployment_ids()), scenario.services)
 
         return cls(
-            request_id=f"R-{uuid.uuid4().hex[:12]}", incident_id=incident_id, actor_id=actor_id, scenario=scenario,
-            service=service, settings=settings, sink=sink, audit=audit, approvals=approvals, registry=registry,
-            telemetry=TelemetryService(scenario, registry, settings.bounds), collector=ReportCollector(registry, validate),
+            request_id=f"R-{uuid.uuid4().hex[:12]}",
+            incident_id=incident_id,
+            actor_id=actor_id,
+            scenario=scenario,
+            service=service,
+            settings=settings,
+            sink=sink,
+            audit=audit,
+            approvals=approvals,
+            registry=registry,
+            telemetry=TelemetryService(scenario, registry, settings.bounds),
+            collector=ReportCollector(registry, validate),
         )
 
     def hit_limit(self, name: str, **detail) -> bool:

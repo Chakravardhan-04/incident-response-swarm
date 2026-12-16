@@ -75,18 +75,14 @@ class TelemetryService:
     def search_logs(self, service: Any, query: Any, minutes: Any) -> str:
         service = self._service(service)
         if not isinstance(query, str) or len(query) > self._b.max_query_chars or not QUERY_RE.match(query):
-            raise ToolInputError(
-                f"query must be at most {self._b.max_query_chars} characters from letters, digits, space and _ . : = / -"
-            )
+            raise ToolInputError(f"query must be at most {self._b.max_query_chars} characters from letters, digits, space and _ . : = / -")
         minutes = self._int(minutes, "minutes", 1, self._b.max_minutes)
         since = self._s.now - timedelta(minutes=minutes)
         terms = query.lower().split()
         matches = [
             r
             for r in self._s.logs
-            if r["service"] == service
-            and parse_ts(r["ts"]) >= since
-            and all(t in f"{r['level']} {r['message']}".lower() for t in terms)
+            if r["service"] == service and parse_ts(r["ts"]) >= since and all(t in f"{r['level']} {r['message']}".lower() for t in terms)
         ]
         shown = matches[-self._b.max_log_lines :]
         notes = []

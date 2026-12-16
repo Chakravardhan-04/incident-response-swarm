@@ -9,10 +9,10 @@ Assignment files: `requirements.md` (what to build), `design.md` (reference desi
 ## Quick start
 ```bash
 cd P03-incident-response-swarm
-uv venv --python 3.12 .venv && source .venv/bin/activate
-uv pip install -r requirements.txt pytest pytest-asyncio
-python -m pytest -q          # 118 offline tests, no AWS needed
-python ui/server.py          # demo page on http://127.0.0.1:8765 (live on AWS or replay of saved runs)
+make install     # .venv with the exact versions in uv.lock (needs uv)
+make check       # lint + type check + 118 offline tests, no AWS needed (CI runs the same)
+make ui          # demo page on http://127.0.0.1:8765 (live on AWS or replay of saved runs)
+make help        # all tasks
 ```
 Deploy, live smoke test and teardown: `docs/deploy.md`. Console demo: `docs/demo-console.md`.
 
@@ -30,6 +30,8 @@ Limits (8 handoffs, 20 tool calls, timeouts, ping-pong) stop a run with `status:
 | Path | Contents |
 |---|---|
 | `entrypoint.py` | AgentCore Runtime entrypoint, a thin adapter around `IncidentService` |
+| `pyproject.toml`, `uv.lock`, `requirements.txt` | Dependencies (locked), tool settings (pytest, ruff, mypy); `requirements.txt` feeds the AgentCore package |
+| `Makefile`, `.github/workflows/ci.yml` | One-command tasks; CI runs `make check` on every push |
 | `incident_swarm/` | All logic (one module per component, see the map below) |
 | `scenarios/` | Four fake incidents, 6 files each: logs, metrics, deployments, topology, alarm, expected answer |
 | `tests/` | Offline tests with a scripted fake model (`fakes.py`, `conftest.py`) |

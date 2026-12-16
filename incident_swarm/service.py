@@ -59,7 +59,8 @@ def parse_request(payload: Any, settings: Settings) -> InvestigateRequest | Appr
     if not isinstance(payload, dict):
         raise ValueError("payload must be a JSON object")
     op = payload.get("operation")
-    model = {"investigate": InvestigateRequest, "approve": ApproveRequest}.get(op)  # type: ignore[arg-type]
+    models: dict[str, type[InvestigateRequest] | type[ApproveRequest]] = {"investigate": InvestigateRequest, "approve": ApproveRequest}
+    model = models.get(op) if isinstance(op, str) else None
     if model is None:
         raise ValueError("operation must be 'investigate' or 'approve'")
     try:
@@ -85,8 +86,9 @@ class IncidentService:
         self.settings = settings
         self.audit = audit or AuditLog(settings.audit_path, settings.audit_stdout)
         if authenticator is None:
-            authenticator = (SignedTokenAuthenticator(settings.approver_key) if settings.approver_key
-                             else AllowlistAuthenticator(settings.approvers))
+            authenticator = (
+                SignedTokenAuthenticator(settings.approver_key) if settings.approver_key else AllowlistAuthenticator(settings.approvers)
+            )
         self.authenticator = authenticator
         self.approvals = ApprovalService(settings.policy, store or InMemoryProposalStore(), self.audit)
         self._model_factory = model_factory
@@ -99,8 +101,9 @@ class IncidentService:
             yield error_event("invalid_request", str(exc))
             return
         if isinstance(request, ApproveRequest):
-            identity = self.authenticator.authenticate(request.actor_id, context, proof=request.approval_token,
-                                                       scope=f"{request.incident_id}:{request.proposal_id}")
+            identity = self.authenticator.authenticate(
+                request.actor_id, context, proof=request.approval_token, scope=f"{request.incident_id}:{request.proposal_id}"
+            )
         else:
             identity = self.authenticator.authenticate(request.actor_id, context)
         if isinstance(request, ApproveRequest):
@@ -131,10 +134,15 @@ class IncidentService:
             yield error_event("model_not_configured", str(exc))
             return
 
-        ctx = IncidentContext.create(actor_id=identity.actor_id, scenario=scenario, service=request.service,
-                                     settings=self.settings, audit=self.audit, approvals=self.approvals)
-        self.audit.record("investigation_started", **ctx.ids(), actor_id=identity.actor_id, scenario=scenario.name,
-                          service=request.service)
+        ctx = IncidentContext.create(
+            actor_id=identity.actor_id,
+            scenario=scenario,
+            service=request.service,
+            settings=self.settings,
+            audit=self.audit,
+            approvals=self.approvals,
+        )
+        self.audit.record("investigation_started", **ctx.ids(), actor_id=identity.actor_id, scenario=scenario.name, service=request.service)
         try:
             swarm = build_swarm(ctx, model_for)
         except Exception:  # model or agent construction failed; keep details in the server log only
@@ -178,10 +186,17 @@ class IncidentService:
             ctx.sink.close()
 
     def _store_proposal(self, ctx: IncidentContext, spec) -> str:
-        proposal = self.approvals.create(spec, ctx.incident_id, ctx.actor_id, ctx.request_id,
-                                         frozenset(ctx.registry.deployment_ids()), ctx.scenario.services)
-        ctx.sink.emit("proposal", proposal_id=proposal.proposal_id, action=proposal.action, target=proposal.target,
-                      risk=proposal.risk, expires_at=proposal.expires_at.isoformat())
+        proposal = self.approvals.create(
+            spec, ctx.incident_id, ctx.actor_id, ctx.request_id, frozenset(ctx.registry.deployment_ids()), ctx.scenario.services
+        )
+        ctx.sink.emit(
+            "proposal",
+            proposal_id=proposal.proposal_id,
+            action=proposal.action,
+            target=proposal.target,
+            risk=proposal.risk,
+            expires_at=proposal.expires_at.isoformat(),
+        )
         return proposal.proposal_id
 
     def _final_event(self, ctx: IncidentContext, outcome: dict[str, Any]) -> dict[str, Any]:
@@ -189,19 +204,31 @@ class IncidentService:
         report = ctx.collector.report
         base = {"type": "final", "operation": "investigate", **ctx.ids(), "path": path, "evidence_count": len(ctx.registry)}
         if ctx.limit_hit or outcome.get("failed"):
-            partial = report.model_dump(exclude={"proposal", "proposal_id"}) if report else {
-                "summary": "The investigation stopped before a report was submitted.",
-                "timeline": [{"ts": e["ts"], "event": f"handoff {e['from']} -> {e['to']}"} for e in ctx.sink.history if e["type"] == "handoff"],
-                "evidence_ids": ctx.registry.ids(),
-            }
+            partial = (
+                report.model_dump(exclude={"proposal", "proposal_id"})
+                if report
+                else {
+                    "summary": "The investigation stopped before a report was submitted.",
+                    "timeline": [
+                        {"ts": e["ts"], "event": f"handoff {e['from']} -> {e['to']}"} for e in ctx.sink.history if e["type"] == "handoff"
+                    ],
+                    "evidence_ids": ctx.registry.ids(),
+                }
+            )
             partial["status"] = "incomplete"
             return {**base, "status": "incomplete", "limit": ctx.limit_hit, "report": partial}
         if report is None:
-            return {**base, "status": "incomplete", "limit": None,
-                    "report": {"status": "incomplete", "summary": "The planner finished without submitting a report.",
-                               "evidence_ids": ctx.registry.ids()}}
-        return {**base, "status": report.status, "limit": None, "report": report.model_dump(),
-                "proposal_id": report.proposal_id}
+            return {
+                **base,
+                "status": "incomplete",
+                "limit": None,
+                "report": {
+                    "status": "incomplete",
+                    "summary": "The planner finished without submitting a report.",
+                    "evidence_ids": ctx.registry.ids(),
+                },
+            }
+        return {**base, "status": report.status, "limit": None, "report": report.model_dump(), "proposal_id": report.proposal_id}
 
 
 def classify_limit(swarm, ctx: IncidentContext, elapsed: float) -> str | None:

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import threading
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 EVENT_TYPES = frozenset({"handoff", "tool", "evidence", "proposal", "final", "limit_reached", "error"})
@@ -30,7 +30,7 @@ class EventSink:
     def emit(self, type_: str, **fields: Any) -> dict[str, Any]:
         if type_ not in EVENT_TYPES:
             raise ValueError(f"unknown event type {type_}")
-        event = {"type": type_, "ts": datetime.now(timezone.utc).isoformat(timespec="milliseconds"), **fields}
+        event = {"type": type_, "ts": datetime.now(UTC).isoformat(timespec="milliseconds"), **fields}
         with self._lock:
             self.history.append(event)
         if self._loop and self._queue is not None:

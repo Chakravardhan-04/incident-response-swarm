@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.6", "mypy>=1.10"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -21,3 +21,25 @@ asyncio_default_fixture_loop_scope = "function"
 
 [tool.setuptools]
 packages = ["incident_swarm"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+extend-exclude = [".venv", "build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# Agent prompts are prose; wrapping them mid-sentence makes them harder to read and review.
+"incident_swarm/agents.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["incident_swarm"]
+known-local-folder = ["conftest", "fakes"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["incident_swarm"]
+ignore_missing_imports = true
+warn_unused_ignores = true

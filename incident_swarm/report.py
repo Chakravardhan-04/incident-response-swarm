@@ -94,7 +94,9 @@ class ReportCollector:
         unresolved = self._registry.unresolved(refs)
 
         if sub.root_cause is None and sub.proposal is not None:
-            return SubmitResult(accepted=False, message="a proposal needs a root cause; submit root_cause=null without a proposal if the cause is unknown")
+            return SubmitResult(
+                accepted=False, message="a proposal needs a root cause; submit root_cause=null without a proposal if the cause is unknown"
+            )
 
         if unresolved and self._regenerations == 0:
             self._regenerations = 1
@@ -105,8 +107,13 @@ class ReportCollector:
             )
 
         if unresolved:
-            self.report = Report(**sub.model_dump(exclude={"proposal"}), proposal=None, status="unverified", unresolved_refs=unresolved,
-                                 notes=["evidence references could not be verified; no proposal is stored"])
+            self.report = Report(
+                **sub.model_dump(exclude={"proposal"}),
+                proposal=None,
+                status="unverified",
+                unresolved_refs=unresolved,
+                notes=["evidence references could not be verified; no proposal is stored"],
+            )
             return SubmitResult(accepted=True, message="report accepted as unverified", report=self.report)
 
         if sub.root_cause is None:

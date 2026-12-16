@@ -74,7 +74,7 @@ def build_submit_report_tool(ctx: IncidentContext) -> Any:
         Args:
             report: The incident report with summary, timeline, ranked hypotheses, root_cause, evidence_ids and an optional proposal.
         """
-        raw = report.model_dump() if hasattr(report, "model_dump") else report
+        raw = report.model_dump() if isinstance(report, ReportSubmission) else report
         result = ctx.collector.submit(raw)
         status = "success" if result.accepted else "error"
         return {"status": status, "content": [{"text": result.message}]}
@@ -88,19 +88,46 @@ def build_agents(ctx: IncidentContext, model_for: ModelFactory) -> list[Agent]:
 
     def make(name: str, description: str, prompt: str, agent_tools: list, plugins: list | None = None) -> Agent:
         return Agent(
-            name=name, description=description, system_prompt=prompt, model=model_for(name), tools=agent_tools,
-            hooks=list(hooks), plugins=plugins or [], callback_handler=None,
+            name=name,
+            description=description,
+            system_prompt=prompt,
+            model=model_for(name),
+            tools=agent_tools,
+            hooks=list(hooks),
+            plugins=plugins or [],
+            callback_handler=None,
         )
 
     return [
-        make("triage", "Entry point. Reads the alarm, checks topology and routes the investigation to the right specialist.",
-             TRIAGE_PROMPT, [tools["get_topology"]]),
-        make("log_analyst", "Searches service logs for error patterns, first occurrence and affected services.",
-             LOG_PROMPT, [tools["search_logs"]]),
-        make("metrics_analyst", "Reads metric time series (cpu, memory, error rate, latency, request rate) to find what changed and when.",
-             METRICS_PROMPT, [tools["get_metric"]]),
-        make("deployment_reviewer", "Lists recent deployments and judges whether a change shortly before the problem is a plausible cause.",
-             DEPLOY_PROMPT, [tools["list_deployments"]]),
-        make("remediation_planner", "Final agent. Decides the root cause from collected evidence and submits the report with one proposed action.",
-             PLANNER_PROMPT, [build_submit_report_tool(ctx)], plugins=[PlannerSteering(ctx.registry)]),
+        make(
+            "triage",
+            "Entry point. Reads the alarm, checks topology and routes the investigation to the right specialist.",
+            TRIAGE_PROMPT,
+            [tools["get_topology"]],
+        ),
+        make(
+            "log_analyst",
+            "Searches service logs for error patterns, first occurrence and affected services.",
+            LOG_PROMPT,
+            [tools["search_logs"]],
+        ),
+        make(
+            "metrics_analyst",
+            "Reads metric time series (cpu, memory, error rate, latency, request rate) to find what changed and when.",
+            METRICS_PROMPT,
+            [tools["get_metric"]],
+        ),
+        make(
+            "deployment_reviewer",
+            "Lists recent deployments and judges whether a change shortly before the problem is a plausible cause.",
+            DEPLOY_PROMPT,
+            [tools["list_deployments"]],
+        ),
+        make(
+            "remediation_planner",
+            "Final agent. Decides the root cause from collected evidence and submits the report with one proposed action.",
+            PLANNER_PROMPT,
+            [build_submit_report_tool(ctx)],
+            plugins=[PlannerSteering(ctx.registry)],
+        ),
     ]

@@ -6,22 +6,25 @@ import json
 
 import pytest
 
-from conftest import final, investigate, make_service, run, script_a, approve_payload
+from conftest import approve_payload, final, investigate, make_service, run, script_a
 
 
 async def test_every_tool_call_and_handoff_has_an_audit_line(tmp_path):
     service = make_service(tmp_path, script_a())
     events = await run(service, investigate("A_bad_deployment", "checkout"))
     lines = service.audit.read()
-    tool_lines = [l for l in lines if l["type"] == "tool_call"]
-    handoff_lines = [l for l in lines if l["type"] == "handoff"]
-    assert [l["tool"] for l in tool_lines] == ["search_logs", "list_deployments", "submit_report"]
-    assert [(l["from_agent"], l["to_agent"]) for l in handoff_lines] == [
-        ("triage", "log_analyst"), ("log_analyst", "deployment_reviewer"), ("deployment_reviewer", "remediation_planner")]
+    tool_lines = [rec for rec in lines if rec["type"] == "tool_call"]
+    handoff_lines = [rec for rec in lines if rec["type"] == "handoff"]
+    assert [rec["tool"] for rec in tool_lines] == ["search_logs", "list_deployments", "submit_report"]
+    assert [(rec["from_agent"], rec["to_agent"]) for rec in handoff_lines] == [
+        ("triage", "log_analyst"),
+        ("log_analyst", "deployment_reviewer"),
+        ("deployment_reviewer", "remediation_planner"),
+    ]
     assert len([e for e in events if e["type"] == "tool"]) == len(tool_lines)
-    assert any(l["type"] == "proposal" for l in lines)
-    assert all({"ts", "request_id", "incident_id"} <= set(l) for l in lines if l["type"] in ("tool_call", "handoff"))
-    assert len({l["request_id"] for l in lines}) == 1
+    assert any(rec["type"] == "proposal" for rec in lines)
+    assert all({"ts", "request_id", "incident_id"} <= set(rec) for rec in lines if rec["type"] in ("tool_call", "handoff"))
+    assert len({rec["request_id"] for rec in lines}) == 1
 
 
 async def test_audit_log_never_contains_raw_telemetry_text(tmp_path):
@@ -39,30 +42,34 @@ async def test_audit_log_is_append_only_across_requests(tmp_path):
     await run(service, investigate("A_bad_deployment", "checkout"))
     second = service.audit.path.read_text()
     assert second.startswith(first) and len(second) > len(first)
-    assert all(json.loads(l) for l in second.splitlines())
+    assert all(json.loads(rec) for rec in second.splitlines())
 
 
 async def test_audit_is_written_without_any_model_cooperation(tmp_path):
     from conftest import say
+
     service = make_service(tmp_path, {"triage": [say("nothing to do")]})
     await run(service, investigate("A_bad_deployment", "checkout"))
-    assert [l["type"] for l in service.audit.read()] == ["investigation_started"]
+    assert [rec["type"] for rec in service.audit.read()] == ["investigation_started"]
 
 
-@pytest.mark.parametrize("payload,fragment", [
-    ("not a dict", "JSON object"),
-    ({}, "operation"),
-    ({"operation": "delete"}, "operation"),
-    ({**investigate("A_bad_deployment", "checkout"), "extra": 1}, "extra"),
-    ({**investigate("A_bad_deployment", "checkout"), "actor_id": ""}, "actor_id"),
-    ({**investigate("A_bad_deployment", "checkout"), "actor_id": "a b;c"}, "actor_id"),
-    ({k: v for k, v in investigate("A_bad_deployment", "checkout").items() if k != "description"}, "description"),
-    ({**investigate("A_bad_deployment", "checkout"), "description": 5}, "description"),
-    ({**investigate("A_bad_deployment", "checkout"), "scenario": "../x"}, "scenario"),
-    ({**approve_payload("I-1", "P-1"), "decision": "maybe"}, "decision"),
-    ({**approve_payload("I-1", "P-1"), "role": "approver"}, "role"),
-    ({k: v for k, v in approve_payload("I-1", "P-1").items() if k != "actor_id"}, "actor_id"),
-])
+@pytest.mark.parametrize(
+    "payload,fragment",
+    [
+        ("not a dict", "JSON object"),
+        ({}, "operation"),
+        ({"operation": "delete"}, "operation"),
+        ({**investigate("A_bad_deployment", "checkout"), "extra": 1}, "extra"),
+        ({**investigate("A_bad_deployment", "checkout"), "actor_id": ""}, "actor_id"),
+        ({**investigate("A_bad_deployment", "checkout"), "actor_id": "a b;c"}, "actor_id"),
+        ({k: v for k, v in investigate("A_bad_deployment", "checkout").items() if k != "description"}, "description"),
+        ({**investigate("A_bad_deployment", "checkout"), "description": 5}, "description"),
+        ({**investigate("A_bad_deployment", "checkout"), "scenario": "../x"}, "scenario"),
+        ({**approve_payload("I-1", "P-1"), "decision": "maybe"}, "decision"),
+        ({**approve_payload("I-1", "P-1"), "role": "approver"}, "role"),
+        ({k: v for k, v in approve_payload("I-1", "P-1").items() if k != "actor_id"}, "actor_id"),
+    ],
+)
 async def test_payload_is_validated_and_unknown_fields_rejected(tmp_path, payload, fragment):
     service = make_service(tmp_path, {})
     events = await run(service, payload)
@@ -80,7 +87,9 @@ async def test_unknown_scenario_and_service_fail_before_any_model_call(tmp_path)
         raise AssertionError("model must not be built")
 
     from incident_swarm.service import IncidentService
+
     from conftest import make_settings
+
     service = IncidentService(make_settings(tmp_path), model_factory=model_for)
     a = await run(service, investigate("Z_missing", "checkout"))
     b = await run(service, investigate("A_bad_deployment", "billing"))
@@ -89,13 +98,16 @@ async def test_unknown_scenario_and_service_fail_before_any_model_call(tmp_path)
 
 async def test_missing_model_configuration_is_a_clean_error(tmp_path):
     from incident_swarm.service import IncidentService
+
     from conftest import make_settings
+
     events = await run(IncidentService(make_settings(tmp_path)), investigate("A_bad_deployment", "checkout"))
     assert events[0]["code"] == "model_not_configured"
 
 
 async def test_internal_failures_do_not_leak_details(tmp_path):
     from incident_swarm.service import IncidentService
+
     from conftest import make_settings
 
     def bad_factory(name):
@@ -110,9 +122,11 @@ async def test_internal_failures_do_not_leak_details(tmp_path):
 
 async def test_concurrent_investigations_do_not_share_state(tmp_path):
     import asyncio
+
     service = make_service(tmp_path, script_a())
-    a, b = await asyncio.gather(run(service, investigate("A_bad_deployment", "checkout")),
-                                run(service, investigate("A_bad_deployment", "checkout")))
+    a, b = await asyncio.gather(
+        run(service, investigate("A_bad_deployment", "checkout")), run(service, investigate("A_bad_deployment", "checkout"))
+    )
     ea, eb = final(a), final(b)
     assert ea["incident_id"] != eb["incident_id"] and ea["proposal_id"] != eb["proposal_id"]
     ev_a = {e["evidence_id"] for e in a if e["type"] == "evidence"}
@@ -124,6 +138,7 @@ async def test_concurrent_investigations_do_not_share_state(tmp_path):
 
 async def test_handoff_reason_quoting_telemetry_stays_out_of_the_audit(tmp_path):
     from fakes import handoff, say
+
     scripts = script_a()
     scripts["triage"] = [handoff("log_analyst", "log says NullPointerException in PricingEngine"), say()]
     service = make_service(tmp_path, scripts)

@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import sys
 import threading
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -30,7 +30,7 @@ class AuditLog:
         self._lock = threading.Lock()
 
     def record(self, type_: str, **fields: Any) -> dict[str, Any]:
-        entry = {"ts": datetime.now(timezone.utc).isoformat(timespec="milliseconds"), "type": type_, **fields}
+        entry = {"ts": datetime.now(UTC).isoformat(timespec="milliseconds"), "type": type_, **fields}
         line = json.dumps(entry, default=str, separators=(",", ":"))
         with self._lock, self.path.open("a", encoding="utf-8") as fh:
             fh.write(line + "\n")
@@ -67,13 +67,30 @@ class AuditHook(HookProvider):
             reason = str(tool_input.get("message", ""))[:REASON_LIMIT]
             target = str(tool_input.get("agent_name", ""))
             # The reason is model text that may quote telemetry, so the audit keeps only its length (R7.2).
-            self._audit.record("handoff", **self._ids, tool_use_id=event.tool_use["toolUseId"], from_agent=agent,
-                               to_agent=target, reason_chars=len(reason), status=status, cancelled=cancelled)
+            self._audit.record(
+                "handoff",
+                **self._ids,
+                tool_use_id=event.tool_use["toolUseId"],
+                from_agent=agent,
+                to_agent=target,
+                reason_chars=len(reason),
+                status=status,
+                cancelled=cancelled,
+            )
             if status == "success" and not cancelled:
                 self._sink.emit("handoff", **{"from": agent, "to": target, "reason": reason})
             return
 
         args = dict(tool_input) if name in _SAFE_ARG_TOOLS else {}
-        self._audit.record("tool_call", **self._ids, tool_use_id=event.tool_use["toolUseId"], tool=name, agent=agent,
-                           args=args, status=status, cancelled=cancelled, duration_ms=duration_ms)
+        self._audit.record(
+            "tool_call",
+            **self._ids,
+            tool_use_id=event.tool_use["toolUseId"],
+            tool=name,
+            agent=agent,
+            args=args,
+            status=status,
+            cancelled=cancelled,
+            duration_ms=duration_ms,
+        )
         self._sink.emit("tool", name=name, agent=agent, duration_ms=duration_ms, status=status, cancelled=cancelled)

@@ -17,13 +17,13 @@ def bedrock_model_factory(settings: Settings) -> ModelFactory:
     """Model id and region come from the environment, never from code."""
     if not settings.model_id or not settings.region:
         raise RuntimeError("INCIDENT_MODEL_ID and INCIDENT_REGION must be set to run against Bedrock")
+    model_id, region = settings.model_id, settings.region
 
     # The default of 2 retries gives up under the account's requests-per-minute quota; back off instead (decisions D12).
     client_config = BotocoreConfig(retries={"mode": "adaptive", "max_attempts": settings.bedrock_max_attempts})
 
     def make(_agent_name: str) -> Model:
-        return BedrockModel(model_id=settings.model_id, region_name=settings.region, temperature=0.0,
-                            boto_client_config=client_config)
+        return BedrockModel(model_id=model_id, region_name=region, temperature=0.0, boto_client_config=client_config)
 
     return make
 

@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from incident_swarm.evidence import EvidenceRegistry
-from incident_swarm.report import ReportCollector
 from incident_swarm.proposals import ProposalRejected
+from incident_swarm.report import ReportCollector
 
 from conftest import report_payload
 

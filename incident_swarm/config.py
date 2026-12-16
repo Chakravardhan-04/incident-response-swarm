@@ -59,10 +59,8 @@ class Settings:
     audit_stdout: bool = False
 
     @classmethod
-    def from_env(cls) -> "Settings":
-        approvers = frozenset(
-            a.strip() for a in os.environ.get("INCIDENT_APPROVERS", "").split(",") if a.strip()
-        )
+    def from_env(cls) -> Settings:
+        approvers = frozenset(a.strip() for a in os.environ.get("INCIDENT_APPROVERS", "").split(",") if a.strip())
         limits = Limits(
             node_timeout_s=float(os.environ.get("INCIDENT_NODE_TIMEOUT_S", Limits.node_timeout_s)),
             execution_timeout_s=float(os.environ.get("INCIDENT_EXECUTION_TIMEOUT_S", Limits.execution_timeout_s)),

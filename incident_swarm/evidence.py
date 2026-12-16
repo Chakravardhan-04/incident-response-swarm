@@ -30,7 +30,7 @@ class Evidence:
 
 
 class EvidenceRegistry:
-    def __init__(self, on_add: Callable[[Evidence], None] | None = None) -> None:
+    def __init__(self, on_add: Callable[[Evidence], object] | None = None) -> None:
         self._items: dict[str, Evidence] = {}
         self._on_add = on_add
 

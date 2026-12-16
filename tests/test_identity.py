@@ -6,8 +6,8 @@ from dataclasses import replace
 
 import pytest
 
-from incident_swarm.authz import SignedTokenAuthenticator, sign_approval
 from incident_swarm.audit import AuditLog
+from incident_swarm.authz import SignedTokenAuthenticator, sign_approval
 from incident_swarm.config import Settings
 from incident_swarm.service import IncidentService
 
