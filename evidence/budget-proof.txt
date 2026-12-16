@@ -1,0 +1,5 @@
+Budget P03-incident-response-swarm, USD 10 monthly, created 2026-12-16T16:22:11Z (after the first deploy on 2026-12-09). Alerts (type, % of budget), email subscriber:
+ACTUAL	100.0
+ACTUAL	50.0
+ACTUAL	80.0
+FORECASTED	100.0

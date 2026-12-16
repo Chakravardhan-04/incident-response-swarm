@@ -23,10 +23,15 @@ Worst case per investigation is about $0.20 (D shows the cap path). Whole projec
 development and smoke runs: about $4 in model cost, plus well under $1 for Runtime, logs and S3. Estimate: under $5, budget $10.
 
 ## Actual
-Cost Explorer for 2026-12-01..2026-12-15 shows $0.00 net unblended cost for the account on every day (checked 2026-12-15).
-Either credits cover the usage or billing lags by up to 24 h. Re-check the day after teardown and record it in
-evidence/cost-next-day.png.
+Same-day check after teardown (Cost Explorer, 2026-12-01..2026-12-16, account 705229834629):
+- Daily unblended and net cost: $0.00 every day.
+- By service for the month: AgentCore $0.0004, ECS $0.0007, data transfer -$0.0010. No Bedrock model line yet.
+- The AgentCore console estimated $0.52 token cost for the last 24 h on 2026-12-16, in line with the estimate below $5.
+  Model usage has not reached Cost Explorer yet (billing delay, or covered by credits).
+Next-day check: open Cost Explorer on 2026-12-17 or later, save the screenshot as evidence/cost-next-day.png, and note any
+difference from the estimate here.
 
 ## Budget
-The account has one budget, P08-agent-quality-gate ($3, 4 alerts), which belongs to another project. No $10 budget for P03 exists.
-Create one (see docs/deploy.md section 0); it will be dated after the first deploy.
+`P03-incident-response-swarm`: USD 10 monthly, alerts at 50/80/100 % actual and 100 % forecast (evidence/budget-proof.txt).
+Created 2026-12-16, after the first deploy on 2026-12-09, so the "budget before first deploy" item is not met.
+The account's other budget, P08-agent-quality-gate, belongs to another project.

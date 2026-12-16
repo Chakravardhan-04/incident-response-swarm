@@ -23,3 +23,7 @@ Re-run the named test yourself before the viva.
 9. **Turning tracing on leaked prompts.** The distro's log exporter wrote full conversations to CloudWatch. Caught by searching the log group for fixture
    text; fixed with `OTEL_LOGS_EXPORTER=none` and re-checked (D17). Same search found model handoff reasons quoting log lines in the audit (D15).
 10. **Payload identity was trusted when deployed.** Replaced by a signed token and proved live with a spoofed `actor_id` (D3).
+11. **Teardown aimed at the wrong account.** `teardown.sh` kept the shell's `AWS_PROFILE`, which pointed at another account (582377793320).
+    Every call there failed (access denied or not found), so nothing was deleted, but the script reported "runtime gone" because it read
+    "access denied" as "deleted". Same root cause as the UI bug. Fix: the script now uses its own `IR_AWS_PROFILE`, aborts unless the caller
+    is account 705229834629, and treats only "not found" as deleted. Re-run: TEARDOWN COMPLETE. Lesson: verify the target account before any delete.

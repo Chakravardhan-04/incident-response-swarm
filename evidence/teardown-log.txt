@@ -1,0 +1,53 @@
+
+== 2026-12-16T16:23:21Z check account
+profile team-a-705 -> account 705229834629
+
+== 2026-12-16T16:23:22Z delete runtime IR_Swarm_incident-F7RIRR7PBI
+DELETING
+status: DELETING
+status: DELETING
+status: DELETING
+status: DELETING
+status: DELETING
+status: DELETING
+status: DELETING
+status: DELETING
+status: DELETING
+status: DELETING
+status: DELETING
+status: DELETING
+status: DELETING
+runtime gone
+
+== 2026-12-16T16:26:50Z delete role policy and role IR_Swarm_RuntimeRole
+ok
+ok
+
+== 2026-12-16T16:26:53Z empty and delete bucket ir-swarm-artifacts-705229834629
+delete: s3://ir-swarm-artifacts-705229834629/ir_swarm_v3_backup.zip
+delete: s3://ir-swarm-artifacts-705229834629/ir_swarm.zip
+ok
+
+== 2026-12-16T16:26:55Z delete runtime log group (audit lines are exported to evidence/audit-deployed.jsonl)
+ok
+
+== 2026-12-16T16:26:56Z revert Transaction Search (account-level; KEEP_TRANSACTION_SEARCH=1 skips)
+{
+    "Destination": "XRay",
+    "Status": "PENDING"
+}
+ok
+
+== 2026-12-16T16:26:58Z verify: nothing left
+[]
+role: none
+bucket: none
+[]
+tagged or named resources left:
+[]
+
+TEARDOWN COMPLETE
+
+== 2026-12-16T16:27:52Z follow-up: Transaction Search log groups (added to the script afterwards)
+deleted aws/spans
+deleted /aws/application-signals/data

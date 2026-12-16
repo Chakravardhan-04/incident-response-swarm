@@ -65,7 +65,11 @@ Limits (8 handoffs, 20 tool calls, timeouts, ping-pong) stop a run with `status:
 
 Deviations from `design.md` and every design decision: `docs/decisions.md`.
 
-## Deployed (AWS account 705229834629, ap-south-1, profile `team-a-705`)
+## AWS deployment (torn down on 2026-12-16)
+All resources below were deleted with `scripts/teardown.sh` (evidence/teardown-log.txt, evidence/tag-search.txt).
+To run live again, redeploy with `docs/deploy.md`; the demo UI's replay mode works without AWS.
+
+Account 705229834629, ap-south-1, profile `team-a-705`:
 | Resource | Name |
 |---|---|
 | AgentCore runtime | `IR_Swarm_incident` (id `IR_Swarm_incident-F7RIRR7PBI`, version 7) |
@@ -73,4 +77,4 @@ Deviations from `design.md` and every design decision: `docs/decisions.md`.
 | S3 artifact bucket | `ir-swarm-artifacts-705229834629` |
 | Model | `in.anthropic.claude-haiku-4-5-20251001-v1:0` |
 
-Remove everything with `bash scripts/teardown.sh` (see `docs/deploy.md` section 5).
+

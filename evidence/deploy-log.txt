@@ -12,3 +12,5 @@ Deploy log, IR_Swarm_incident-F7RIRR7PBI (ap-south-1). Commands are in docs/depl
 Every update: get-agent-runtime READY polled, then smoke test (evidence/smoke-test.txt).
 Approver key: generated locally (~/.ir_swarm_approver_key, mode 600), set as runtime env var INCIDENT_APPROVER_KEY; not in repo or logs.
 2026-12-16            repo tooling: ruff format/lint, mypy, uv.lock, Makefile, CI. Code changes are formatting and type hints only; runtime v7 not redeployed.
+2026-12-16 16:22 UTC  budget P03-incident-response-swarm created (evidence/budget-proof.txt)
+2026-12-16 16:23-16:28 UTC  teardown complete: runtime, role, bucket, log groups, Transaction Search reverted (evidence/teardown-log.txt, tag-search.txt)

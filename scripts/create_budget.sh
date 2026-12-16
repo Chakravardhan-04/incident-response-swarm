@@ -2,7 +2,7 @@
 # Create the P03 USD 10 monthly budget with 4 alerts. usage: bash scripts/create_budget.sh you@example.com
 set -eu
 EMAIL="${1:?give the alert email address}"
-export AWS_PROFILE="${AWS_PROFILE:-team-a-705}"
+export AWS_PROFILE="${IR_AWS_PROFILE:-team-a-705}"  # fixed: a shell AWS_PROFILE must not pick another account
 N() { printf '{"Notification":{"NotificationType":"%s","ComparisonOperator":"GREATER_THAN","Threshold":%s,"ThresholdType":"PERCENTAGE"},"Subscribers":[{"SubscriptionType":"EMAIL","Address":"%s"}]}' "$1" "$2" "$EMAIL"; }
 aws budgets create-budget --region us-east-1 --account-id 705229834629 \
   --budget '{"BudgetName":"P03-incident-response-swarm","BudgetLimit":{"Amount":"10","Unit":"USD"},"TimeUnit":"MONTHLY","BudgetType":"COST"}' \

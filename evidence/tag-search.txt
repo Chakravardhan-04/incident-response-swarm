@@ -1,0 +1,27 @@
+Post-teardown check, 2026-12-16T16:28:24Z, account 705229834629, region ap-south-1
+
+Tagging API, resources whose ARN contains IR_Swarm or ir-swarm:
+[]
+
+AgentCore runtimes named IR_Swarm*:
+[]
+
+IAM roles named IR_Swarm*:
+[]
+
+S3 buckets named ir-swarm*:
+[]
+
+Log groups for the runtime or Transaction Search:
+[]
+
+Logs resource policies named IR_Swarm*:
+[]
+
+X-Ray trace destination:
+{
+    "Destination": "XRay",
+    "Status": "PENDING"
+}
+
+Kept on purpose: AWS Budget P03-incident-response-swarm (alerts for the next-day cost check; no charge).
