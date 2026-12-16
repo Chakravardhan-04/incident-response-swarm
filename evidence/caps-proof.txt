@@ -17,7 +17,7 @@ Caps proof (scoring S3, requirements R6, R2.2, R4.1, R4.3). Each cap is set in i
 | Model retries | 8 attempts (adaptive) | swarm_factory | decisions D12 (live only) |
 
 Deployed note: the runtime overrides node timeout (120 s) and execution timeout (600 s) for model throttling, see decisions D12.
-Live proof: limit max_tool_calls fired on runtime v3 (evidence/smoke-B_run1_limit.txt), max_handoffs on v7 (evidence/v7/D_no_clear_cause.txt).
+Live proof: limit max_tool_calls fired on runtime v3 (evidence/live-limit-max_tool_calls-B-v3.txt), max_handoffs on v7 (evidence/v7/D_no_clear_cause.txt).
 
 Test run:
 tests/test_limits.py::test_max_handoffs_stops_a_three_agent_ring PASSED  [  9%]

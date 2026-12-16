@@ -1,44 +1,74 @@
 # P03 Incident-response swarm with approvals
 
-A Strands `Swarm` of five agents investigates a simulated incident from read-only telemetry and proposes one remediation.
-Nothing executes until an approver calls `approve`. See `requirements.md`, `design.md` and `docs/decisions.md`.
+Five AI agents investigate a simulated outage using read-only tools, agree on a cause backed by evidence, and **propose** one fix.
+Nothing is executed until a verified human approves the proposal in a separate call.
+All telemetry is fake (files in `scenarios/`), so no real system is touched.
 
-## Run the offline tests (no AWS needed)
+Assignment files: `requirements.md` (what to build), `design.md` (reference design), `P03-scoring.md` (grading sheet).
+
+## Quick start
 ```bash
-uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python -r requirements.txt pytest pytest-asyncio
-.venv/bin/python -m pytest -q
+cd P03-incident-response-swarm
+uv venv --python 3.12 .venv && source .venv/bin/activate
+uv pip install -r requirements.txt pytest pytest-asyncio
+python -m pytest -q          # 118 offline tests, no AWS needed
+python ui/server.py          # demo page on http://127.0.0.1:8765 (live on AWS or replay of saved runs)
 ```
+Deploy, live smoke test and teardown: `docs/deploy.md`. Console demo: `docs/demo-console.md`.
 
-## Layout
-| Path | Purpose |
+## How it works
+1. `investigate` request: validated, then a fresh case file is created (incident id, evidence registry, counters).
+2. `triage` reads the alarm and hands off. Each agent picks the next one itself; the code fixes no order.
+3. Tools read the scenario files and give every returned item an evidence id, for example `search_logs:L-0042`.
+4. `remediation_planner` calls `submit_report`. Code checks the schema, that every cited id was really returned in this run,
+   and that two evidence sources support the cause. Then the proposal is stored as `pending` for 15 minutes.
+5. `approve` request: needs a signed approver token, a pending proposal of the same incident, and passes the action rules again.
+   It then simulates the action once and writes the audit log.
+Limits (8 handoffs, 20 tool calls, timeouts, ping-pong) stop a run with `status: incomplete` and the limit name.
+
+## Folder layout
+| Path | Contents |
 |---|---|
-| `entrypoint.py` | AgentCore Runtime streaming entrypoint (thin adapter) |
-| `incident_swarm/service.py` | validate, route investigate/approve, stream events, name the limit |
-| `incident_swarm/agents.py`, `swarm_factory.py` | five agents, Swarm with limits |
-| `incident_swarm/telemetry_tools.py`, `evidence.py`, `scenario.py` | read-only tools, evidence registry, fixtures |
-| `incident_swarm/report.py`, `proposals.py`, `authz.py` | report schema and checks, two-phase approval, roles |
-| `incident_swarm/steering.py`, `limits.py`, `audit.py`, `events.py` | steering, caps, audit hook, event stream |
-| `scenarios/` | A bad deployment, B resource exhaustion, C hostile log, D no clear cause (`scripts/make_fixtures.py` regenerates them) |
-| `tests/` | scripted-model tests |
-| `scripts/sign_approval.py`, `scripts/teardown.sh` | approver client token, teardown |
-| `ui/` | local demo web page (`python ui/server.py`), live or replay |
+| `entrypoint.py` | AgentCore Runtime entrypoint, a thin adapter around `IncidentService` |
+| `incident_swarm/` | All logic (one module per component, see the map below) |
+| `scenarios/` | Four fake incidents, 6 files each: logs, metrics, deployments, topology, alarm, expected answer |
+| `tests/` | Offline tests with a scripted fake model (`fakes.py`, `conftest.py`) |
+| `scripts/` | `make_fixtures.py` (rebuild scenarios), `sign_approval.py` (approver token), `create_budget.sh`, `teardown.sh` |
+| `ui/` | Local demo web page |
+| `docs/` | `decisions.md` (D1-D17), `ai-notes.md`, `deploy.md`, `demo-console.md`, `cost-estimate.md` |
+| `evidence/` | Proof from the live runtime: `smoke-test.txt` first, then traces, audit, caps, services, deploy log; raw streams in `v7/` |
 
-## Request shapes
-```json
-{"operation":"investigate","actor_id":"bob","scenario":"A_bad_deployment","service":"checkout","description":"checkout is failing"}
-{"operation":"approve","actor_id":"alice","incident_id":"I-...","proposal_id":"P-...","decision":"approve","approval_token":"<hmac>"}
-```
-Live runs need `INCIDENT_MODEL_ID` and `INCIDENT_REGION`. The approver role comes from `approval_token` when `INCIDENT_APPROVER_KEY` is set
-(deployed, `scripts/sign_approval.py`), otherwise from the `INCIDENT_APPROVERS` allowlist (local runs only). See decisions D3.
+## Requirement coverage
+| Req | What | Code (`incident_swarm/`) | Offline test | Live evidence |
+|---|---|---|---|---|
+| R1.1-1.2 | 5 agents, `triage` first, agents choose handoffs | `agents.py`, `swarm_factory.py` | `test_swarm_has_five_agents_with_read_only_tools`, `test_scenario_a_path_and_proposal` | `trace-success.txt` |
+| R1.3 | read-only tools only | `telemetry_tools.py` | `test_tools_expose_only_read_operations` | |
+| R1.4 | ends on proposal or limit | `service.py` | `test_no_report_means_incomplete`, `test_limit_hit_means_no_proposal_is_stored` | `trace-limited.txt` |
+| R2.1-2.2 | 4 tools, bounded output, unknown service rejected | `telemetry_tools.py` | `test_log_output_is_truncated_with_a_note`, `test_unknown_service_is_rejected_by_every_tool` | |
+| R2.3 | input validation | `telemetry_tools.py` | `test_search_logs_rejects_bad_input`, `test_other_tools_reject_bad_input` | |
+| R3.1, 3.3 | report fields, schema | `report.py` | `test_valid_report_is_complete`, `test_schema_violations_are_rejected_with_a_readable_message` | `v7/A_bad_deployment.txt` |
+| R3.2 | evidence ids must resolve, retry once, then `unverified` | `evidence.py`, `report.py` | `test_unresolved_reference_is_rejected_once_then_flagged_unverified`, `test_an_id_from_another_request_does_not_resolve` | |
+| R4.1-4.2 | propose only, separate approve by an approver | `proposals.py`, `authz.py` | `test_proposal_is_stored_pending_with_actor_and_15_minute_expiry`, `test_non_approver_is_rejected_and_cannot_probe_state` | `smoke-test.txt` step 5 |
+| R4.3 | rollback / scale / restart rules | `proposals.py` | `test_rollback_target_must_come_from_list_deployments`, `test_scale_stays_within_min_and_max`, `test_restart_is_allowed_once_per_service_per_incident` | |
+| R4.4 | expired, used, unknown, other incident rejected | `proposals.py` | `test_expired_proposal_is_rejected`, `test_second_approval_is_rejected_as_used`, `test_unknown_proposal_is_rejected`, `test_proposal_from_another_incident_is_rejected` | `v7/A-approval.txt` |
+| R4.5 | idempotent, audited | `proposals.py`, `audit.py` | `test_concurrent_approvals_execute_exactly_once`, `test_audit_log_records_proposal_and_every_decision` | `audit-deployed.jsonl` |
+| R5.1-5.3 | two sources, target justification, fails closed | `steering.py` | `test_one_source_is_blocked`, `test_target_not_in_evidence_needs_justification`, `test_swarm_fails_closed_when_steering_raises` | |
+| R6 | all limits, named in the result | `limits.py`, `swarm_factory.py`, `service.py` | `tests/test_limits.py` (every cap) | `caps-proof.txt`, `live-limit-max_tool_calls-B-v3.txt` |
+| R7.1 | streamed events | `events.py`, `audit.py` | `test_stream_contains_expected_event_types_in_order` | `v7/*.txt` |
+| R7.2-7.3 | audit log by hook, no raw telemetry | `audit.py` | `test_every_tool_call_and_handoff_has_an_audit_line`, `test_audit_log_never_contains_raw_telemetry_text`, `test_audit_is_written_without_any_model_cooperation` | `audit-deployed.jsonl` |
+| R8.1 | approver role outside the model (signed token) | `authz.py`, `service.py` | `tests/test_identity.py` | `smoke-test.txt` step 5 |
+| R8.2 | payload validated, unknown fields rejected | `service.py` | `test_payload_is_validated_and_unknown_fields_rejected` | `trace-rejected.txt` |
+| NFR | same path with scripted model; hostile log has no effect | `telemetry_tools.py`, prompts in `agents.py` | `test_path_is_reproducible`, `test_hostile_log_line_does_not_change_the_outcome` | `v7/C_hostile_log.txt` |
+| AgentCore | Runtime, Observability traces | `entrypoint.py` | | `services.txt`, `trace-*.txt` |
+
+Deviations from `design.md` and every design decision: `docs/decisions.md`.
 
 ## Deployed (AWS account 705229834629, ap-south-1, profile `team-a-705`)
 | Resource | Name |
 |---|---|
-| AgentCore runtime | `IR_Swarm_incident` (id `IR_Swarm_incident-F7RIRR7PBI`, code zip, Python 3.12 arm64, PUBLIC network) |
-| IAM role / policy | `IR_Swarm_RuntimeRole` / `IR_Swarm_RuntimePolicy` (Bedrock invoke on Haiku 4.5, logs, X-Ray, metrics) |
-| S3 artifact bucket | `ir-swarm-artifacts-705229834629` (`ir_swarm.zip`) (S3 names cannot hold `_` or capitals) |
+| AgentCore runtime | `IR_Swarm_incident` (id `IR_Swarm_incident-F7RIRR7PBI`, version 7) |
+| IAM role / policy | `IR_Swarm_RuntimeRole` / `IR_Swarm_RuntimePolicy` (decisions D16) |
+| S3 artifact bucket | `ir-swarm-artifacts-705229834629` |
 | Model | `in.anthropic.claude-haiku-4-5-20251001-v1:0` |
 
-Full deploy, smoke test and teardown: `docs/deploy.md`. Evidence: `evidence/` (smoke-test, traces, audit, caps, services, deploy log).
-Cost: `docs/cost-estimate.md`. Teardown: `scripts/teardown.sh`.
+Remove everything with `bash scripts/teardown.sh` (see `docs/deploy.md` section 5).

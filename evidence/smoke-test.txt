@@ -27,7 +27,9 @@ Audit log for these runs (from CloudWatch): evidence/audit-deployed.jsonl, 87 li
 Every approval decision has one line with actor and outcome.
 
 History (kept for honesty):
-- v3 (2026-12-15 10:26): A + approval passed (evidence/smoke-A-*.txt); B failed twice on max_tool_calls (evidence/smoke-B_*); C one complete, one unverified; D incomplete.
-- v5: prompt fixes (decisions D13); B complete scale_service (evidence/v4/B.txt); A, C, D passed (evidence/v4/).
+- v3 (2026-12-15 10:26): A + approval passed; B failed twice on max_tool_calls (one kept as evidence/live-limit-max_tool_calls-B-v3.txt);
+  C one complete, one unverified; D incomplete.
+- v5: prompt fixes (decisions D13); A, B, C, D passed.
+  Raw v3 and v5 transcripts were removed to keep the folder small; they are in git commit 21d5698.
 - v7 is the final version above.
 Live-model runs are not deterministic: paths differ between runs, the structure checks above held on v5 and v7.
