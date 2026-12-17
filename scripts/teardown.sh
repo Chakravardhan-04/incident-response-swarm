@@ -6,10 +6,10 @@ set -u
 export AWS_PROFILE="${IR_AWS_PROFILE:-team-a-705}"
 export AWS_DEFAULT_REGION="${IR_AWS_REGION:-ap-south-1}"
 ACCOUNT=705229834629
-RUNTIME_ID=IR_Swarm_incident-F7RIRR7PBI
+NAME=IR_Swarm_incident
 ROLE=IR_Swarm_RuntimeRole
 BUCKET=ir-swarm-artifacts-$ACCOUNT
-LOG_GROUP=/aws/bedrock-agentcore/runtimes/$RUNTIME_ID-DEFAULT
+LOG_PREFIX=/aws/bedrock-agentcore/runtimes/$NAME-
 FAILED=0
 step() { echo; echo "== $(date -u +%FT%TZ) $*"; }
 # run: execute an AWS call; "not found" counts as already deleted, any other error is a failure.
@@ -21,12 +21,16 @@ run() {
 }
 
 step "check account"
+command -v aws >/dev/null || { echo "missing tool: aws"; exit 1; }
 CALLER=$(aws sts get-caller-identity --query Account --output text) || { echo "cannot get caller identity"; exit 1; }
 echo "profile $AWS_PROFILE -> account $CALLER"
 [ "$CALLER" = "$ACCOUNT" ] || { echo "ABORT: expected account $ACCOUNT"; exit 1; }
 
-step "delete runtime $RUNTIME_ID"
-if run aws bedrock-agentcore-control delete-agent-runtime --agent-runtime-id "$RUNTIME_ID" --query status --output text; then
+step "delete runtime $NAME"
+RUNTIME_ID=$(aws bedrock-agentcore-control list-agent-runtimes --query "agentRuntimes[?agentRuntimeName=='$NAME'].agentRuntimeId | [0]" --output text)
+if [ "$RUNTIME_ID" = "None" ] || [ -z "$RUNTIME_ID" ]; then
+  echo "no runtime named $NAME (already gone)"
+elif run aws bedrock-agentcore-control delete-agent-runtime --agent-runtime-id "$RUNTIME_ID" --query status --output text; then
   for _ in $(seq 1 40); do
     out=$(aws bedrock-agentcore-control get-agent-runtime --agent-runtime-id "$RUNTIME_ID" --query status --output text 2>&1)
     if grep -q "ResourceNotFound" <<<"$out"; then echo "runtime gone"; break; fi
@@ -42,8 +46,10 @@ step "empty and delete bucket $BUCKET"
 run aws s3 rm "s3://$BUCKET" --recursive
 run aws s3api delete-bucket --bucket "$BUCKET"
 
-step "delete runtime log group (audit lines are exported to evidence/audit-deployed.jsonl)"
-run aws logs delete-log-group --log-group-name "$LOG_GROUP"
+step "delete runtime log groups $LOG_PREFIX* (export audit lines first if you need them)"
+GROUPS_LEFT=$(aws logs describe-log-groups --log-group-name-prefix "$LOG_PREFIX" --query 'logGroups[].logGroupName' --output text)
+if [ -z "$GROUPS_LEFT" ]; then echo "none"; fi
+for g in $GROUPS_LEFT; do run aws logs delete-log-group --log-group-name "$g"; done
 
 step "revert Transaction Search (account-level; KEEP_TRANSACTION_SEARCH=1 skips)"
 if [ "${KEEP_TRANSACTION_SEARCH:-0}" != "1" ]; then
@@ -59,7 +65,7 @@ step "verify: nothing left"
 aws bedrock-agentcore-control list-agent-runtimes --query "agentRuntimes[?starts_with(agentRuntimeName,'IR_Swarm')].agentRuntimeName" --output json
 aws iam get-role --role-name "$ROLE" >/dev/null 2>&1 && { echo "role still exists"; FAILED=1; } || echo "role: none"
 aws s3api head-bucket --bucket "$BUCKET" >/dev/null 2>&1 && { echo "bucket still exists"; FAILED=1; } || echo "bucket: none"
-aws logs describe-log-groups --log-group-name-prefix "$LOG_GROUP" --query 'logGroups[].logGroupName' --output json
+aws logs describe-log-groups --log-group-name-prefix "$LOG_PREFIX" --query 'logGroups[].logGroupName' --output json
 echo "tagged or named resources left:"
 aws resourcegroupstaggingapi get-resources --query "ResourceTagMappingList[?contains(ResourceARN,'IR_Swarm') || contains(ResourceARN,'ir-swarm')].ResourceARN" --output json
 

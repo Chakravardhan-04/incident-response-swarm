@@ -12,6 +12,8 @@ cd P03-incident-response-swarm
 make install     # .venv with the exact versions in uv.lock (needs uv)
 make check       # lint + type check + 118 offline tests, no AWS needed (CI runs the same)
 make ui          # demo page on http://127.0.0.1:8765 (live on AWS or replay of saved runs)
+make deploy      # create or update everything on AWS (about 10 min)
+make destroy     # delete everything on AWS
 make help        # all tasks
 ```
 Deploy, live smoke test and teardown: `docs/deploy.md`. Console demo: `docs/demo-console.md`.
@@ -65,16 +67,15 @@ Limits (8 handoffs, 20 tool calls, timeouts, ping-pong) stop a run with `status:
 
 Deviations from `design.md` and every design decision: `docs/decisions.md`.
 
-## AWS deployment (torn down on 2026-12-16)
-All resources below were deleted with `scripts/teardown.sh` (evidence/teardown-log.txt, evidence/tag-search.txt).
-To run live again, redeploy with `docs/deploy.md`; the demo UI's replay mode works without AWS.
+## AWS deployment
+Account 705229834629, region ap-south-1 (Mumbai), profile `team-a-705`. `make deploy` creates and `make destroy` deletes:
 
-Account 705229834629, ap-south-1, profile `team-a-705`:
 | Resource | Name |
 |---|---|
-| AgentCore runtime | `IR_Swarm_incident` (id `IR_Swarm_incident-F7RIRR7PBI`, version 7) |
+| AgentCore runtime | `IR_Swarm_incident` (a new id on every fresh deploy; scripts and UI find it by name) |
 | IAM role / policy | `IR_Swarm_RuntimeRole` / `IR_Swarm_RuntimePolicy` (decisions D16) |
 | S3 artifact bucket | `ir-swarm-artifacts-705229834629` |
+| Observability | CloudWatch Transaction Search, log groups `aws/spans` and the runtime's log group |
 | Model | `in.anthropic.claude-haiku-4-5-20251001-v1:0` |
 
-
+Current state: **torn down** (2026-12-17, evidence/deploy-cycle-2026-12-17.txt). Details: `docs/deploy.md`.

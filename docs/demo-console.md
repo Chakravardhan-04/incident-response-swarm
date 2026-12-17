@@ -20,7 +20,7 @@ Menu: CloudWatch > Application Signals / GenAI Observability > Bedrock AgentCore
 - Saved copy for comparison: evidence/trace-success.txt (success) and evidence/trace-limited.txt (stopped by `max_handoffs`).
 
 ## Screen 2: the audit trail (CloudWatch > Logs Insights)
-Select log group `/aws/bedrock-agentcore/runtimes/IR_Swarm_incident-F7RIRR7PBI-DEFAULT`, time range "last 1 hour", run these.
+Select the log group `/aws/bedrock-agentcore/runtimes/IR_Swarm_incident-<id>-DEFAULT` (the id changes per deploy), time range "last 1 hour", run these.
 Both were tested against the live log group.
 
 Every kind of audit event (shows tool calls, handoffs, proposals, approvals):

@@ -14,3 +14,4 @@ Approver key: generated locally (~/.ir_swarm_approver_key, mode 600), set as run
 2026-12-16            repo tooling: ruff format/lint, mypy, uv.lock, Makefile, CI. Code changes are formatting and type hints only; runtime v7 not redeployed.
 2026-12-16 16:22 UTC  budget P03-incident-response-swarm created (evidence/budget-proof.txt)
 2026-12-16 16:23-16:28 UTC  teardown complete: runtime, role, bucket, log groups, Transaction Search reverted (evidence/teardown-log.txt, tag-search.txt)
+2026-12-17 04:49-05:11 UTC  scripts/deploy.sh from scratch (runtime IR_Swarm_incident-Vj3vXpC7rl v1), live check, scripts/teardown.sh: TEARDOWN COMPLETE (evidence/deploy-cycle-2026-12-17.txt)

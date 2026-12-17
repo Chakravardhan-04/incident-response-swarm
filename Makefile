@@ -1,8 +1,10 @@
-# Common tasks. Run `make help` for the list. All targets work offline except `package` (downloads arm64 wheels).
+# Common tasks. Run `make help` for the list. Offline except `package` (downloads arm64 wheels), `deploy` and `destroy` (AWS).
+SHELL := /bin/bash
+.SHELLFLAGS := -o pipefail -c
 PY := .venv/bin/python
 BIN := .venv/bin
 
-.PHONY: help install test lint format typecheck check ui fixtures package clean
+.PHONY: help install test lint format typecheck check ui fixtures package deploy destroy clean
 
 help:  ## Show this list
 	@grep -E "^[a-z]+:.*## " Makefile | awk -F":.*## " '{printf "  %-10s %s\n", $$1, $$2}'
@@ -39,6 +41,12 @@ package:  ## Build build/ir_swarm.zip for AgentCore (arm64, Python 3.12), see do
 	find build/pkg/incident_swarm -name __pycache__ -prune -exec rm -rf {} +
 	cd build/pkg && zip -qr ../ir_swarm.zip .
 	@ls -l build/ir_swarm.zip
+
+deploy:  ## Deploy or update on AWS AgentCore (about 10 min), log in evidence/deploy-run.txt
+	bash scripts/deploy.sh 2>&1 | tee evidence/deploy-run.txt
+
+destroy:  ## Delete every AWS resource of the project, log in evidence/teardown-log.txt
+	bash scripts/teardown.sh 2>&1 | tee evidence/teardown-log.txt
 
 clean:  ## Remove caches and build output
 	rm -rf build .pytest_cache .mypy_cache .ruff_cache

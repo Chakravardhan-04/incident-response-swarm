@@ -32,7 +32,9 @@ from incident_swarm.authz import sign_approval  # noqa: E402
 
 REGION = os.environ.get("IR_AWS_REGION", "ap-south-1")
 PROFILE = os.environ.get("IR_AWS_PROFILE", "team-a-705")  # not AWS_PROFILE: a shell default must not pick another account
-RUNTIME_ARN = os.environ.get("IR_RUNTIME_ARN", "arn:aws:bedrock-agentcore:ap-south-1:705229834629:runtime/IR_Swarm_incident-F7RIRR7PBI")
+RUNTIME_NAME = "IR_Swarm_incident"
+ACCOUNT = "705229834629"
+RUNTIME_ARN = os.environ.get("IR_RUNTIME_ARN", "")  # empty: looked up by name at startup, because a redeploy gets a new id
 KEY_FILE = Path(os.environ.get("IR_APPROVER_KEY_FILE", "~/.ir_swarm_approver_key")).expanduser()
 PORT = int(os.environ.get("IR_UI_PORT", "8765"))
 
@@ -83,6 +85,8 @@ def client():
 
 def invoke(session_id: str, payload: dict):
     """Yield decoded events from the runtime's event stream."""
+    if not RUNTIME_ARN:
+        raise RuntimeError("runtime is not deployed (run scripts/deploy.sh, then restart the UI)")
     resp = client().invoke_agent_runtime(
         agentRuntimeArn=RUNTIME_ARN,
         runtimeSessionId=session_id,
@@ -147,7 +151,13 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(data)
         elif url.path == "/api/config":
             self._json(
-                200, {"scenarios": SCENARIOS, "key_available": KEY_FILE.exists(), "runtime": RUNTIME_ARN.split("/")[-1], "region": REGION}
+                200,
+                {
+                    "scenarios": SCENARIOS,
+                    "key_available": KEY_FILE.exists(),
+                    "runtime": RUNTIME_ARN.split("/")[-1] if RUNTIME_ARN else "not deployed (replay only)",
+                    "region": REGION,
+                },
             )
         elif url.path == "/api/investigate":
             self._investigate(parse_qs(url.query))
@@ -233,17 +243,23 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    expected = RUNTIME_ARN.split(":")[4]
+    global RUNTIME_ARN
+    print("Checking AWS account and runtime (can take up to 30 s)...", flush=True)
     try:
         import boto3
 
-        account = boto3.Session(profile_name=PROFILE, region_name=REGION).client("sts").get_caller_identity()["Account"]
-        note = "OK" if account == expected else f"WARNING: runtime is in {expected}, live mode will fail"
+        session = boto3.Session(profile_name=PROFILE, region_name=REGION)
+        account = session.client("sts").get_caller_identity()["Account"]
+        note = "OK" if account == ACCOUNT else f"WARNING: expected {ACCOUNT}, live mode will fail"
         print(f"AWS profile {PROFILE} -> account {account} ({note})", flush=True)
+        if not RUNTIME_ARN and account == ACCOUNT:
+            runtimes = session.client("bedrock-agentcore-control").list_agent_runtimes()["agentRuntimes"]
+            RUNTIME_ARN = next((r["agentRuntimeArn"] for r in runtimes if r["agentRuntimeName"] == RUNTIME_NAME), "")
+        print(f"runtime: {RUNTIME_ARN or 'not deployed, only replay mode will work'}", flush=True)
     except Exception as exc:
         print(f"AWS profile {PROFILE} not usable ({type(exc).__name__}); only replay mode will work", flush=True)
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
-    print(f"Incident swarm demo UI on http://127.0.0.1:{PORT}  (runtime {RUNTIME_ARN.split('/')[-1]}, profile {PROFILE})")
+    print(f"Incident swarm demo UI on http://127.0.0.1:{PORT}", flush=True)
     print("Ctrl+C to stop.", flush=True)
     with contextlib.suppress(KeyboardInterrupt):
         server.serve_forever()

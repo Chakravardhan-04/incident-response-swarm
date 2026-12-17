@@ -1,0 +1,90 @@
+Deploy-and-destroy cycle with scripts/deploy.sh and scripts/teardown.sh, 2026-12-17 (UTC).
+
+### scripts/deploy.sh (package download lines removed)
+
+== 2026-12-17T04:49:05Z check tools and account
+profile team-a-705 -> account 705229834629, region ap-south-1
+
+== 2026-12-17T04:49:21Z approver key (/home/chakravardhan-reddy/.ir_swarm_approver_key)
+created (mode 600)
+
+== 2026-12-17T04:49:21Z artifact bucket s3://ir-swarm-artifacts-705229834629
+created (public access blocked, tagged)
+
+== 2026-12-17T04:50:11Z execution role IR_Swarm_RuntimeRole (permissions explained in docs/decisions.md D16)
+created
+policy IR_Swarm_RuntimePolicy set
+
+== 2026-12-17T04:51:02Z build and upload the code package
+-rw-rw-r-- 1 chakravardhan-reddy chakravardhan-reddy 42391975 Dec 17 10:21 build/ir_swarm.zip
+uploaded s3://ir-swarm-artifacts-705229834629/ir_swarm.zip
+
+== 2026-12-17T04:51:48Z runtime environment (written to a private temp file, never to the repo)
+INCIDENT_* and OTEL_* variables prepared (see decisions D3, D12, D14, D15, D17)
+
+== 2026-12-17T04:51:48Z create or update runtime IR_Swarm_incident
+waiting 15 s for the new role to propagate
+created IR_Swarm_incident-Vj3vXpC7rl
+
+== 2026-12-17T04:52:35Z wait until READY
+status CREATING
+status CREATING
+status CREATING
+status CREATING
+status CREATING
+status CREATING
+status CREATING
+READY
+
+== 2026-12-17T04:56:28Z observability: CloudWatch Transaction Search (account-level, reverted by teardown)
+IR_Swarm_TransactionSearch
+trace destination set to CloudWatchLogs
+
+DEPLOY COMPLETE
+runtime: arn:aws:bedrock-agentcore:ap-south-1:705229834629:runtime/IR_Swarm_incident-Vj3vXpC7rl (version 1)
+try it:  make ui   (open http://127.0.0.1:8765, Live mode)
+remove:  bash scripts/teardown.sh
+
+### live check through the UI server (ui/server.py found the runtime by name)
+run 1, scenario A: unverified, no proposal (model cited metric ids without the get_metric: prefix; rejected by the evidence check)
+run 2, scenario A: complete, rollback_deployment D-A04, path triage>metrics_analyst>log_analyst>deployment_reviewer>remediation_planner
+  bob, no token: rejected not_authorised | alice, signed token: executed | alice again: rejected already_used
+
+### scripts/teardown.sh
+
+== 2026-12-17T05:04:41Z check account
+profile team-a-705 -> account 705229834629
+
+== 2026-12-17T05:04:58Z delete runtime IR_Swarm_incident
+DELETING
+runtime gone
+
+== 2026-12-17T05:08:52Z delete role policy and role IR_Swarm_RuntimeRole
+ok
+ok
+
+== 2026-12-17T05:09:26Z empty and delete bucket ir-swarm-artifacts-705229834629
+delete: s3://ir-swarm-artifacts-705229834629/ir_swarm.zip
+ok
+
+== 2026-12-17T05:09:28Z delete runtime log groups /aws/bedrock-agentcore/runtimes/IR_Swarm_incident-* (export audit lines first if you need them)
+ok
+
+== 2026-12-17T05:10:00Z revert Transaction Search (account-level; KEEP_TRANSACTION_SEARCH=1 skips)
+{
+    "Destination": "XRay",
+    "Status": "PENDING"
+}
+ok
+ok
+ok
+
+== 2026-12-17T05:11:04Z verify: nothing left
+[]
+role: none
+bucket: none
+[]
+tagged or named resources left:
+[]
+
+TEARDOWN COMPLETE

@@ -1,62 +1,48 @@
 # Deploy and teardown
 
-Account 705229834629, region ap-south-1, profile `team-a-705`. Requires `uv`, `zip`, AWS CLI.
+Account 705229834629, region ap-south-1 (Mumbai), AWS CLI profile `team-a-705`.
+Both scripts pin that profile and stop if the caller is a different account (see docs/ai-notes.md item 11).
 
-## 0. Before the first deploy
-Create a USD 10 budget with four alerts (actual 50/80/100 %, forecast 100 %):
+## Prerequisites
+- AWS CLI v2 with profile `team-a-705`, `uv`, `zip`, `python3`, `make`.
+- Model access to Claude Haiku 4.5 in Amazon Bedrock for the account.
+- Once per account: the USD 10 budget, `bash scripts/create_budget.sh you@example.com`.
 
-    aws budgets create-budget --region us-east-1 --account-id 705229834629 \
-      --budget '{"BudgetName":"P03-incident-response-swarm","BudgetLimit":{"Amount":"10","Unit":"USD"},"TimeUnit":"MONTHLY","BudgetType":"COST"}' \
-      --notifications-with-subscribers file://budget-notifications.json   # four entries, EMAIL subscriber
+## Check offline first
+    make install && make check          # 118 tests, lint and type check, no AWS
 
-## 1. Offline check
-    make install && make check          # expect 118 passed, lint and type check clean
+## Deploy (one command, about 10 minutes)
+    make deploy                         # same as: bash scripts/deploy.sh 2>&1 | tee evidence/deploy-run.txt
 
-## 2. Build the code zip (arm64, Python 3.12)
-    make package                        # writes build/ir_swarm.zip
+`scripts/deploy.sh` is safe to run again; it creates what is missing and updates the rest:
+1. Checks the tools and that the profile points at account 705229834629.
+2. Creates the approver key `~/.ir_swarm_approver_key` (mode 600) if it does not exist.
+3. Creates the S3 bucket `ir-swarm-artifacts-705229834629` (public access blocked, tagged `Project=P03-incident-response-swarm`).
+4. Creates the role `IR_Swarm_RuntimeRole` and sets the inline policy `IR_Swarm_RuntimePolicy` (statements in decisions D16).
+5. Builds `build/ir_swarm.zip` (`make package`: arm64 wheels for Python 3.12 plus the code and scenarios) and uploads it.
+6. Creates the runtime `IR_Swarm_incident`, or updates it to a new version. The environment (model id, region, approver key,
+   audit to stdout, timeouts, OpenTelemetry settings) is written to a private temp file, never to the repo.
+7. Waits until the runtime is READY.
+8. Turns on CloudWatch Transaction Search so traces reach AgentCore Observability (decisions D14).
 
-## 3. Upload and create or update the runtime
-    aws s3 cp build/ir_swarm.zip s3://ir-swarm-artifacts-705229834629/ir_swarm.zip
-First time only: create the bucket and role `IR_Swarm_RuntimeRole` (trust `bedrock-agentcore.amazonaws.com`, conditions on
-SourceAccount and SourceArn) with inline policy `IR_Swarm_RuntimePolicy` (statements in decisions D16).
+A new deploy gets a new runtime id. The UI and the teardown find the runtime by its name, so nothing needs editing.
 
-Environment (`env.json`, never commit it):
+## Use it
+    make ui                             # http://127.0.0.1:8765, Live mode
 
-    {"INCIDENT_MODEL_ID":"in.anthropic.claude-haiku-4-5-20251001-v1:0","INCIDENT_REGION":"ap-south-1",
-     "INCIDENT_APPROVER_KEY":"<64 hex chars from ~/.ir_swarm_approver_key>","INCIDENT_AUDIT_STDOUT":"1",
-     "INCIDENT_AUDIT_PATH":"/tmp/audit.jsonl","INCIDENT_BEDROCK_MAX_ATTEMPTS":"8",
-     "INCIDENT_NODE_TIMEOUT_S":"120","INCIDENT_EXECUTION_TIMEOUT_S":"600","INCIDENT_APPROVERS":"alice",
-     "AGENT_OBSERVABILITY_ENABLED":"true","OTEL_PYTHON_DISTRO":"aws_distro","OTEL_PYTHON_CONFIGURATOR":"aws_configurator",
-     "OTEL_SERVICE_NAME":"IR_Swarm_incident","OTEL_EXPORTER_OTLP_PROTOCOL":"http/protobuf","OTEL_TRACES_EXPORTER":"otlp",
-     "OTEL_LOGS_EXPORTER":"none"}
+Or from the console: Bedrock AgentCore > Agents > `IR_Swarm_incident` > Test agent. Use one Session ID (33+ characters)
+for the investigation and its approval, because proposals live in that session's memory (decisions D4).
+Signed approval payload: `python scripts/sign_approval.py ~/.ir_swarm_approver_key alice <incident_id> <proposal_id>`.
+Run one investigation at a time (model quota, decisions D12). Console walkthrough: `docs/demo-console.md`.
 
-Generate the key once: `umask 077; python3 -c "import secrets;print(secrets.token_hex(32))" > ~/.ir_swarm_approver_key`.
+## Teardown (about 8 minutes)
+    make destroy                        # same as: bash scripts/teardown.sh 2>&1 | tee evidence/teardown-log.txt
 
-    ART='{"codeConfiguration":{"code":{"s3":{"bucket":"ir-swarm-artifacts-705229834629","prefix":"ir_swarm.zip"}},"runtime":"PYTHON_3_12","entryPoint":["opentelemetry-instrument","entrypoint.py"]}}'
-    aws bedrock-agentcore-control create-agent-runtime --agent-runtime-name IR_Swarm_incident \
-      --agent-runtime-artifact "$ART" --role-arn arn:aws:iam::705229834629:role/IR_Swarm_RuntimeRole \
-      --network-configuration networkMode=PUBLIC --lifecycle-configuration idleRuntimeSessionTimeout=900,maxLifetime=28800 \
-      --environment-variables file://env.json
-    # later versions: update-agent-runtime --agent-runtime-id IR_Swarm_incident-F7RIRR7PBI with the same arguments
-    # poll until READY:
-    aws bedrock-agentcore-control get-agent-runtime --agent-runtime-id IR_Swarm_incident-F7RIRR7PBI --query status
+Deletes the runtime, role and policy, bucket, the runtime's log groups, and the Transaction Search log groups and policy,
+then reverts the trace destination to X-Ray (`KEEP_TRANSACTION_SEARCH=1` skips that part). It ends with a search for anything
+left and prints `TEARDOWN COMPLETE` only if nothing is. Export audit lines from CloudWatch first if you need them.
+The budget and the local approver key stay; delete the key with `rm ~/.ir_swarm_approver_key` if you will not redeploy.
 
-Observability (once per account and region, decisions D14): a CloudWatch Logs resource policy that lets `xray.amazonaws.com` put
-events into `aws/spans`, then `aws xray update-trace-segment-destination --destination CloudWatchLogs`. Spans appear in log group `aws/spans`
-and in CloudWatch > GenAI Observability.
-
-## 4. Smoke test
-Use one session id (at least 33 characters) for investigate and approve, because proposals live in process memory (D4).
-
-    aws bedrock-agentcore invoke-agent-runtime --agent-runtime-arn arn:aws:bedrock-agentcore:ap-south-1:705229834629:runtime/IR_Swarm_incident-F7RIRR7PBI \
-      --runtime-session-id <sid> --payload fileb://inv.json --cli-read-timeout 400 out.txt
-    .venv/bin/python scripts/sign_approval.py ~/.ir_swarm_approver_key alice <incident_id> <proposal_id> > ap.json
-    aws bedrock-agentcore invoke-agent-runtime ... --runtime-session-id <same sid> --payload fileb://ap.json ap_out.txt
-
-Run one investigation at a time (model quota, D12). Results: evidence/smoke-test.txt. Audit lines: CloudWatch filter `"AUDIT"`.
-
-## 5. Teardown
-    bash scripts/teardown.sh 2>&1 | tee evidence/teardown-log.txt
-
-It deletes the runtime, role and policy, bucket and runtime log group, reverts Transaction Search (`KEEP_TRANSACTION_SEARCH=1` skips that),
-and ends with an empty resource search. Save that last part as evidence/tag-search.txt. Delete `~/.ir_swarm_approver_key` afterwards.
+## Tested
+2026-12-17: `deploy.sh` from nothing to READY in 9 minutes, live scenario A complete with approvals (Bob rejected,
+Alice executed once, repeat rejected), then `teardown.sh` to TEARDOWN COMPLETE (evidence/deploy-cycle-2026-12-17.txt).
