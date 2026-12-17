@@ -1,0 +1,16 @@
+Next-day cost check, 2026-12-17 10:00 IST, Cost Explorer, account 705229834629 (all projects share this account).
+Charge type = Usage only (before credits), ap-south-1/ap-south-2, by day and service.
+
+P03 was active on 2026-12-09 (deploy v1-v3, smoke runs), 2026-12-15 (v4-v7, smoke runs) and 2026-12-16 (UI test, console demo, teardown).
+| Day | Claude Haiku 4.5 | AgentCore | CloudWatch | Other | Day total |
+|---|---|---|---|---|---|
+| 2026-12-09 | 1.0975 | 0.1078 | 0.0023 | 0.0378 (ECS, VPC) | 1.25 |
+| 2026-12-15 | 1.6193 | 0.1262 | 0.0203 | - | 1.77 |
+| 2026-12-16 | 0.3850 | 0.0484 | 0.1892 | - | 0.62 |
+| P03 estimate | | | | | about 3.64 USD |
+
+Caveats: Haiku 4.5 is also used by other projects in this account (for example 2026-12-10..14, when P03 was idle, shows 3.87 USD),
+so the per-day split is an estimate. Cost Explorer can lag up to 24 h, so 2026-12-16 may still grow a little.
+Account month to date: usage 20.26 USD + support 29.00 USD, fully offset by credits (-49.26 USD); net charge 0.00 USD.
+Estimate in docs/cost-estimate.md was "under 5 USD"; actual about 3.64 USD. Budget P03-incident-response-swarm (10 USD) not breached.
+Nothing has been charged since teardown (2026-12-16 16:28 UTC): all P03 resources are deleted (evidence/tag-search.txt).

@@ -28,8 +28,8 @@ Same-day check after teardown (Cost Explorer, 2026-12-01..2026-12-16, account 70
 - By service for the month: AgentCore $0.0004, ECS $0.0007, data transfer -$0.0010. No Bedrock model line yet.
 - The AgentCore console estimated $0.52 token cost for the last 24 h on 2026-12-16, in line with the estimate below $5.
   Model usage has not reached Cost Explorer yet (billing delay, or covered by credits).
-Next-day check: open Cost Explorer on 2026-12-17 or later, save the screenshot as evidence/cost-next-day.png, and note any
-difference from the estimate here.
+Next-day check (2026-12-17, evidence/cost-next-day.txt): about **$3.64** of usage on the three P03 days (Haiku $3.10,
+AgentCore $0.28, CloudWatch $0.21, other $0.04), against the estimate of under $5. Credits covered it, so the net charge is $0.00.
 
 ## Budget
 `P03-incident-response-swarm`: USD 10 monthly, alerts at 50/80/100 % actual and 100 % forecast (evidence/budget-proof.txt).
