@@ -9,6 +9,7 @@ from __future__ import annotations
 import threading
 import uuid
 from dataclasses import dataclass, field
+from typing import Any
 
 from .audit import AuditLog
 from .config import Settings
@@ -65,7 +66,7 @@ class IncidentContext:
             collector=ReportCollector(registry, validate),
         )
 
-    def hit_limit(self, name: str, **detail) -> bool:
+    def hit_limit(self, name: str, **detail: Any) -> bool:
         """Record the first limit that fired. Returns True if this call was the first."""
         with self.lock:
             if self.limit_hit is not None:

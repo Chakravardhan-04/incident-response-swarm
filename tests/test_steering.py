@@ -147,3 +147,10 @@ async def test_swarm_fails_closed_when_steering_raises(tmp_path, monkeypatch):
     submits = [r for r in service.audit.read() if r.get("tool") == "submit_report"]
     assert submits and all(r["cancelled"] for r in submits)
     assert end["status"] == "incomplete" and "proposal_id" not in end
+
+
+async def test_required_source_count_comes_from_the_constructor():
+    ids = ["search_logs:L-1", "get_metric:M-1"]
+    assert isinstance(await steer(PlannerSteering(reg(), min_sources=2), tool_use(evidence_ids=ids)), Proceed)
+    action = await steer(PlannerSteering(reg(), min_sources=3), tool_use(evidence_ids=ids))
+    assert isinstance(action, Guide) and "At least 3 different sources" in action.reason

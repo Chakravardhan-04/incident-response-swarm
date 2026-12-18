@@ -101,3 +101,21 @@ def test_audit_can_mirror_to_stdout_for_cloudwatch(tmp_path, capsys):
     quiet = AuditLog(tmp_path / "b.jsonl")
     quiet.record("tool_call", tool="x")
     assert capsys.readouterr().out == ""
+
+
+def test_deployed_mode_refuses_to_start_without_an_approver_key(tmp_path):
+    settings = replace(make_settings(tmp_path), require_signed_approvals=True, approver_key=None)
+    with pytest.raises(RuntimeError, match="INCIDENT_APPROVER_KEY"):
+        IncidentService(settings)
+
+
+def test_deployed_mode_with_a_key_uses_signed_tokens(tmp_path):
+    settings = replace(make_settings(tmp_path), require_signed_approvals=True, approver_key=KEY)
+    assert isinstance(IncidentService(settings).authenticator, SignedTokenAuthenticator)
+
+
+def test_settings_read_the_signed_approvals_flag_from_the_environment(monkeypatch):
+    monkeypatch.setenv("INCIDENT_REQUIRE_SIGNED_APPROVALS", "1")
+    assert Settings.from_env().require_signed_approvals is True
+    monkeypatch.delenv("INCIDENT_REQUIRE_SIGNED_APPROVALS")
+    assert Settings.from_env().require_signed_approvals is False

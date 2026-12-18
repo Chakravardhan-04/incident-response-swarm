@@ -6,7 +6,7 @@ A one-page local web app to show the project. No extra packages: Python's built-
     cd P03-incident-response-swarm
     source .venv/bin/activate
     python ui/server.py
-Open http://127.0.0.1:8765. The first line printed must say `account 705229834629 (OK)`. Stop with Ctrl+C.
+Open http://127.0.0.1:8765. The first line printed must say `(OK)` after your account id. Stop with Ctrl+C.
 
 ## Use
 1. Pick an incident card (A, B, C or D).
@@ -28,6 +28,6 @@ Open http://127.0.0.1:8765. The first line printed must say `account 70522983462
 - The approver key is read from `~/.ir_swarm_approver_key` on the server side. The browser only sees `<signed for alice>`.
 - Listens on 127.0.0.1 only. Inputs are checked against fixed lists before any AWS call. Page text is inserted as text, not HTML,
   so a hostile log line cannot inject markup.
-- Settings: `IR_AWS_PROFILE` (default `team-a-705`), `IR_AWS_REGION`, `IR_RUNTIME_ARN`, `IR_APPROVER_KEY_FILE`, `IR_UI_PORT`.
+- Settings (environment or `scripts/aws.env`): `IR_AWS_PROFILE` and `IR_AWS_ACCOUNT` (both needed for Live; without them only Replay works), `IR_AWS_REGION`, `IR_RUNTIME_ARN`, `IR_APPROVER_KEY_FILE`, `IR_UI_PORT`.
   The shell's `AWS_PROFILE` is ignored on purpose so the UI cannot quietly use another account.
 - After teardown only Replay works.

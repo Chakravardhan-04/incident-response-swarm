@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import threading
+from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 from typing import Any
 
@@ -21,7 +22,7 @@ class EventSink:
         self.history: list[dict[str, Any]] = []
         self._lock = threading.Lock()
         self._loop: asyncio.AbstractEventLoop | None = None
-        self._queue: asyncio.Queue | None = None
+        self._queue: asyncio.Queue[Any] | None = None
 
     def bind(self) -> None:
         self._loop = asyncio.get_running_loop()
@@ -41,7 +42,7 @@ class EventSink:
         if self._loop and self._queue is not None:
             self._loop.call_soon_threadsafe(self._queue.put_nowait, _DONE)
 
-    async def drain(self):
+    async def drain(self) -> AsyncIterator[dict[str, Any]]:
         """Yield events until close() is called."""
         assert self._queue is not None, "bind() first"
         while True:

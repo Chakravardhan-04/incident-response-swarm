@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
+from typing import Any
+
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
 
 from incident_swarm.config import Settings
@@ -19,10 +22,11 @@ def get_service() -> IncidentService:
 
 
 @app.entrypoint
-async def invoke(payload, context=None):
+async def invoke(payload: Any, context: Any = None) -> AsyncIterator[dict[str, Any]]:
     async for event in get_service().handle(payload, context):
         yield event
 
 
 if __name__ == "__main__":
+    get_service()  # fail at start-up, not on the first request, if the configuration is unsafe (for example no approver key)
     app.run()

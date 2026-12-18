@@ -12,12 +12,15 @@ import uuid
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
-from typing import Any, Protocol
+from typing import Any, Literal, Protocol
 
 from .audit import AuditLog
 from .authz import Identity, is_approver
 from .config import ProposalPolicy
 from .report import ProposalSpec
+
+ProposalStatus = Literal["pending", "executed", "denied"]
+MAX_RECORDED_EXECUTIONS = 1000  # in-memory record for tests and local runs; the audit log is the durable record
 
 
 class ProposalRejected(ValueError):
@@ -34,7 +37,7 @@ class Proposal:
     parameters: dict[str, Any]
     evidence_ids: tuple[str, ...]
     risk: str
-    status: str  # pending | executed | denied
+    status: ProposalStatus
     created_at: datetime
     expires_at: datetime
     listed_deployments: frozenset[str] = field(default_factory=frozenset)
@@ -87,6 +90,30 @@ class ApprovalResult:
         return {k: v for k, v in self.__dict__.items() if v is not None}
 
 
+def _validate_rollback(target: str, parameters: dict[str, Any], listed_deployments: frozenset[str]) -> None:
+    if parameters:
+        raise ProposalRejected("rollback_deployment takes no parameters")
+    if target not in listed_deployments:
+        raise ProposalRejected(f"deployment '{target}' was not returned by list_deployments in this incident")
+
+
+def _validate_scale(target: str, parameters: dict[str, Any], known_services: frozenset[str], policy: ProposalPolicy) -> None:
+    if target not in known_services:
+        raise ProposalRejected(f"unknown service '{target}'")
+    replicas = parameters.get("replicas")
+    if set(parameters) != {"replicas"} or isinstance(replicas, bool) or not isinstance(replicas, int):
+        raise ProposalRejected("scale_service needs exactly one integer parameter: replicas")
+    if not policy.scale_min <= replicas <= policy.scale_max:
+        raise ProposalRejected(f"replicas must be between {policy.scale_min} and {policy.scale_max}")
+
+
+def _validate_restart(target: str, parameters: dict[str, Any], known_services: frozenset[str]) -> None:
+    if parameters:
+        raise ProposalRejected("restart_service takes no parameters")
+    if target not in known_services:
+        raise ProposalRejected(f"unknown service '{target}'")
+
+
 def validate_action(
     spec_action: str,
     target: str,
@@ -98,23 +125,11 @@ def validate_action(
 ) -> None:
     """Rules R4.3. Used when a proposal is created and again when it is approved."""
     if spec_action == "rollback_deployment":
-        if parameters:
-            raise ProposalRejected("rollback_deployment takes no parameters")
-        if target not in listed_deployments:
-            raise ProposalRejected(f"deployment '{target}' was not returned by list_deployments in this incident")
+        _validate_rollback(target, parameters, listed_deployments)
     elif spec_action == "scale_service":
-        if target not in known_services:
-            raise ProposalRejected(f"unknown service '{target}'")
-        replicas = parameters.get("replicas")
-        if set(parameters) != {"replicas"} or isinstance(replicas, bool) or not isinstance(replicas, int):
-            raise ProposalRejected("scale_service needs exactly one integer parameter: replicas")
-        if not policy.scale_min <= replicas <= policy.scale_max:
-            raise ProposalRejected(f"replicas must be between {policy.scale_min} and {policy.scale_max}")
+        _validate_scale(target, parameters, known_services, policy)
     elif spec_action == "restart_service":
-        if parameters:
-            raise ProposalRejected("restart_service takes no parameters")
-        if target not in known_services:
-            raise ProposalRejected(f"unknown service '{target}'")
+        _validate_restart(target, parameters, known_services)
     else:
         raise ProposalRejected(f"unknown action '{spec_action}'")
 
@@ -143,8 +158,11 @@ class ApprovalService:
             known_services=known_services,
             policy=self._policy,
         )
-        if spec.action == "restart_service" and self._store.restarted(incident_id, spec.target):
-            raise ProposalRejected(f"service '{spec.target}' was already restarted in this incident")
+        self._check_not_restarted(spec.action, incident_id, spec.target)
+
+    def _check_not_restarted(self, action: str, incident_id: str, target: str) -> None:
+        if action == "restart_service" and self._store.restarted(incident_id, target):
+            raise ProposalRejected(f"service '{target}' was already restarted in this incident")
 
     def create(
         self,
@@ -209,42 +227,56 @@ class ApprovalService:
 
         with self._store.lock:
             proposal = self._store.get(proposal_id)
-            if proposal is None:
-                return done(ApprovalResult(False, "rejected", "unknown_proposal", proposal_id))
-            if proposal.incident_id != incident_id:
-                return done(ApprovalResult(False, "rejected", "wrong_incident", proposal_id))
-            if proposal.status != "pending":
-                return done(ApprovalResult(False, "rejected", "already_used", proposal_id))
-            if self._clock() >= proposal.expires_at:
-                return done(ApprovalResult(False, "rejected", "expired", proposal_id))
+            problem = self._precondition_failure(proposal, incident_id)
+            if problem or proposal is None:
+                return done(ApprovalResult(False, "rejected", problem, proposal_id))
 
             if decision == "reject":
                 self._store.update(replace(proposal, status="denied"))
                 return done(ApprovalResult(True, "denied", None, proposal_id))
 
             try:  # never trust the stored proposal blindly
-                validate_action(
-                    proposal.action,
-                    proposal.target,
-                    proposal.parameters,
-                    listed_deployments=proposal.listed_deployments,
-                    known_services=proposal.known_services,
-                    policy=self._policy,
-                )
-                if proposal.action == "restart_service" and self._store.restarted(incident_id, proposal.target):
-                    raise ProposalRejected(f"service '{proposal.target}' was already restarted in this incident")
+                self._revalidate(proposal)
             except ProposalRejected as exc:
                 return done(ApprovalResult(False, "rejected", f"invalid_proposal: {exc}", proposal_id))
 
-            self._store.update(replace(proposal, status="executed"))
-            if proposal.action == "restart_service":
-                self._store.mark_restarted(incident_id, proposal.target)
-            result = {
-                "action": proposal.action,
-                "target": proposal.target,
-                "parameters": proposal.parameters,
-                "simulated": True,
-                "executed_at": self._clock().isoformat(),
-            }
-            self.executions.append(result)
-            return done(ApprovalResult(True, "executed", None, proposal_id, result))
+            return done(self._execute(proposal))
+
+    def _precondition_failure(self, proposal: Proposal | None, incident_id: str) -> str | None:
+        """Why this proposal cannot be decided now, or None when it is a pending proposal of this incident."""
+        if proposal is None:
+            return "unknown_proposal"
+        if proposal.incident_id != incident_id:
+            return "wrong_incident"
+        if proposal.status != "pending":
+            return "already_used"
+        if self._clock() >= proposal.expires_at:
+            return "expired"
+        return None
+
+    def _revalidate(self, proposal: Proposal) -> None:
+        validate_action(
+            proposal.action,
+            proposal.target,
+            proposal.parameters,
+            listed_deployments=proposal.listed_deployments,
+            known_services=proposal.known_services,
+            policy=self._policy,
+        )
+        self._check_not_restarted(proposal.action, proposal.incident_id, proposal.target)
+
+    def _execute(self, proposal: Proposal) -> ApprovalResult:
+        """Mark the proposal used and simulate the action. Called with the store lock held."""
+        self._store.update(replace(proposal, status="executed"))
+        if proposal.action == "restart_service":
+            self._store.mark_restarted(proposal.incident_id, proposal.target)
+        result = {
+            "action": proposal.action,
+            "target": proposal.target,
+            "parameters": proposal.parameters,
+            "simulated": True,
+            "executed_at": self._clock().isoformat(),
+        }
+        self.executions.append(result)
+        del self.executions[:-MAX_RECORDED_EXECUTIONS]
+        return ApprovalResult(True, "executed", None, proposal.proposal_id, result)

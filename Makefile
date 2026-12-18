@@ -4,16 +4,28 @@ SHELL := /bin/bash
 PY := .venv/bin/python
 BIN := .venv/bin
 
-.PHONY: help install test lint format typecheck check ui fixtures package deploy destroy clean
+.PHONY: help install requirements check-requirements test cov lint format typecheck check ui fixtures package deploy destroy clean
 
 help:  ## Show this list
-	@grep -E "^[a-z]+:.*## " Makefile | awk -F":.*## " '{printf "  %-10s %s\n", $$1, $$2}'
+	@grep -E "^[a-z-]+:.*## " Makefile | awk -F":.*## " '{printf "  %-20s %s\n", $$1, $$2}'
 
 install:  ## Create .venv with the exact locked versions (uv.lock)
 	uv sync --frozen --python 3.12
 
+# Runtime dependencies of the AgentCore package, pinned to the versions in uv.lock.
+EXPORT := uv export --frozen --no-dev --no-hashes --no-emit-project --no-header --no-annotate
+
+requirements:  ## Regenerate requirements.txt (pinned runtime deps) from uv.lock
+	$(EXPORT) -o requirements.txt
+
+check-requirements:  ## Fail if requirements.txt differs from uv.lock
+	@$(EXPORT) | diff -u requirements.txt - || { echo "requirements.txt is out of date: run 'make requirements'"; exit 1; }
+
 test:  ## Run the offline test suite (no AWS)
 	$(PY) -m pytest -q
+
+cov:  ## Tests with a coverage report; fails under 95 %
+	$(PY) -m pytest -q --cov --cov-report=term-missing
 
 lint:  ## Lint and check formatting
 	$(BIN)/ruff check .
@@ -23,10 +35,10 @@ format:  ## Fix lint issues and format the code
 	$(BIN)/ruff check --fix .
 	$(BIN)/ruff format .
 
-typecheck:  ## Static type check of incident_swarm/
+typecheck:  ## Static type check (mypy strict)
 	$(BIN)/mypy
 
-check: lint typecheck test  ## Everything CI runs
+check: lint typecheck check-requirements cov  ## Everything CI runs: lint, types, pinned deps, tests with coverage
 
 ui:  ## Start the demo page on http://127.0.0.1:8765
 	$(PY) ui/server.py
@@ -49,5 +61,5 @@ destroy:  ## Delete every AWS resource of the project, log in evidence/teardown-
 	bash scripts/teardown.sh 2>&1 | tee evidence/teardown-log.txt
 
 clean:  ## Remove caches and build output
-	rm -rf build .pytest_cache .mypy_cache .ruff_cache
+	rm -rf build .coverage .pytest_cache .mypy_cache .ruff_cache
 	find . -name __pycache__ -not -path "./.venv/*" -prune -exec rm -rf {} +

@@ -11,7 +11,13 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.6", "mypy>=1.10"]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.6",
+    "mypy>=1.10",
+    "pytest-cov>=7.1.0",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -40,6 +46,17 @@ known-local-folder = ["conftest", "fakes"]
 
 [tool.mypy]
 python_version = "3.12"
-files = ["incident_swarm"]
+strict = true
+files = ["incident_swarm", "entrypoint.py", "ui/server.py"]
 ignore_missing_imports = true
 warn_unused_ignores = true
+
+
+[tool.coverage.run]
+source = ["incident_swarm"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+skip_empty = true

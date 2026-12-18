@@ -26,4 +26,4 @@ Re-run the named test yourself before the viva.
 11. **Teardown aimed at the wrong account.** `teardown.sh` kept the shell's `AWS_PROFILE`, which pointed at another account (582377793320).
     Every call there failed (access denied or not found), so nothing was deleted, but the script reported "runtime gone" because it read
     "access denied" as "deleted". Same root cause as the UI bug. Fix: the script now uses its own `IR_AWS_PROFILE`, aborts unless the caller
-    is account 705229834629, and treats only "not found" as deleted. Re-run: TEARDOWN COMPLETE. Lesson: verify the target account before any delete.
+    is the configured account (`IR_AWS_ACCOUNT`), and treats only "not found" as deleted. Re-run: TEARDOWN COMPLETE. Lesson: verify the target account before any delete.

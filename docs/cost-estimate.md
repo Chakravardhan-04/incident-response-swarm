@@ -23,7 +23,7 @@ Worst case per investigation is about $0.20 (D shows the cap path). Whole projec
 development and smoke runs: about $4 in model cost, plus well under $1 for Runtime, logs and S3. Estimate: under $5, budget $10.
 
 ## Actual
-Same-day check after teardown (Cost Explorer, 2026-12-01..2026-12-16, account 705229834629):
+Same-day check after teardown (Cost Explorer, 2026-12-01..2026-12-16, the project account):
 - Daily unblended and net cost: $0.00 every day.
 - By service for the month: AgentCore $0.0004, ECS $0.0007, data transfer -$0.0010. No Bedrock model line yet.
 - The AgentCore console estimated $0.52 token cost for the last 24 h on 2026-12-16, in line with the estimate below $5.

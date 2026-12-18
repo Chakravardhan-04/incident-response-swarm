@@ -4,14 +4,14 @@
 #
 #   bash scripts/deploy.sh 2>&1 | tee evidence/deploy-run.txt
 #
-# Needs: aws CLI v2, uv, zip, python3, make; profile team-a-705 (override with IR_AWS_PROFILE).
+# Needs: aws CLI v2, uv, zip, python3, make, and scripts/aws.env (copy scripts/aws.env.example) for the profile and account.
 # The shell's AWS_PROFILE is ignored on purpose so this can never deploy into another account.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=scripts/aws_env.sh
+. "$SCRIPT_DIR/aws_env.sh"
+cd "$SCRIPT_DIR/.."
 
-export AWS_PROFILE="${IR_AWS_PROFILE:-team-a-705}"
-export AWS_DEFAULT_REGION="${IR_AWS_REGION:-ap-south-1}"
-ACCOUNT=705229834629
 REGION=$AWS_DEFAULT_REGION
 NAME=IR_Swarm_incident
 ROLE=IR_Swarm_RuntimeRole
@@ -81,6 +81,7 @@ import json, os
 print(json.dumps({
     "INCIDENT_MODEL_ID": os.environ["MODEL_ID"], "INCIDENT_REGION": os.environ["REGION"],
     "INCIDENT_APPROVER_KEY": open(os.environ["KEY_FILE"]).read().strip(), "INCIDENT_APPROVERS": "alice",
+    "INCIDENT_REQUIRE_SIGNED_APPROVALS": "1",
     "INCIDENT_AUDIT_STDOUT": "1", "INCIDENT_AUDIT_PATH": "/tmp/audit.jsonl", "INCIDENT_BEDROCK_MAX_ATTEMPTS": "8",
     "INCIDENT_NODE_TIMEOUT_S": "120", "INCIDENT_EXECUTION_TIMEOUT_S": "600",
     "AGENT_OBSERVABILITY_ENABLED": "true", "OTEL_PYTHON_DISTRO": "aws_distro", "OTEL_PYTHON_CONFIGURATOR": "aws_configurator",

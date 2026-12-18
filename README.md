@@ -10,8 +10,9 @@ Assignment files: `requirements.md` (what to build), `design.md` (reference desi
 ```bash
 cd P03-incident-response-swarm
 make install     # .venv with the exact versions in uv.lock (needs uv)
-make check       # lint + type check + 118 offline tests, no AWS needed (CI runs the same)
+make check       # lint, strict type check, pinned-deps check, 128 offline tests with coverage (97 %), no AWS needed (CI runs the same)
 make ui          # demo page on http://127.0.0.1:8765 (live on AWS or replay of saved runs)
+cp scripts/aws.env.example scripts/aws.env   # once: your AWS profile and account id (git-ignored)
 make deploy      # create or update everything on AWS (about 10 min)
 make destroy     # delete everything on AWS
 make help        # all tasks
@@ -32,12 +33,12 @@ Limits (8 handoffs, 20 tool calls, timeouts, ping-pong) stop a run with `status:
 | Path | Contents |
 |---|---|
 | `entrypoint.py` | AgentCore Runtime entrypoint, a thin adapter around `IncidentService` |
-| `pyproject.toml`, `uv.lock`, `requirements.txt` | Dependencies (locked), tool settings (pytest, ruff, mypy); `requirements.txt` feeds the AgentCore package |
+| `pyproject.toml`, `uv.lock`, `requirements.txt` | Dependencies (locked), tool settings (pytest, coverage, ruff, mypy strict); `requirements.txt` is exported from `uv.lock` (`make requirements`, drift checked) and feeds the AgentCore package |
 | `Makefile`, `.github/workflows/ci.yml` | One-command tasks; CI runs `make check` on every push |
 | `incident_swarm/` | All logic (one module per component, see the map below) |
 | `scenarios/` | Four fake incidents, 6 files each: logs, metrics, deployments, topology, alarm, expected answer |
 | `tests/` | Offline tests with a scripted fake model (`fakes.py`, `conftest.py`) |
-| `scripts/` | `make_fixtures.py` (rebuild scenarios), `sign_approval.py` (approver token), `create_budget.sh`, `teardown.sh` |
+| `scripts/` | `make_fixtures.py` (rebuild scenarios), `sign_approval.py` (approver token), `deploy.sh`, `teardown.sh`, `create_budget.sh`; `aws_env.sh` loads `aws.env` (your profile and account id, git-ignored, template `aws.env.example`) |
 | `ui/` | Local demo web page |
 | `docs/` | `decisions.md` (D1-D17), `ai-notes.md`, `deploy.md`, `demo-console.md`, `cost-estimate.md` |
 | `evidence/` | Proof from the live runtime: `smoke-test.txt` first, then traces, audit, caps, services, deploy log; raw streams in `v7/` |
@@ -68,13 +69,13 @@ Limits (8 handoffs, 20 tool calls, timeouts, ping-pong) stop a run with `status:
 Deviations from `design.md` and every design decision: `docs/decisions.md`.
 
 ## AWS deployment
-Account 705229834629, region ap-south-1 (Mumbai), profile `team-a-705`. `make deploy` creates and `make destroy` deletes:
+Region ap-south-1 (Mumbai). Profile and account id come from `scripts/aws.env` (copy `scripts/aws.env.example`; never committed). `make deploy` creates and `make destroy` deletes:
 
 | Resource | Name |
 |---|---|
 | AgentCore runtime | `IR_Swarm_incident` (a new id on every fresh deploy; scripts and UI find it by name) |
 | IAM role / policy | `IR_Swarm_RuntimeRole` / `IR_Swarm_RuntimePolicy` (decisions D16) |
-| S3 artifact bucket | `ir-swarm-artifacts-705229834629` |
+| S3 artifact bucket | `ir-swarm-artifacts-<account id>` |
 | Observability | CloudWatch Transaction Search, log groups `aws/spans` and the runtime's log group |
 | Model | `in.anthropic.claude-haiku-4-5-20251001-v1:0` |
 

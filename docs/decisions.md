@@ -28,6 +28,7 @@ Format: decision, options considered, choice, consequence. Requirement ids refer
 - Why: it is the only option that works on this runtime without new infrastructure. A token is bound to one actor and one proposal, so it cannot
   be reused for another proposal or by another actor; single use is still enforced by the proposal state.
 - Local runs and tests without a key use `AllowlistAuthenticator` (`INCIDENT_APPROVERS`), which trusts `actor_id`. When the key is set the allowlist is not used.
+- A deployed runtime sets `INCIDENT_REQUIRE_SIGNED_APPROVALS=1` (`scripts/deploy.sh` does). With that flag the service refuses to start without a key, so the claimed-actor allowlist can never be active there by mistake.
 - Limits: anyone with invoke permission on the runtime and the key is an approver; the key is a shared secret, not a per-user credential.
   The env var is visible to whoever can call `get-agent-runtime`. Production would use inbound JWT auth or Secrets Manager. Tests: `tests/test_identity.py`.
   Live proof: evidence/smoke-test.txt step 5 (spoofed id, misbound token, other incident all `not_authorised`).

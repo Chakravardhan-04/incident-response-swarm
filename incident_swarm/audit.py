@@ -16,7 +16,9 @@ from typing import Any
 
 from strands.hooks import AfterToolCallEvent, HookProvider, HookRegistry
 
-REASON_LIMIT = 200
+from .events import EventSink
+
+DEFAULT_REASON_CHARS = 200
 _SAFE_ARG_TOOLS = {"search_logs", "get_metric", "list_deployments", "get_topology"}
 
 
@@ -47,8 +49,11 @@ class AuditLog:
 class AuditHook(HookProvider):
     """Writes one audit line per tool call and per handoff, and emits matching stream events."""
 
-    def __init__(self, audit: AuditLog, sink, request_id: str, incident_id: str) -> None:
+    def __init__(
+        self, audit: AuditLog, sink: EventSink, request_id: str, incident_id: str, reason_chars: int = DEFAULT_REASON_CHARS
+    ) -> None:
         self._audit = audit
+        self._reason_chars = reason_chars
         self._sink = sink
         self._ids = {"request_id": request_id, "incident_id": incident_id}
 
@@ -64,7 +69,7 @@ class AuditHook(HookProvider):
         duration_ms = int((event.duration or 0.0) * 1000)
 
         if name == "handoff_to_agent":
-            reason = str(tool_input.get("message", ""))[:REASON_LIMIT]
+            reason = str(tool_input.get("message", ""))[: self._reason_chars]
             target = str(tool_input.get("agent_name", ""))
             # The reason is model text that may quote telemetry, so the audit keeps only its length (R7.2).
             self._audit.record(

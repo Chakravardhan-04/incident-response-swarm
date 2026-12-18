@@ -1,6 +1,6 @@
 # Demo with the AWS console
 
-Account 705229834629, region ap-south-1 (Mumbai). Sign in with the `team-a-705` account and check the region at the top right.
+Region ap-south-1 (Mumbai). Sign in to the AWS account named in `scripts/aws.env` and check the region at the top right.
 The console shows what the runtime did. You still start a scenario from a terminal (docs/deploy.md section 4), then switch to the console.
 Console page paths below are menu names; the URL fragments can change, so use the search bar if a link fails.
 

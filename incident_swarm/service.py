@@ -9,17 +9,20 @@ from __future__ import annotations
 import asyncio
 import logging
 import time
+import uuid
 from collections.abc import AsyncIterator
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from strands.multiagent import Swarm
 
 from .agents import ModelFactory
 from .audit import AuditLog
-from .authz import AllowlistAuthenticator, Authenticator, SignedTokenAuthenticator
+from .authz import AllowlistAuthenticator, Authenticator, Identity, SignedTokenAuthenticator
 from .config import Settings
 from .context import IncidentContext
 from .proposals import ApprovalService, InMemoryProposalStore, ProposalStore
+from .report import ProposalSpec
 from .scenario import UnknownScenario, load_scenario
 from .swarm_factory import bedrock_model_factory, build_swarm
 
@@ -85,13 +88,18 @@ class IncidentService:
     ) -> None:
         self.settings = settings
         self.audit = audit or AuditLog(settings.audit_path, settings.audit_stdout)
-        if authenticator is None:
-            authenticator = (
-                SignedTokenAuthenticator(settings.approver_key) if settings.approver_key else AllowlistAuthenticator(settings.approvers)
-            )
-        self.authenticator = authenticator
+        self.authenticator = authenticator or self._default_authenticator(settings)
         self.approvals = ApprovalService(settings.policy, store or InMemoryProposalStore(), self.audit)
         self._model_factory = model_factory
+
+    @staticmethod
+    def _default_authenticator(settings: Settings) -> Authenticator:
+        """Signed tokens when a key is configured. The allowlist trusts the claimed actor id, so it is for local runs only."""
+        if settings.approver_key:
+            return SignedTokenAuthenticator(settings.approver_key)
+        if settings.require_signed_approvals:
+            raise RuntimeError("INCIDENT_REQUIRE_SIGNED_APPROVALS is set but INCIDENT_APPROVER_KEY is empty: refusing to start")
+        return AllowlistAuthenticator(settings.approvers)
 
     # ---- routing ----------------------------------------------------
     async def handle(self, payload: Any, context: Any = None) -> AsyncIterator[dict[str, Any]]:
@@ -104,22 +112,20 @@ class IncidentService:
             identity = self.authenticator.authenticate(
                 request.actor_id, context, proof=request.approval_token, scope=f"{request.incident_id}:{request.proposal_id}"
             )
-        else:
-            identity = self.authenticator.authenticate(request.actor_id, context)
-        if isinstance(request, ApproveRequest):
             yield self._approve(request, identity)
             return
+        identity = self.authenticator.authenticate(request.actor_id, context)
         async for event in self._investigate(request, identity):
             yield event
 
     # ---- approve ----------------------------------------------------
-    def _approve(self, request: ApproveRequest, identity) -> dict[str, Any]:
-        request_id = f"R-{time.time_ns():x}"
+    def _approve(self, request: ApproveRequest, identity: Identity) -> dict[str, Any]:
+        request_id = f"R-{uuid.uuid4().hex[:12]}"
         result = self.approvals.approve(identity, request.incident_id, request.proposal_id, request.decision, request_id)
         return {"type": "final", "operation": "approve", "request_id": request_id, **result.as_dict()}
 
     # ---- investigate ------------------------------------------------
-    async def _investigate(self, request: InvestigateRequest, identity) -> AsyncIterator[dict[str, Any]]:
+    async def _investigate(self, request: InvestigateRequest, identity: Identity) -> AsyncIterator[dict[str, Any]]:
         try:
             scenario = load_scenario(self.settings.scenarios_dir, request.scenario)
         except UnknownScenario as exc:
@@ -158,7 +164,7 @@ class IncidentService:
 
         yield self._final_event(ctx, outcome)
 
-    async def _run(self, ctx: IncidentContext, swarm, request: InvestigateRequest, outcome: dict[str, Any]) -> None:
+    async def _run(self, ctx: IncidentContext, swarm: Swarm, request: InvestigateRequest, outcome: dict[str, Any]) -> None:
         started = time.monotonic()
         prompt = (
             f"Incident {ctx.incident_id}. Alarmed service: {request.service}.\n"
@@ -168,7 +174,6 @@ class IncidentService:
         try:
             result = await swarm.invoke_async(prompt)
             outcome["path"] = [n.node_id for n in result.node_history]
-            outcome["swarm_status"] = result.status.value
             if result.status.value != "completed" and not ctx.limit_hit:
                 name = classify_limit(swarm, ctx, time.monotonic() - started)
                 if name:
@@ -185,7 +190,7 @@ class IncidentService:
         finally:
             ctx.sink.close()
 
-    def _store_proposal(self, ctx: IncidentContext, spec) -> str:
+    def _store_proposal(self, ctx: IncidentContext, spec: ProposalSpec) -> str:
         proposal = self.approvals.create(
             spec, ctx.incident_id, ctx.actor_id, ctx.request_id, frozenset(ctx.registry.deployment_ids()), ctx.scenario.services
         )
@@ -231,7 +236,7 @@ class IncidentService:
         return {**base, "status": report.status, "limit": None, "report": report.model_dump(), "proposal_id": report.proposal_id}
 
 
-def classify_limit(swarm, ctx: IncidentContext, elapsed: float) -> str | None:
+def classify_limit(swarm: Swarm, ctx: IncidentContext, elapsed: float) -> str | None:
     """Name the limit that stopped a swarm that ended without completing.
 
     Mirrors the order in which the Swarm itself evaluates its limits.

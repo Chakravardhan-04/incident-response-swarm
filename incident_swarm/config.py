@@ -1,7 +1,8 @@
-"""Runtime configuration. Every tunable lives here; nothing is hard-coded elsewhere.
+"""Runtime configuration: every limit, bound and policy number lives here, and the agent prompts are built from it.
 
 Model id and region come from the environment (never from code). Defaults for limits
-follow requirements R6.
+follow requirements R6. Fixed protocol details (tool names, evidence sources, event types)
+stay next to the code that defines them.
 """
 
 from __future__ import annotations
@@ -22,7 +23,9 @@ class Limits:
     execution_timeout_s: float = 90.0
     node_timeout_s: float = 30.0
     max_tool_calls: int = 20
+    tool_calls_per_turn_hint: int = 4  # prompt guidance for one agent turn; the enforced cap is max_tool_calls
     max_description_chars: int = 8000
+    handoff_reason_chars: int = 200  # handoff reason length streamed to callers (the audit log keeps only its length)
 
 
 @dataclass(frozen=True)
@@ -42,6 +45,7 @@ class ProposalPolicy:
     ttl_seconds: int = 15 * 60
     scale_min: int = 1
     scale_max: int = 10
+    min_evidence_sources: int = 2  # different sources (logs, metrics, deployments) a root cause needs (R5.1)
 
 
 @dataclass(frozen=True)
@@ -56,6 +60,7 @@ class Settings:
     approvers: frozenset[str] = frozenset()
     bedrock_max_attempts: int = 8
     approver_key: str | None = None
+    require_signed_approvals: bool = False  # deployed runtimes set this: refuse to start without an approver key
     audit_stdout: bool = False
 
     @classmethod
@@ -73,5 +78,6 @@ class Settings:
             region=os.environ.get("INCIDENT_REGION"),
             approvers=approvers,
             approver_key=os.environ.get("INCIDENT_APPROVER_KEY") or None,
+            require_signed_approvals=os.environ.get("INCIDENT_REQUIRE_SIGNED_APPROVALS", "") == "1",
             audit_stdout=os.environ.get("INCIDENT_AUDIT_STDOUT", "") == "1",
         )

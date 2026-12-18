@@ -9,3 +9,7 @@ audit/
 build/
 .mypy_cache/
 .ruff_cache/
+
+scripts/aws.env
+.coverage
+htmlcov/

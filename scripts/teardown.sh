@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 # Delete every AWS resource of P03 and log the result.
 # Run: bash scripts/teardown.sh 2>&1 | tee evidence/teardown-log.txt
-# The profile is fixed on purpose: a shell AWS_PROFILE must never point this at another account.
+# The profile comes from scripts/aws.env (IR_AWS_PROFILE): a shell AWS_PROFILE must never point this at another account.
 set -u
-export AWS_PROFILE="${IR_AWS_PROFILE:-team-a-705}"
-export AWS_DEFAULT_REGION="${IR_AWS_REGION:-ap-south-1}"
-ACCOUNT=705229834629
+# shellcheck source=scripts/aws_env.sh
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/aws_env.sh"
 NAME=IR_Swarm_incident
 ROLE=IR_Swarm_RuntimeRole
 BUCKET=ir-swarm-artifacts-$ACCOUNT
