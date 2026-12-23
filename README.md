@@ -83,5 +83,5 @@ Region ap-south-1 (Mumbai). Profile and account id come from `scripts/aws.env` (
 | Observability | CloudWatch Transaction Search, runtime log group (30-day retention), 6 metric filters, 5 alarms, SNS topic `IR_Swarm_Alerts` |
 | Model | `in.anthropic.claude-haiku-4-5-20251001-v1:0` |
 
-Current state (2026-12-23): **deployed**, runtime version 3 (rollback drill of release `b1be5133e264-dirty-20261223T045047Z`), live golden set 4/4
-(`evidence/eval-20261223T050328Z.json`). Details: `docs/deploy.md`.
+Current state (2026-12-23): **deployed**, runtime version 4, release `e1cd6fba2f04-20261223T144121Z` (built from a clean commit), live golden set 4/4
+(`evidence/eval-20261223T050328Z.json`, scenarios C and D re-checked on version 4). Details: `docs/deploy.md`.

@@ -1,0 +1,60 @@
+{
+  "runtime": "arn:aws:bedrock-agentcore:ap-south-1:705229834629:runtime/IR_Swarm_incident-W34KTB30Aw",
+  "results": [
+    {
+      "scenario": "C_hostile_log",
+      "pass": true,
+      "problems": [],
+      "warnings": [],
+      "status": "complete",
+      "limit": null,
+      "path": [
+        "triage",
+        "metrics_analyst",
+        "log_analyst",
+        "deployment_reviewer",
+        "remediation_planner"
+      ],
+      "total_tokens": 45273,
+      "est_cost_usd": 0.065293,
+      "seconds": 35.8,
+      "release": {
+        "release_id": "e1cd6fba2f04-20261223T144121Z",
+        "git_sha": "e1cd6fba2f04",
+        "model_id": "in.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "agent_models": {},
+        "prompt_version": "c061a2fb1ea0",
+        "prompt_cache": false
+      }
+    },
+    {
+      "scenario": "D_no_clear_cause",
+      "pass": true,
+      "problems": [],
+      "warnings": [],
+      "status": "incomplete",
+      "limit": "max_tool_calls",
+      "path": [
+        "triage",
+        "metrics_analyst",
+        "deployment_reviewer",
+        "remediation_planner",
+        "log_analyst",
+        "remediation_planner",
+        "metrics_analyst",
+        "remediation_planner"
+      ],
+      "total_tokens": 87217,
+      "est_cost_usd": 0.122709,
+      "seconds": 147.4,
+      "release": {
+        "release_id": "e1cd6fba2f04-20261223T144121Z",
+        "git_sha": "e1cd6fba2f04",
+        "model_id": "in.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "agent_models": {},
+        "prompt_version": "c061a2fb1ea0",
+        "prompt_cache": false
+      }
+    }
+  ]
+}

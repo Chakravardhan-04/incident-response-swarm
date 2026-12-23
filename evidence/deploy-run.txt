@@ -1,11 +1,11 @@
 
-== 2026-12-23T04:50:39Z check tools and account
+== 2026-12-23T14:41:14Z check tools and account
 profile team-a-705 -> account 705229834629, region ap-south-1
 
-== 2026-12-23T04:50:40Z approver key (/home/chakravardhan-reddy/.ir_swarm_approver_key)
+== 2026-12-23T14:41:15Z approver key (/home/chakravardhan-reddy/.ir_swarm_approver_key)
 exists, reusing
 
-== 2026-12-23T04:50:40Z artifact bucket s3://ir-swarm-artifacts-705229834629 (versioned: every release and its settings stay available for rollback)
+== 2026-12-23T14:41:15Z artifact bucket s3://ir-swarm-artifacts-705229834629 (versioned: every release and its settings stay available for rollback)
 {
     "BucketArn": "arn:aws:s3:::ir-swarm-artifacts-705229834629",
     "BucketRegion": "ap-south-1",
@@ -14,165 +14,36 @@ exists, reusing
 exists
 versioning enabled
 
-== 2026-12-23T04:50:43Z approver key in Secrets Manager (IR_Swarm/approver-key), so it is not in the runtime's environment variables (decision D19)
-arn:aws:secretsmanager:ap-south-1:705229834629:secret:IR_Swarm/approver-key-QA5uqE
+== 2026-12-23T14:41:17Z approver key in Secrets Manager (IR_Swarm/approver-key), so it is not in the runtime's environment variables (decision D19)
+exists, same key
 
-== 2026-12-23T04:50:47Z release b1be5133e264-dirty-20261223T045047Z: build the code package
+== 2026-12-23T14:41:21Z release e1cd6fba2f04-20261223T144121Z: build the code package
 Using CPython 3.12.15 interpreter at: .venv/bin/python
-Resolved 115 packages in 987ms
-Installed 115 packages in 166ms
- + annotated-types==0.8.0
- + anyio==4.16.0
- + asgiref==3.14.0
- + attrs==26.1.0
- + aws-opentelemetry-distro==0.24.0
- + bedrock-agentcore==1.30.0
- + boto3==1.45.1
- + botocore==1.45.1
- + cachetools==6.2.4
- + certifi==2026.11.20
- + cffi==2.1.1
- + charset-normalizer==3.5.3
- + click==8.5.1
- + cryptography==51.0.1
- + docstring-parser==0.18.0
- + googleapis-common-protos==1.76.0
- + grpcio==1.86.1
- + h11==0.16.0
- + httpcore==1.0.9
- + httpcore2==2.18.1
- + httpx==0.29.0
- + httpx2==2.18.1
- + idna==3.22
- + jmespath==1.1.0
- + jsonschema==4.26.0
- + jsonschema-specifications==2025.9.1
- + mcp==2.3.0
- + mcp-types==2.3.0
- + opentelemetry-api==1.45.2
- + opentelemetry-distro==0.66b2
- + opentelemetry-exporter-http-transport==0.66b2
- + opentelemetry-exporter-otlp-common==0.66b2
- + opentelemetry-exporter-otlp-proto-common==1.45.2
- + opentelemetry-exporter-otlp-proto-grpc==1.45.2
- + opentelemetry-exporter-otlp-proto-http==1.45.2
- + opentelemetry-instrumentation==0.66b2
- + opentelemetry-instrumentation-aio-pika==0.66b2
- + opentelemetry-instrumentation-aiohttp-client==0.66b2
- + opentelemetry-instrumentation-aiokafka==0.66b2
- + opentelemetry-instrumentation-aiopg==0.66b2
- + opentelemetry-instrumentation-asgi==0.66b2
- + opentelemetry-instrumentation-asyncpg==0.66b2
- + opentelemetry-instrumentation-aws-lambda==0.66b2
- + opentelemetry-instrumentation-boto3sqs==0.66b2
- + opentelemetry-instrumentation-botocore==0.66b2
- + opentelemetry-instrumentation-cassandra==0.66b2
- + opentelemetry-instrumentation-celery==0.66b2
- + opentelemetry-instrumentation-confluent-kafka==0.66b2
- + opentelemetry-instrumentation-dbapi==0.66b2
- + opentelemetry-instrumentation-django==0.66b2
- + opentelemetry-instrumentation-falcon==0.66b2
- + opentelemetry-instrumentation-fastapi==0.66b2
- + opentelemetry-instrumentation-flask==0.66b2
- + opentelemetry-instrumentation-grpc==0.66b2
- + opentelemetry-instrumentation-httpx==0.66b2
- + opentelemetry-instrumentation-jinja2==0.66b2
- + opentelemetry-instrumentation-kafka-python==0.66b2
- + opentelemetry-instrumentation-logging==0.66b2
- + opentelemetry-instrumentation-mysql==0.66b2
- + opentelemetry-instrumentation-mysqlclient==0.66b2
- + opentelemetry-instrumentation-pika==0.66b2
- + opentelemetry-instrumentation-psycopg2==0.66b2
- + opentelemetry-instrumentation-pymemcache==0.66b2
- + opentelemetry-instrumentation-pymongo==0.66b2
- + opentelemetry-instrumentation-pymysql==0.66b2
- + opentelemetry-instrumentation-pyramid==0.66b2
- + opentelemetry-instrumentation-redis==0.66b2
- + opentelemetry-instrumentation-remoulade==0.66b2
- + opentelemetry-instrumentation-requests==0.66b2
- + opentelemetry-instrumentation-sqlalchemy==0.66b2
- + opentelemetry-instrumentation-sqlite3==0.66b2
- + opentelemetry-instrumentation-starlette==0.66b2
- + opentelemetry-instrumentation-system-metrics==0.66b2
- + opentelemetry-instrumentation-threading==0.66b2
- + opentelemetry-instrumentation-tornado==0.66b2
- + opentelemetry-instrumentation-tortoiseorm==0.66b2
- + opentelemetry-instrumentation-urllib==0.66b2
- + opentelemetry-instrumentation-urllib3==0.66b2
- + opentelemetry-instrumentation-wsgi==0.66b2
- + opentelemetry-processor-baggage==0.66b2
- + opentelemetry-propagator-aws-xray==1.0.2
- + opentelemetry-propagator-b3==1.45.2
- + opentelemetry-propagator-jaeger==1.45.2
- + opentelemetry-propagator-ot-trace==0.66b2
- + opentelemetry-proto==1.45.2
- + opentelemetry-sdk==1.45.2
- + opentelemetry-sdk-extension-aws==2.1.0
- + opentelemetry-semantic-conventions==0.66b2
- + opentelemetry-util-http==0.66b2
- + packaging==26.4
- + protobuf==6.33.5
- + psutil==7.2.2
- + pycparser==3.12
- + pydantic==2.14.4
- + pydantic-core==2.50.5
- + pyjwt==2.15.1
- + python-dateutil==4.0.0
- + python-multipart==0.0.34
- + pyyaml==6.0.3
- + referencing==0.37.0
- + requests==2.34.2
- + rpds-py==2026.9.1
- + s3transfer==0.19.4
- + sse-starlette==4.0.1
- + starlette==1.10.0
- + strands-agents==1.70.0
- + truststore==0.10.5
- + typing-extensions==4.16.0
- + typing-inspection==0.4.5
- + tzdata==2026.6
- + urllib3==2.8.1
- + uvicorn==0.58.0
- + watchdog==7.1.1
- + websockets==17.4
- + wrapt==2.5.2
--rw-rw-r-- 1 chakravardhan-reddy chakravardhan-reddy 42367525 Dec 23 10:20 build/ir_swarm.zip
+Resolved 115 packages in 767ms
+Installed 115 packages in 275ms
+-rw-rw-r-- 1 chakravardhan-reddy chakravardhan-reddy 42367525 Dec 23 20:11 build/ir_swarm.zip
 
-== 2026-12-23T04:50:53Z runtime settings (written to a private temp file, never to the repo; the secret itself is not in it)
+== 2026-12-23T14:41:28Z runtime settings (written to a private temp file, never to the repo; the secret itself is not in it)
 INCIDENT_* and OTEL_* variables prepared (see decisions D3, D12, D14, D15, D17, D19)
 
-== 2026-12-23T04:50:53Z execution role IR_Swarm_RuntimeRole (permissions explained in docs/decisions.md D16)
+== 2026-12-23T14:41:28Z execution role IR_Swarm_RuntimeRole (permissions explained in docs/decisions.md D16)
 exists
 policy IR_Swarm_RuntimePolicy set
 
-== 2026-12-23T04:50:57Z upload release b1be5133e264-dirty-20261223T045047Z to s3://ir-swarm-artifacts-705229834629/releases/b1be5133e264-dirty-20261223T045047Z/
-uploaded releases/b1be5133e264-dirty-20261223T045047Z/ir_swarm.zip and env.json
+== 2026-12-23T14:41:31Z upload release e1cd6fba2f04-20261223T144121Z to s3://ir-swarm-artifacts-705229834629/releases/e1cd6fba2f04-20261223T144121Z/
+uploaded releases/e1cd6fba2f04-20261223T144121Z/ir_swarm.zip and env.json
 
-== 2026-12-23T04:52:04Z create or update runtime IR_Swarm_incident
-updated, new version 2
+== 2026-12-23T14:41:49Z create or update runtime IR_Swarm_incident
+updated, new version 4
 
-== 2026-12-23T04:52:06Z wait until READY
-status UPDATING
-status UPDATING
-status UPDATING
-status UPDATING
-status UPDATING
-status UPDATING
-status UPDATING
-status UPDATING
-status UPDATING
-status UPDATING
-status UPDATING
-status UPDATING
-status UPDATING
-status UPDATING
+== 2026-12-23T14:41:53Z wait until READY
 READY
 
-== 2026-12-23T04:55:53Z observability: CloudWatch Transaction Search (account-level, reverted by teardown)
+== 2026-12-23T14:45:41Z observability: CloudWatch Transaction Search (account-level, reverted by teardown)
 IR_Swarm_TransactionSearch
 trace destination already CloudWatchLogs
 
-== 2026-12-23T04:55:55Z log retention (30 days), cost and limit metrics, alarms (decision D26)
+== 2026-12-23T14:45:43Z log retention (30 days), cost and limit metrics, alarms (decision D26)
 retention set on /aws/bedrock-agentcore/runtimes/IR_Swarm_incident-W34KTB30Aw-DEFAULT
 metric filter IR_Swarm_InvestigationsFinished
 metric filter IR_Swarm_EstCostUsd
@@ -187,11 +58,11 @@ alarm IR_Swarm_LimitHits
 alarm IR_Swarm_TokenBudgetHit
 alarm IR_Swarm_UnauthorisedApprovals
 
-== 2026-12-23T04:56:11Z release manifest
-manifest s3://ir-swarm-artifacts-705229834629/releases/b1be5133e264-dirty-20261223T045047Z/manifest.json
+== 2026-12-23T14:45:59Z release manifest
+manifest s3://ir-swarm-artifacts-705229834629/releases/e1cd6fba2f04-20261223T144121Z/manifest.json
 
 DEPLOY COMPLETE
-runtime: arn:aws:bedrock-agentcore:ap-south-1:705229834629:runtime/IR_Swarm_incident-W34KTB30Aw (version 2), release b1be5133e264-dirty-20261223T045047Z
+runtime: arn:aws:bedrock-agentcore:ap-south-1:705229834629:runtime/IR_Swarm_incident-W34KTB30Aw (version 4), release e1cd6fba2f04-20261223T144121Z
 check:   make eval   (live golden set, about 5 minutes)
 try it:  make ui   (open http://127.0.0.1:8765, Live mode)
 undo:    bash scripts/rollback.sh   (lists releases), then bash scripts/rollback.sh <release id>
