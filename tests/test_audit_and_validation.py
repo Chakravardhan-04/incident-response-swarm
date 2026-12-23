@@ -50,7 +50,8 @@ async def test_audit_is_written_without_any_model_cooperation(tmp_path):
 
     service = make_service(tmp_path, {"triage": [say("nothing to do")]})
     await run(service, investigate("A_bad_deployment", "checkout"))
-    assert [rec["type"] for rec in service.audit.read()] == ["investigation_started"]
+    # Written by code: the start, one line per model call, and the finish. No tool calls, because the model made none.
+    assert [rec["type"] for rec in service.audit.read()] == ["investigation_started", "model_call", "investigation_finished"]
 
 
 @pytest.mark.parametrize(

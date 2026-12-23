@@ -11,7 +11,7 @@ from strands.models import Model
 from .audit import AuditHook
 from .config import Limits, ProposalPolicy, Settings
 from .context import IncidentContext
-from .limits import ToolLimitHook
+from .limits import TokenBudgetHook, ToolLimitHook
 from .report import ReportSubmission
 from .steering import PlannerSteering
 from .telemetry_tools import build_tools
@@ -100,6 +100,7 @@ def build_agents(ctx: IncidentContext, model_for: ModelFactory) -> list[Agent]:
     hooks = [
         AuditHook(ctx.audit, ctx.sink, ctx.request_id, ctx.incident_id, settings.limits.handoff_reason_chars),
         ToolLimitHook(ctx),
+        TokenBudgetHook(ctx),
     ]
 
     def make(name: str, description: str, prompt: str, agent_tools: list[Any], plugins: list[Any] | None = None) -> Agent:

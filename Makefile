@@ -4,7 +4,7 @@ SHELL := /bin/bash
 PY := .venv/bin/python
 BIN := .venv/bin
 
-.PHONY: help install requirements check-requirements test cov lint format typecheck check ui fixtures package deploy destroy clean
+.PHONY: help install requirements check-requirements test cov lint format typecheck check ui fixtures package deploy destroy clean eval golden-update rollback cost
 
 help:  ## Show this list
 	@grep -E "^[a-z-]+:.*## " Makefile | awk -F":.*## " '{printf "  %-20s %s\n", $$1, $$2}'
@@ -59,6 +59,18 @@ deploy:  ## Deploy or update on AWS AgentCore (about 10 min), log in evidence/de
 
 destroy:  ## Delete every AWS resource of the project, log in evidence/teardown-log.txt
 	bash scripts/teardown.sh 2>&1 | tee evidence/teardown-log.txt
+
+eval:  ## Live golden set: run the four scenarios on AWS and compare with expected.json (needs a deployed runtime, about USD 0.40)
+	$(PY) scripts/run_eval.py
+
+golden-update:  ## After a deliberate prompt or model change: refresh tests/golden/release.json, then review the diff and run `make eval`
+	$(PY) scripts/update_golden.py
+
+rollback:  ## List stored releases (add ID=<release id> to redeploy one)
+	bash scripts/rollback.sh $(ID)
+
+cost:  ## Cost per successful outcome from an audit file: make cost AUDIT=audit/audit.jsonl (or LOG_GROUP=<name>)
+	$(PY) scripts/cost_per_outcome.py $(if $(LOG_GROUP),--log-group $(LOG_GROUP),$(AUDIT))
 
 clean:  ## Remove caches and build output
 	rm -rf build .coverage .pytest_cache .mypy_cache .ruff_cache

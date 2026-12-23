@@ -10,14 +10,16 @@ Assignment files: `requirements.md` (what to build), `design.md` (reference desi
 ```bash
 cd P03-incident-response-swarm
 make install     # .venv with the exact versions in uv.lock (needs uv)
-make check       # lint, strict type check, pinned-deps check, 128 offline tests with coverage (97 %), no AWS needed (CI runs the same)
+make check       # lint, strict type check, pinned-deps check, 154 offline tests with coverage (97 %), no AWS needed (CI runs the same)
 make ui          # demo page on http://127.0.0.1:8765 (live on AWS or replay of saved runs)
 cp scripts/aws.env.example scripts/aws.env   # once: your AWS profile and account id (git-ignored)
 make deploy      # create or update everything on AWS (about 10 min)
+make eval        # live golden set: the four scenarios on AWS against expected.json
 make destroy     # delete everything on AWS
-make help        # all tasks
+make help        # all tasks (also: rollback, cost, golden-update)
 ```
-Deploy, live smoke test and teardown: `docs/deploy.md`. Console demo: `docs/demo-console.md`.
+Deploy, rollback, live checks and teardown: `docs/deploy.md`. Console demo: `docs/demo-console.md`.
+AI-ops checklist (observability, security, reliability, cost, ownership) with evidence: `docs/ai-ops-checklist.md`. Open risks and owners: `docs/risk-register.md`.
 
 ## How it works
 1. `investigate` request: validated, then a fresh case file is created (incident id, evidence registry, counters).
@@ -27,21 +29,22 @@ Deploy, live smoke test and teardown: `docs/deploy.md`. Console demo: `docs/demo
    and that two evidence sources support the cause. Then the proposal is stored as `pending` for 15 minutes.
 5. `approve` request: needs a signed approver token, a pending proposal of the same incident, and passes the action rules again.
    It then simulates the action once and writes the audit log.
-Limits (8 handoffs, 20 tool calls, timeouts, ping-pong) stop a run with `status: incomplete` and the limit name.
+Limits (8 handoffs, 20 tool calls, 150,000 tokens, timeouts, ping-pong) stop a run with `status: incomplete` and the limit name. A run that ends without a report also returns a rule-based lead (`fallback`), never a proposal.
+Every request writes audit lines (release, evidence ids, tokens per call, a final summary with cost) that CloudWatch metric filters and alarms read.
 
 ## Folder layout
 | Path | Contents |
 |---|---|
 | `entrypoint.py` | AgentCore Runtime entrypoint, a thin adapter around `IncidentService` |
 | `pyproject.toml`, `uv.lock`, `requirements.txt` | Dependencies (locked), tool settings (pytest, coverage, ruff, mypy strict); `requirements.txt` is exported from `uv.lock` (`make requirements`, drift checked) and feeds the AgentCore package |
-| `Makefile`, `.github/workflows/ci.yml` | One-command tasks; CI runs `make check` on every push |
+| `Makefile`, `.github/` | One-command tasks; CI runs `make check` and a security job (secrets, dependencies, static analysis) on every push; `CODEOWNERS`, PR template, Dependabot |
 | `incident_swarm/` | All logic (one module per component, see the map below) |
 | `scenarios/` | Four fake incidents, 6 files each: logs, metrics, deployments, topology, alarm, expected answer |
-| `tests/` | Offline tests with a scripted fake model (`fakes.py`, `conftest.py`) |
-| `scripts/` | `make_fixtures.py` (rebuild scenarios), `sign_approval.py` (approver token), `deploy.sh`, `teardown.sh`, `create_budget.sh`; `aws_env.sh` loads `aws.env` (your profile and account id, git-ignored, template `aws.env.example`) |
+| `tests/` | Offline tests with a scripted fake model (`fakes.py`, `conftest.py`); `golden/release.json` is the reviewed prompt and model-pin snapshot |
+| `scripts/` | `make_fixtures.py` (rebuild scenarios), `sign_approval.py` (approver token), `deploy.sh`, `rollback.sh`, `teardown.sh`, `create_budget.sh`, `run_eval.py` (live golden set), `cost_per_outcome.py`, `update_golden.py`; `aws_env.sh` loads `aws.env` (your profile and account id, git-ignored, template `aws.env.example`) |
 | `ui/` | Local demo web page |
-| `docs/` | `decisions.md` (D1-D17), `ai-notes.md`, `deploy.md`, `demo-console.md`, `cost-estimate.md` |
-| `evidence/` | Proof from the live runtime: `smoke-test.txt` first, then traces, audit, caps, services, deploy log; raw streams in `v7/` |
+| `docs/` | `decisions.md` (D1-D28), `ai-ops-checklist.md`, `risk-register.md`, `ai-notes.md`, `deploy.md`, `demo-console.md`, `cost-estimate.md` |
+| `evidence/` | Proof from the live runtime: `smoke-test.txt` first, then traces, audit, caps, services, deploy log; raw streams in `v7/`; from 2026-12-23: `smoke-live-*`, `eval-*.json`, `rollback-drill-*` |
 
 ## Requirement coverage
 | Req | What | Code (`incident_swarm/`) | Offline test | Live evidence |
@@ -74,9 +77,11 @@ Region ap-south-1 (Mumbai). Profile and account id come from `scripts/aws.env` (
 | Resource | Name |
 |---|---|
 | AgentCore runtime | `IR_Swarm_incident` (a new id on every fresh deploy; scripts and UI find it by name) |
-| IAM role / policy | `IR_Swarm_RuntimeRole` / `IR_Swarm_RuntimePolicy` (decisions D16) |
-| S3 artifact bucket | `ir-swarm-artifacts-<account id>` |
-| Observability | CloudWatch Transaction Search, log groups `aws/spans` and the runtime's log group |
+| IAM role / policy | `IR_Swarm_RuntimeRole` / `IR_Swarm_RuntimePolicy` (decisions D16, D19) |
+| S3 artifact bucket (versioned) | `ir-swarm-artifacts-<account id>`: `releases/<id>/` holds the zip, settings and manifest of every deploy |
+| Secrets Manager | `IR_Swarm/approver-key` (the approver key; not in the runtime environment) |
+| Observability | CloudWatch Transaction Search, runtime log group (30-day retention), 6 metric filters, 5 alarms, SNS topic `IR_Swarm_Alerts` |
 | Model | `in.anthropic.claude-haiku-4-5-20251001-v1:0` |
 
-Current state: **torn down** (2026-12-17, evidence/deploy-cycle-2026-12-17.txt). Details: `docs/deploy.md`.
+Current state (2026-12-23): **deployed**, runtime version 3 (rollback drill of release `b1be5133e264-dirty-20261223T045047Z`), live golden set 4/4
+(`evidence/eval-20261223T050328Z.json`). Details: `docs/deploy.md`.

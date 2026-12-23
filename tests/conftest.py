@@ -33,11 +33,11 @@ def make_settings(tmp_path: Path, **limit_overrides) -> Settings:
     )
 
 
-def make_service(tmp_path: Path, scripts: dict, *, cycle: set[str] = frozenset(), **limit_overrides) -> IncidentService:
+def make_service(tmp_path: Path, scripts: dict, *, cycle: set[str] = frozenset(), tokens: int = 1, **limit_overrides) -> IncidentService:
     settings = make_settings(tmp_path, **limit_overrides)
 
     def model_for(agent: str) -> ScriptedModel:
-        return ScriptedModel(scripts.get(agent, [say()]), cycle=agent in cycle)
+        return ScriptedModel(scripts.get(agent, [say()]), cycle=agent in cycle, tokens=tokens)
 
     return IncidentService(settings, model_factory=model_for)
 

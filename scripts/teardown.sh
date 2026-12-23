@@ -41,8 +41,26 @@ step "delete role policy and role $ROLE"
 run aws iam delete-role-policy --role-name "$ROLE" --policy-name IR_Swarm_RuntimePolicy
 run aws iam delete-role --role-name "$ROLE"
 
-step "empty and delete bucket $BUCKET"
-run aws s3 rm "s3://$BUCKET" --recursive
+step "delete alarms, alert topic and approver-key secret"
+ALARMS=$(aws cloudwatch describe-alarms --alarm-name-prefix IR_Swarm_ --query 'MetricAlarms[].AlarmName' --output text)
+# shellcheck disable=SC2086
+if [ -n "$ALARMS" ]; then run aws cloudwatch delete-alarms --alarm-names $ALARMS; else echo "no alarms"; fi
+run aws sns delete-topic --topic-arn "arn:aws:sns:$AWS_DEFAULT_REGION:$ACCOUNT:IR_Swarm_Alerts"
+run aws secretsmanager delete-secret --secret-id IR_Swarm/approver-key --force-delete-without-recovery
+
+step "empty and delete bucket $BUCKET (all object versions and delete markers: the bucket is versioned)"
+if aws s3api head-bucket --bucket "$BUCKET" >/dev/null 2>&1; then
+  for KIND in Versions DeleteMarkers; do  # list-object-versions returns the two lists separately
+    while :; do
+      BATCH=$(aws s3api list-object-versions --bucket "$BUCKET" --max-items 500 \
+        --query "{Objects: $KIND[].{Key:Key,VersionId:VersionId}}" --output json 2>/dev/null || echo '{"Objects":null}')
+      [ "$(python3 -c 'import json,sys; d=json.load(sys.stdin); print(len(d.get("Objects") or []))' <<<"$BATCH")" = 0 ] && break
+      BATCH_FILE=$(mktemp); echo "$BATCH" > "$BATCH_FILE"
+      run aws s3api delete-objects --bucket "$BUCKET" --delete "file://$BATCH_FILE" --query 'length(Deleted)' || { rm -f "$BATCH_FILE"; break; }
+      rm -f "$BATCH_FILE"
+    done
+  done
+fi
 run aws s3api delete-bucket --bucket "$BUCKET"
 
 step "delete runtime log groups $LOG_PREFIX* (export audit lines first if you need them)"
@@ -65,6 +83,9 @@ aws bedrock-agentcore-control list-agent-runtimes --query "agentRuntimes[?starts
 aws iam get-role --role-name "$ROLE" >/dev/null 2>&1 && { echo "role still exists"; FAILED=1; } || echo "role: none"
 aws s3api head-bucket --bucket "$BUCKET" >/dev/null 2>&1 && { echo "bucket still exists"; FAILED=1; } || echo "bucket: none"
 aws logs describe-log-groups --log-group-name-prefix "$LOG_PREFIX" --query 'logGroups[].logGroupName' --output json
+ALARMS_LEFT=$(aws cloudwatch describe-alarms --alarm-name-prefix IR_Swarm_ --query 'MetricAlarms[].AlarmName' --output text)
+[ -z "$ALARMS_LEFT" ] && echo "alarms: none" || { echo "alarms still exist: $ALARMS_LEFT"; FAILED=1; }
+aws secretsmanager describe-secret --secret-id IR_Swarm/approver-key >/dev/null 2>&1 && { echo "secret still exists"; FAILED=1; } || echo "secret: none"
 echo "tagged or named resources left:"
 aws resourcegroupstaggingapi get-resources --query "ResourceTagMappingList[?contains(ResourceARN,'IR_Swarm') || contains(ResourceARN,'ir-swarm')].ResourceARN" --output json
 

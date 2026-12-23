@@ -1,0 +1,33 @@
+{
+  "runtime": "arn:aws:bedrock-agentcore:ap-south-1:705229834629:runtime/IR_Swarm_incident-W34KTB30Aw",
+  "results": [
+    {
+      "scenario": "A_bad_deployment",
+      "pass": true,
+      "problems": [],
+      "warnings": [
+        "path ['triage', 'metrics_analyst', 'log_analyst', 'deployment_reviewer', 'remediation_planner'] differs from the reference path ['triage', 'log_analyst', 'deployment_reviewer', 'remediation_planner']"
+      ],
+      "status": "complete",
+      "limit": null,
+      "path": [
+        "triage",
+        "metrics_analyst",
+        "log_analyst",
+        "deployment_reviewer",
+        "remediation_planner"
+      ],
+      "total_tokens": 59312,
+      "est_cost_usd": 0.09046,
+      "seconds": 44.9,
+      "release": {
+        "release_id": "b1be5133e264-dirty-20261223T045047Z",
+        "git_sha": "b1be5133e264-dirty",
+        "model_id": "in.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "agent_models": {},
+        "prompt_version": "c061a2fb1ea0",
+        "prompt_cache": false
+      }
+    }
+  ]
+}

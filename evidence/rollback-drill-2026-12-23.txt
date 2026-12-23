@@ -1,0 +1,60 @@
+Rollback drill 2026-12-23T05:09:20Z: redeploy stored release b1be5133e264-dirty-20261223T045047Z (code zip + settings from S3, no rebuild)
+
+== 2026-12-23T05:09:21Z check tools and account
+profile team-a-705 -> account 705229834629, region ap-south-1
+
+== 2026-12-23T05:09:22Z approver key (/home/chakravardhan-reddy/.ir_swarm_approver_key)
+exists, reusing
+
+== 2026-12-23T05:09:22Z artifact bucket s3://ir-swarm-artifacts-705229834629 (versioned: every release and its settings stay available for rollback)
+{
+    "BucketArn": "arn:aws:s3:::ir-swarm-artifacts-705229834629",
+    "BucketRegion": "ap-south-1",
+    "AccessPointAlias": false
+}
+exists
+versioning enabled
+
+== 2026-12-23T05:09:24Z approver key in Secrets Manager (IR_Swarm/approver-key), so it is not in the runtime's environment variables (decision D19)
+exists, same key
+
+== 2026-12-23T05:09:27Z rollback: reuse release b1be5133e264-dirty-20261223T045047Z (code zip and settings stored at deploy time, no rebuild)
+
+== 2026-12-23T05:09:29Z execution role IR_Swarm_RuntimeRole (permissions explained in docs/decisions.md D16)
+exists
+policy IR_Swarm_RuntimePolicy set
+
+== 2026-12-23T05:09:32Z create or update runtime IR_Swarm_incident
+updated, new version 3
+
+== 2026-12-23T05:09:36Z wait until READY
+READY
+
+== 2026-12-23T05:13:23Z observability: CloudWatch Transaction Search (account-level, reverted by teardown)
+IR_Swarm_TransactionSearch
+trace destination already CloudWatchLogs
+
+== 2026-12-23T05:13:26Z log retention (30 days), cost and limit metrics, alarms (decision D26)
+retention set on /aws/bedrock-agentcore/runtimes/IR_Swarm_incident-W34KTB30Aw-DEFAULT
+metric filter IR_Swarm_InvestigationsFinished
+metric filter IR_Swarm_EstCostUsd
+metric filter IR_Swarm_TotalTokens
+metric filter IR_Swarm_LimitReached
+metric filter IR_Swarm_TokenBudgetHits
+metric filter IR_Swarm_UnauthorisedApprovals
+no IR_ALERT_EMAIL set: topic IR_Swarm_Alerts has no subscriber yet (aws sns subscribe --topic-arn arn:aws:sns:ap-south-1:705229834629:IR_Swarm_Alerts --protocol email --notification-endpoint you@example.com)
+alarm IR_Swarm_CostPerHour
+alarm IR_Swarm_CostPerDay
+alarm IR_Swarm_LimitHits
+alarm IR_Swarm_TokenBudgetHit
+alarm IR_Swarm_UnauthorisedApprovals
+
+== 2026-12-23T05:13:42Z release manifest
+rollback to b1be5133e264-dirty-20261223T045047Z: runtime version 3 (manifest unchanged)
+
+DEPLOY COMPLETE
+runtime: arn:aws:bedrock-agentcore:ap-south-1:705229834629:runtime/IR_Swarm_incident-W34KTB30Aw (version 3), release b1be5133e264-dirty-20261223T045047Z
+check:   make eval   (live golden set, about 5 minutes)
+try it:  make ui   (open http://127.0.0.1:8765, Live mode)
+undo:    bash scripts/rollback.sh   (lists releases), then bash scripts/rollback.sh <release id>
+remove:  bash scripts/teardown.sh

@@ -16,5 +16,24 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - name: Install locked dependencies
         run: uv sync --frozen --python 3.12
-      - name: Lint, type check, offline tests (no AWS credentials needed)
+      - name: Lint, type check, offline tests including the golden prompt snapshot (no AWS credentials needed)
         run: make check
+
+  security:
+    # Human review is not enough on its own for AI-written changes: secrets, vulnerable dependencies and unsafe code patterns
+    # are checked by tools on every push and pull request.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the secret scan reads the whole history
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: astral-sh/setup-uv@v5
+      - name: Dependency vulnerabilities (pip-audit on the pinned runtime dependencies)
+        run: uvx pip-audit --requirement requirements.txt --no-deps --disable-pip
+      - name: Static security analysis (bandit, medium and high findings fail the build)
+        run: uvx bandit -q -r incident_swarm entrypoint.py ui -ll

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import replace
 
 import pytest
@@ -97,7 +98,7 @@ def test_audit_can_mirror_to_stdout_for_cloudwatch(tmp_path, capsys):
     log = AuditLog(tmp_path / "a.jsonl", mirror_stdout=True)
     log.record("tool_call", tool="search_logs")
     out = capsys.readouterr().out
-    assert out.startswith("AUDIT {") and '"tool":"search_logs"' in out
+    assert out.startswith('{"ts":') and json.loads(out)["type"] == "tool_call" and '"tool":"search_logs"' in out
     quiet = AuditLog(tmp_path / "b.jsonl")
     quiet.record("tool_call", tool="x")
     assert capsys.readouterr().out == ""

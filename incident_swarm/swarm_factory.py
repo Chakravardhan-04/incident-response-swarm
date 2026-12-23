@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from botocore.config import Config as BotocoreConfig
 from strands import Agent
-from strands.models import BedrockModel, Model
+from strands.models import BedrockModel, CacheConfig, Model
 from strands.multiagent import Swarm
 
 from .agents import ModelFactory, build_agents
@@ -17,13 +17,18 @@ def bedrock_model_factory(settings: Settings) -> ModelFactory:
     """Model id and region come from the environment, never from code."""
     if not settings.model_id or not settings.region:
         raise RuntimeError("INCIDENT_MODEL_ID and INCIDENT_REGION must be set to run against Bedrock")
-    model_id, region = settings.model_id, settings.region
+    region = settings.region
+    default_model_id: str = settings.model_id
 
     # The default of 2 retries gives up under the account's requests-per-minute quota; back off instead (decisions D12).
     client_config = BotocoreConfig(retries={"mode": "adaptive", "max_attempts": settings.bedrock_max_attempts})
 
-    def make(_agent_name: str) -> Model:
-        return BedrockModel(model_id=model_id, region_name=region, temperature=0.0, boto_client_config=client_config)
+    cache = CacheConfig(strategy="auto") if settings.prompt_cache else None
+
+    def make(agent_name: str) -> Model:
+        # A cheaper model can be set per agent with INCIDENT_MODEL_ID_<AGENT> (decision D20); the default is the pinned model.
+        model_id = settings.agent_model_ids.get(agent_name, default_model_id)
+        return BedrockModel(model_id=model_id, region_name=region, temperature=0.0, boto_client_config=client_config, cache_config=cache)
 
     return make
 

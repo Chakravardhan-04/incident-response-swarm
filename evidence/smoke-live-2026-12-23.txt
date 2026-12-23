@@ -1,0 +1,9 @@
+Live smoke test 2026-12-23T05:07:07Z, account 705229834629, runtime IR_Swarm_incident version 2 (approver key read from Secrets Manager)
+limit: None path: ['triage', 'metrics_analyst', 'deployment_reviewer', 'remediation_planner', 'log_analyst', 'remediation_planner'] fallback: None report: {'status': 'complete', 'root_cause': 'NullPointerException in PricingEngine.applyPromo() method introduced in v2.14.0 deployment. The new promotional pricing code path contains a null pointer dereference that triggers on promotional pricing requests, causing checkout transaction failures. Deployment at 11:38Z correlates with error onset at 11:41Z (2-minute propagation).', 'notes': [], 'unresolved_refs': []}
+investigate: complete proposal: rollback_deployment D-A04
+usage: {'input_tokens': 47782, 'output_tokens': 6221, 'cache_read_tokens': 0, 'cache_write_tokens': 0, 'total_tokens': 54003, 'est_cost_usd': 0.078887, 'model_calls': 17}
+release: {'release_id': 'b1be5133e264-dirty-20261223T045047Z', 'git_sha': 'b1be5133e264-dirty', 'model_id': 'in.anthropic.claude-haiku-4-5-20251001-v1:0', 'agent_models': {}, 'prompt_version': 'c061a2fb1ea0', 'prompt_cache': False}
+1 spoofed alice, no token      : ('rejected', 'not_authorised')
+2 alice with a signed token     : ('executed', None)
+3 alice again (same proposal)   : ('rejected', 'already_used')
+incident I-ab211a8f50d0 proposal P-30e3767b9106

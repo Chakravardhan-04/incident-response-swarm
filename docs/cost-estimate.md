@@ -35,3 +35,21 @@ AgentCore $0.28, CloudWatch $0.21, other $0.04), against the estimate of under $
 `P03-incident-response-swarm`: USD 10 monthly, alerts at 50/80/100 % actual and 100 % forecast (evidence/budget-proof.txt).
 Created 2026-12-16, after the first deploy on 2026-12-09, so the "budget before first deploy" item is not met.
 The account's other budget, P08-agent-quality-gate, belongs to another project.
+
+## Update 2026-12-23: measured on the live runtime (version 2, from the `investigation_finished` audit lines)
+
+| Scenario | Model calls | Total tokens | Estimated cost |
+|---|---|---|---|
+| A (eval) | 14 | 41,592 | $0.061 |
+| B (eval) | 20 | 65,658 | $0.095 |
+| C (eval) | 17 | 54,830 | $0.081 |
+| D (eval, hit `max_tool_calls`) | 24 | 92,860 | $0.133 |
+| A (smoke runs, 3) | 15 to 17 | 51,175 to 56,863 | $0.074 to $0.085 |
+
+Prices are the configured USD 1 and USD 5 per million input and output tokens. One `make eval` costs about USD 0.37. The worst run is 92,860 tokens against the 150,000 budget.
+The live eval, smoke runs and rollback check of this day used 8 investigations, roughly USD 0.70 of model cost.
+
+Tokens by agent over those runs: planner 39 %, log analyst 19 %, metrics analyst 18 %, deployment reviewer 14 %, triage 10 %.
+
+New running costs (ap-south-1 list prices, check before relying on them): Secrets Manager secret about USD 0.40 a month; 5 alarms and 6 metric-filter metrics fall inside the CloudWatch free tier
+(10 alarms, 10 custom metrics) only if the account has not used it, otherwise about USD 2 a month; SNS and S3 versions are cents. Log retention of 30 days keeps log storage at a few cents.

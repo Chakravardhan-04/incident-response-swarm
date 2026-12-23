@@ -37,7 +37,7 @@ class AuditLog:
         with self._lock, self.path.open("a", encoding="utf-8") as fh:
             fh.write(line + "\n")
             if self._mirror:
-                print(f"AUDIT {line}", file=sys.stdout, flush=True)
+                print(line, file=sys.stdout, flush=True)  # plain JSON, so CloudWatch metric filters can read the fields
         return entry
 
     def read(self) -> list[dict[str, Any]]:

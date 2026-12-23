@@ -29,9 +29,10 @@ def handoff(to: str, message: str = "next", evidence_ids: list[str] | None = Non
 class ScriptedModel(Model):
     """Each step is ONE model response: a tool call or text. `cycle=True` repeats the script forever."""
 
-    def __init__(self, steps: list[dict], cycle: bool = False) -> None:
+    def __init__(self, steps: list[dict], cycle: bool = False, tokens: int = 1) -> None:
         self.steps = list(steps)
         self.cycle = cycle
+        self.tokens = tokens  # input tokens reported for every model call
         self.calls = 0
 
     def update_config(self, **model_config: Any) -> None:
@@ -65,4 +66,9 @@ class ScriptedModel(Model):
             yield {"contentBlockDelta": {"delta": {"text": step["text"]}}}
             yield {"contentBlockStop": {}}
             yield {"messageStop": {"stopReason": "end_turn"}}
-        yield {"metadata": {"usage": {"inputTokens": 1, "outputTokens": 1, "totalTokens": 2}, "metrics": {"latencyMs": 1}}}
+        yield {
+            "metadata": {
+                "usage": {"inputTokens": self.tokens, "outputTokens": 1, "totalTokens": self.tokens + 1},
+                "metrics": {"latencyMs": 1},
+            }
+        }

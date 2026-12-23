@@ -1,0 +1,28 @@
+# A change to a path below needs a review from the owner (turn on "Require review from Code Owners" in the branch protection of main).
+# These are the files where a mistake moves money, widens access, removes a safety cap or changes what the model is told.
+
+*                                  @Chakravardhan-04
+
+# Who may approve, and what an approval does
+/incident_swarm/authz.py           @Chakravardhan-04
+/incident_swarm/proposals.py       @Chakravardhan-04
+/incident_swarm/steering.py        @Chakravardhan-04
+/incident_swarm/service.py         @Chakravardhan-04
+
+# Caps, retries, timeouts, budgets, fallback
+/incident_swarm/limits.py          @Chakravardhan-04
+/incident_swarm/config.py          @Chakravardhan-04
+/incident_swarm/swarm_factory.py   @Chakravardhan-04
+/incident_swarm/fallback.py        @Chakravardhan-04
+
+# What the models are told and trust
+/incident_swarm/agents.py          @Chakravardhan-04
+/incident_swarm/untrusted.py       @Chakravardhan-04
+/incident_swarm/telemetry_tools.py @Chakravardhan-04
+/tests/golden/                     @Chakravardhan-04
+
+# AWS permissions, deploy, rollback, teardown, CI
+/scripts/                          @Chakravardhan-04
+/.github/                          @Chakravardhan-04
+/requirements.txt                  @Chakravardhan-04
+/uv.lock                           @Chakravardhan-04
