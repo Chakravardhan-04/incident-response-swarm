@@ -170,7 +170,7 @@ Trust policy: only bedrock-agentcore.amazonaws.com, limited by aws:SourceAccount
   (git sha, prompt version, model pin, zip hash, runtime version). The runtime points at that exact key, so the code, the prompts, the limits and the model pin roll back together.
 - `bash scripts/rollback.sh` lists releases, `bash scripts/rollback.sh <id>` redeploys one (no rebuild), then run `make eval`. Drill on 2026-12-23: `evidence/rollback-drill-2026-12-23.txt`.
 - The release id, git sha and prompt version are in every `investigation_started` line and in the final event, so a bad answer can be tied to a release.
-- Limit: AgentCore versions are numbered but the code lives in S3, so rollback means redeploying the stored zip as a new runtime version. A `-dirty` release was built from uncommitted files (risk R9).
+- Limit: AgentCore versions are numbered but the code lives in S3, so rollback means redeploying the stored zip as a new runtime version. A `-dirty` release id marks a build from uncommitted files (the first release of 2026-12-23 was one; replaced by a clean one, risk R9).
 - Teardown deletes all object versions, because the bucket is versioned.
 
 ## D26. Alarms, metrics and log retention
@@ -185,7 +185,7 @@ Trust policy: only bedrock-agentcore.amazonaws.com, limited by aws:SourceAccount
 - CI has a second job: gitleaks (secrets, full history), pip-audit (the pinned runtime dependencies), bandit (medium and high findings fail). All three were run locally first and are clean.
 - `CODEOWNERS` marks approval, limit, prompt, IAM, deploy and CI files for owner review. The PR template asks whether an AI wrote it, for a named regression test when a limit, retry or fallback changes,
   for the golden diff when a prompt or the model changes, and for a rollback step. Dependabot opens weekly update PRs.
-- Not enabled: branch protection on `main`, because it changes how the maintainer pushes (risk R4). Without it these controls are advice, not a gate.
+- Branch protection on `main` was enabled on 2026-12-23 (PR, one code-owner review, `check` and `security` required, no force push; admin bypass left on, risk R4).
 
 ## D28. Which steps could be rules instead of a model
 - Already a rule: tool input validation, evidence resolution, source counting (R5.1), approval, the fallback hint, the token and step caps.

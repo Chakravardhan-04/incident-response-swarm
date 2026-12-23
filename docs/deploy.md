@@ -52,8 +52,8 @@ Run it after every deploy that changes a prompt, a limit or the model. When you 
     make cost AUDIT=audit/audit.jsonl                        # a local audit file
     make cost LOG_GROUP=/aws/bedrock-agentcore/runtimes/<runtime id>-DEFAULT   # last 7 days from CloudWatch (needs the profile from aws.env)
 
-## Branch protection (not done by the scripts, risk R4 in `docs/risk-register.md`)
-The review and scan controls in `.github/` only block a merge when `main` is protected. After you decide how you want to work, run:
+## Branch protection (done by hand on 2026-12-23, risk R4 in `docs/risk-register.md`)
+The review and scan controls in `.github/` only block a merge when `main` is protected. This is the setting that was applied (repeat it on a new repo):
 
     gh api -X PUT repos/Chakravardhan-04/incident-response-swarm/branches/main/protection --input - <<'JSON'
     {"required_status_checks":{"strict":true,"contexts":["check","security"]},
