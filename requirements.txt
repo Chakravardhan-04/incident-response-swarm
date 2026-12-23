@@ -35,7 +35,7 @@ opentelemetry-exporter-otlp-proto-common==1.45.2
 opentelemetry-exporter-otlp-proto-grpc==1.45.2
 opentelemetry-exporter-otlp-proto-http==1.45.2
 opentelemetry-instrumentation==0.66b2
-opentelemetry-instrumentation-aio-pika==0.66b2
+opentelemetry-instrumentation-aio-pika==0.67b2
 opentelemetry-instrumentation-aiohttp-client==0.66b2
 opentelemetry-instrumentation-aiokafka==0.66b2
 opentelemetry-instrumentation-aiopg==0.66b2
