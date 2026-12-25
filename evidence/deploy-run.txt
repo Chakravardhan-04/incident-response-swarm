@@ -1,11 +1,11 @@
 
-== 2026-12-25T17:32:34Z check tools and account
+== 2026-12-25T17:50:11Z check tools and account
 profile team-a-705 -> account 705229834629, region ap-south-1
 
-== 2026-12-25T17:32:35Z approver key (/home/chakravardhan-reddy/.ir_swarm_approver_key)
+== 2026-12-25T17:50:12Z approver key (/home/chakravardhan-reddy/.ir_swarm_approver_key)
 exists, reusing
 
-== 2026-12-25T17:32:35Z artifact bucket s3://ir-swarm-artifacts-705229834629 (versioned: every release and its settings stay available for rollback)
+== 2026-12-25T17:50:12Z artifact bucket s3://ir-swarm-artifacts-705229834629 (versioned: every release and its settings stay available for rollback)
 {
     "BucketArn": "arn:aws:s3:::ir-swarm-artifacts-705229834629",
     "BucketRegion": "ap-south-1",
@@ -14,13 +14,13 @@ exists, reusing
 exists
 versioning enabled
 
-== 2026-12-25T17:32:38Z approver key in Secrets Manager (IR_Swarm/approver-key), so it is not in the runtime's environment variables (decision D19)
+== 2026-12-25T17:50:14Z approver key in Secrets Manager (IR_Swarm/approver-key), so it is not in the runtime's environment variables (decision D19)
 exists, same key
 
-== 2026-12-25T17:32:40Z release 96debdab59cd-20261225T173240Z: build the code package
+== 2026-12-25T17:50:15Z release 74bada0ebad3-20261225T175015Z: build the code package
 Using CPython 3.12.15 interpreter at: .venv/bin/python
-Resolved 115 packages in 908ms
-Installed 115 packages in 70ms
+Resolved 115 packages in 801ms
+Installed 115 packages in 73ms
  + annotated-types==0.8.0
  + anyio==4.16.0
  + asgiref==3.14.0
@@ -136,22 +136,22 @@ Installed 115 packages in 70ms
  + watchdog==7.1.1
  + websockets==17.4
  + wrapt==2.5.2
--rw-rw-r-- 1 chakravardhan-reddy chakravardhan-reddy 42368811 Dec 25 23:02 build/ir_swarm.zip
+-rw-rw-r-- 1 chakravardhan-reddy chakravardhan-reddy 42368938 Dec 25 23:20 build/ir_swarm.zip
 
-== 2026-12-25T17:32:44Z runtime settings (written to a private temp file, never to the repo; the secret itself is not in it)
+== 2026-12-25T17:50:20Z runtime settings (written to a private temp file, never to the repo; the secret itself is not in it)
 INCIDENT_* and OTEL_* variables prepared (see decisions D3, D12, D14, D15, D17, D19)
 
-== 2026-12-25T17:32:44Z execution role IR_Swarm_RuntimeRole (permissions explained in docs/decisions.md D16)
+== 2026-12-25T17:50:20Z execution role IR_Swarm_RuntimeRole (permissions explained in docs/decisions.md D16)
 exists
 policy IR_Swarm_RuntimePolicy set
 
-== 2026-12-25T17:32:48Z upload release 96debdab59cd-20261225T173240Z to s3://ir-swarm-artifacts-705229834629/releases/96debdab59cd-20261225T173240Z/
-uploaded releases/96debdab59cd-20261225T173240Z/ir_swarm.zip and env.json
+== 2026-12-25T17:50:23Z upload release 74bada0ebad3-20261225T175015Z to s3://ir-swarm-artifacts-705229834629/releases/74bada0ebad3-20261225T175015Z/
+uploaded releases/74bada0ebad3-20261225T175015Z/ir_swarm.zip and env.json
 
-== 2026-12-25T17:33:04Z create or update runtime IR_Swarm_incident
-updated, new version 6
+== 2026-12-25T17:51:37Z create or update runtime IR_Swarm_incident
+updated, new version 7
 
-== 2026-12-25T17:33:06Z wait until READY
+== 2026-12-25T17:51:39Z wait until READY
 status UPDATING
 status UPDATING
 status UPDATING
@@ -168,11 +168,11 @@ status UPDATING
 status UPDATING
 READY
 
-== 2026-12-25T17:36:52Z observability: CloudWatch Transaction Search (account-level, reverted by teardown)
+== 2026-12-25T17:55:21Z observability: CloudWatch Transaction Search (account-level, reverted by teardown)
 IR_Swarm_TransactionSearch
 trace destination already CloudWatchLogs
 
-== 2026-12-25T17:36:55Z log retention (30 days), cost and limit metrics, alarms (decision D26)
+== 2026-12-25T17:55:24Z log retention (30 days), cost and limit metrics, alarms (decision D26)
 retention set on /aws/bedrock-agentcore/runtimes/IR_Swarm_incident-W34KTB30Aw-DEFAULT
 metric filter IR_Swarm_InvestigationsFinished
 metric filter IR_Swarm_EstCostUsd
@@ -187,11 +187,11 @@ alarm IR_Swarm_LimitHits
 alarm IR_Swarm_TokenBudgetHit
 alarm IR_Swarm_UnauthorisedApprovals
 
-== 2026-12-25T17:37:09Z release manifest
-manifest s3://ir-swarm-artifacts-705229834629/releases/96debdab59cd-20261225T173240Z/manifest.json
+== 2026-12-25T17:55:35Z release manifest
+manifest s3://ir-swarm-artifacts-705229834629/releases/74bada0ebad3-20261225T175015Z/manifest.json
 
 DEPLOY COMPLETE
-runtime: arn:aws:bedrock-agentcore:ap-south-1:705229834629:runtime/IR_Swarm_incident-W34KTB30Aw (version 6), release 96debdab59cd-20261225T173240Z
+runtime: arn:aws:bedrock-agentcore:ap-south-1:705229834629:runtime/IR_Swarm_incident-W34KTB30Aw (version 7), release 74bada0ebad3-20261225T175015Z
 check:   make eval   (live golden set, about 5 minutes)
 try it:  make ui   (open http://127.0.0.1:8765, Live mode)
 undo:    bash scripts/rollback.sh   (lists releases), then bash scripts/rollback.sh <release id>

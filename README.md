@@ -85,7 +85,7 @@ Region ap-south-1 (Mumbai). Profile and account id come from `scripts/aws.env` (
 | Observability | CloudWatch Transaction Search, runtime log group (30-day retention), 6 metric filters, 5 alarms, SNS topic `IR_Swarm_Alerts` |
 | Model | `in.anthropic.claude-haiku-4-5-20251001-v1:0` |
 
-Current state (2026-12-25): **deployed**, runtime version 5, release `c618338d7044-20261225T154519Z` (built from a clean commit, prompts unchanged: prompt version `c061a2fb1ea0`).
-Live golden set on version 5: the full run passed 2/4 (`evidence/eval-20261225T160045Z.json`); re-runs passed D twice and B once, and failed B once more.
-Over all version 5 runs: A 1/1, C 1/1, D 2/3, B 1/3. The failed B runs hit a limit and stored no proposal. The failed D run named a cause but stored no proposal.
-This is live model variance (risk R6), not a code change. 2026-12-23 on the same prompts: 4/4 (`evidence/eval-20261223T050328Z.json`). Details: `docs/deploy.md`.
+Current state (2026-12-25): **deployed**, runtime version 7, release `74bada0ebad3-20261225T175015Z` (clean commit), prompt version `26311a8773f8`.
+Live golden set on version 7: full run 4/4 (`evidence/eval-20261225T180215Z.json`), plus two more runs each of B and D, all passed: B 3/3, D 3/3
+(`evidence/eval-20261225T180324Z.json` to `evidence/eval-20261225T180745Z.json`). No run hit a limit: at most 7 nodes and 18 tool calls.
+Before the D29 fixes, version 5 passed B 1/3 and D 2/3 (`evidence/eval-20261225T16*.json`). Details: `docs/deploy.md`.
