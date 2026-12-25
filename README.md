@@ -10,7 +10,7 @@ Assignment files: `requirements.md` (what to build), `design.md` (reference desi
 ```bash
 cd P03-incident-response-swarm
 make install     # .venv with the exact versions in uv.lock (needs uv)
-make check       # lint, strict type check, pinned-deps check, 154 offline tests with coverage (97 %), no AWS needed (CI runs the same)
+make check       # lint, strict type check, pinned-deps check, 151 offline tests with coverage (97 %), no AWS needed (CI runs the same)
 make ui          # demo page on http://127.0.0.1:8765 (live on AWS or replay of saved runs)
 cp scripts/aws.env.example scripts/aws.env   # once: your AWS profile and account id (git-ignored)
 make deploy      # create or update everything on AWS (about 10 min)
@@ -30,6 +30,7 @@ AI-ops checklist (observability, security, reliability, cost, ownership) with ev
 5. `approve` request: needs a signed approver token, a pending proposal of the same incident, and passes the action rules again.
    It then simulates the action once and writes the audit log.
 Limits (8 handoffs, 20 tool calls, 150,000 tokens, timeouts, ping-pong) stop a run with `status: incomplete` and the limit name. A run that ends without a report also returns a rule-based lead (`fallback`), never a proposal.
+The code defaults are the R6 values (30 s per node, 90 s per run). The deployed runtime sets 120 s and 600 s in `scripts/deploy.sh` because of the 10 requests a minute model quota (a recorded deviation, `docs/decisions.md` D11 and D12).
 Every request writes audit lines (release, evidence ids, tokens per call, a final summary with cost) that CloudWatch metric filters and alarms read.
 
 ## Folder layout
@@ -37,7 +38,7 @@ Every request writes audit lines (release, evidence ids, tokens per call, a fina
 |---|---|
 | `entrypoint.py` | AgentCore Runtime entrypoint, a thin adapter around `IncidentService` |
 | `pyproject.toml`, `uv.lock`, `requirements.txt` | Dependencies (locked), tool settings (pytest, coverage, ruff, mypy strict); `requirements.txt` is exported from `uv.lock` (`make requirements`, drift checked) and feeds the AgentCore package |
-| `Makefile`, `.github/` | One-command tasks; CI runs `make check` and a security job (secrets, dependencies, static analysis) on every push; `CODEOWNERS`, PR template, Dependabot |
+| `Makefile`, `.github/` | One-command tasks; CI runs `make check` and a security job (secrets, dependencies, static analysis) on every push; `CODEOWNERS`, PR template |
 | `incident_swarm/` | All logic (one module per component, see the map below) |
 | `scenarios/` | Four fake incidents, 6 files each: logs, metrics, deployments, topology, alarm, expected answer |
 | `tests/` | Offline tests with a scripted fake model (`fakes.py`, `conftest.py`); `golden/release.json` is the reviewed prompt and model-pin snapshot |

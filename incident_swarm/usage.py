@@ -8,8 +8,7 @@ from typing import Any
 
 from .config import Settings
 
-CACHE_READ_FACTOR = 0.1  # cached input tokens are billed at about 10 % of the input price
-CACHE_WRITE_FACTOR = 1.25  # writing to the cache costs about 25 % more than a normal input token
+_KEYS = ("inputTokens", "outputTokens")
 
 
 def _n(usage: Mapping[str, Any] | None, key: str) -> int:
@@ -18,16 +17,13 @@ def _n(usage: Mapping[str, Any] | None, key: str) -> int:
 
 
 def total_tokens(usage: Mapping[str, Any] | None) -> int:
-    """Every token the model processed, cache reads and writes included."""
-    keys = ("inputTokens", "outputTokens", "cacheReadInputTokens", "cacheWriteInputTokens")
-    return sum(_n(usage, k) for k in keys)
+    """Every token the model processed (input and output)."""
+    return sum(_n(usage, k) for k in _KEYS)
 
 
 def estimate_cost_usd(usage: Mapping[str, Any] | None, settings: Settings) -> float:
     """Estimated model cost in USD. An estimate from configured prices, not an invoice."""
-    inp = _n(usage, "inputTokens") + _n(usage, "cacheReadInputTokens") * CACHE_READ_FACTOR
-    inp += _n(usage, "cacheWriteInputTokens") * CACHE_WRITE_FACTOR
-    cost = inp * settings.price_input_per_mtok + _n(usage, "outputTokens") * settings.price_output_per_mtok
+    cost = _n(usage, "inputTokens") * settings.price_input_per_mtok + _n(usage, "outputTokens") * settings.price_output_per_mtok
     return round(cost / 1_000_000, 6)
 
 
@@ -35,14 +31,9 @@ def usage_summary(usage: Mapping[str, Any] | None, settings: Settings) -> dict[s
     return {
         "input_tokens": _n(usage, "inputTokens"),
         "output_tokens": _n(usage, "outputTokens"),
-        "cache_read_tokens": _n(usage, "cacheReadInputTokens"),
-        "cache_write_tokens": _n(usage, "cacheWriteInputTokens"),
         "total_tokens": total_tokens(usage),
         "est_cost_usd": estimate_cost_usd(usage, settings),
     }
-
-
-_KEYS = ("inputTokens", "outputTokens", "cacheReadInputTokens", "cacheWriteInputTokens")
 
 
 class UsageTracker:

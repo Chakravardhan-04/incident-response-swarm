@@ -11,7 +11,7 @@ is ignored) and stop if the caller is a different account (see docs/ai-notes.md 
 - Optional: `IR_ALERT_EMAIL=you@example.com` in `scripts/aws.env`, so the cost and limit alarms reach someone (confirm the subscription email).
 
 ## Check offline first
-    make install && make check          # lint, strict types, pinned deps, 154 tests with coverage, no AWS
+    make install && make check          # lint, strict types, pinned deps, 151 tests with coverage, no AWS
 
 ## Deploy (one command, about 10 minutes)
     make deploy                         # same as: bash scripts/deploy.sh 2>&1 | tee evidence/deploy-run.txt

@@ -61,6 +61,9 @@ Format: decision, options considered, choice, consequence. Requirement ids refer
   which cancels the tool call. Tests: `test_fails_closed_*`.
 
 ## D11. Deviations from design.md
+- Deployed timeouts differ from the R6 defaults. The code defaults are the R6 values (30 s per node, 90 s per run, `config.py`, and the tests use them).
+  `scripts/deploy.sh` sets the deployed runtime to 120 s per node and 600 s per run through `INCIDENT_NODE_TIMEOUT_S` and `INCIDENT_EXECUTION_TIMEOUT_S`.
+  Reason: the Bedrock quota is 10 requests a minute, so a call that backs off after a 429 needs more time (D12). A run that still hits a timeout ends `incomplete` and names the limit.
 - Package `incident_swarm/` instead of flat files. Extra modules: `config`, `scenario`, `context` (per-request state), `events`, `authz`, `service`.
   `service.py` holds the logic so it runs offline. `entrypoint.py` only adapts it to AgentCore.
 - Stretch items built: `get_topology` (B1), R5.2 target consistency (B2). Richer report schema (B3) is not built.
@@ -70,9 +73,10 @@ Format: decision, options considered, choice, consequence. Requirement ids refer
 - Found live: four parallel investigations all ended `node_timeout`. Logs showed `ThrottlingException` on `ConverseStream` after the default 2 retries.
   The account quota for Claude Haiku 4.5 is 10 requests per minute, and one investigation makes about 15-25 model calls.
 - Change: the Bedrock client uses adaptive retries with `INCIDENT_BEDROCK_MAX_ATTEMPTS` (default 8). `INCIDENT_NODE_TIMEOUT_S` and `INCIDENT_EXECUTION_TIMEOUT_S`
-  override the limits (defaults unchanged: 30 s and 90 s) so a backed-off call is not cut off. Tests keep the defaults.
+  override the limits so a backed-off call is not cut off. The code defaults stay at the R6 values (30 s per node, 90 s per run) and the tests use them.
+  The deployed runtime sets 120 s per node and 600 s per run in `scripts/deploy.sh`. This is a recorded deviation from R6 (see D11), not a change of the defaults.
 - Not solved by code: each Runtime session is its own container, so no in-process lock can share the quota across sessions. Real parallelism needs a quota increase.
-- Result after the change (runtime v3, node timeout 120 s): four parallel investigations gave 1 complete and 3 `node_timeout`. Four runs need about 80 model calls,
+- Result after the change (runtime v3, node timeout 120 s, run timeout 600 s): four parallel investigations gave 1 complete and 3 `node_timeout`. Four runs need about 80 model calls,
   which is 8 minutes at 10 requests per minute. Quota `L-CCA5DF70` (Cross-region requests per minute, Claude Haiku 4.5) is adjustable; an increase is the fix for parallel use.
   Sequential use works (all four scenarios matched `expected.json` on runtime v2).
 
@@ -131,11 +135,14 @@ Trust policy: only bedrock-agentcore.amazonaws.com, limited by aws:SourceAccount
 - Live: runtime version 2 has no `INCIDENT_APPROVER_KEY` in its environment and signed approvals work (`evidence/smoke-live-2026-12-23.txt`).
 - Cost: about USD 0.40 a month. Not solved: the key is still shared by every approver (risk R1).
 
-## D20. Model per agent and prompt caching
-- Choice: `INCIDENT_MODEL_ID_<AGENT>` (for example `_TRIAGE`) overrides the pinned model for one agent, and `INCIDENT_PROMPT_CACHE=1` turns on Bedrock prompt caching. Both are off by default.
-  `deploy.sh` passes them through and builds the IAM model statement from exactly the model ids in the runtime settings.
-- Why not on: all five agents already use the small Claude Haiku 4.5. Measured token share on the live runs: planner 39 %, log analyst 19 %, metrics analyst 18 %,
-  deployment reviewer 14 %, triage 10 %. Moving triage saves at most a tenth, and caching has not been measured. Turn either on only after `make eval` shows the golden answers and the cost per outcome.
+## D20. One pinned model for all agents, no prompt caching
+- Choice: all five agents use the same pinned model, Claude Haiku 4.5, the small tier. There is no per-agent override and no prompt caching.
+  An earlier version had both as switches that were off by default. They were removed because nothing measured them, and each one is more to explain and test.
+- Why one model: measured token share on the live runs: planner 39 %, log analyst 19 %, metrics analyst 18 %, deployment reviewer 14 %, triage 10 %. Moving triage to a cheaper model would save at most a tenth.
+  The checklist question "are simple tasks routed away from the heaviest model" is met because no agent uses a heavy model.
+- Why no caching: not measured, so not claimed (risk R8, accepted). Revisit with `make eval` and `make cost` before adding it back.
+- Where the pin lives: only in `scripts/deploy.sh` (`MODEL_ID`), as a deploy-time default. The runtime has no default and refuses to start without `INCIDENT_MODEL_ID`.
+  `tests/golden/release.json` records the pin and the prompt hashes, so a change fails `make test` until `make golden-update` is run on purpose.
 
 ## D21. Fallback when the model gives no result
 - A run that ends by a limit, a crash or with no report now returns `fallback`: the latest deployment on the alarmed service or its direct dependencies in the 24 hours before the alarm,
@@ -146,7 +153,7 @@ Trust policy: only bedrock-agentcore.amazonaws.com, limited by aws:SourceAccount
 ## D22. Audit lines are plain JSON, and every request ends with a summary line
 - The stdout mirror dropped the `AUDIT ` prefix so CloudWatch metric filters can read the fields (`{ $.type = "investigation_finished" }`). Verified live.
 - New lines: `evidence` (ids only), `model_call` (tokens per call), `investigation_finished` (status, limit, path, tool calls, evidence count, duration, tokens, cost, prompt version, fallback used).
-  `investigation_started` now records the model id, per-agent models, prompt version, git sha and release id.
+  `investigation_started` now records the model id, prompt version, git sha and release id.
 - Still never written: raw telemetry, the description text, handoff reasons (D15, D17). Only the description length is logged.
 - `scripts/cost_per_outcome.py` reads these lines (a file or a log group) and reports cost per verified outcome (status `complete`) and per actioned outcome (approved and executed).
 
@@ -184,7 +191,7 @@ Trust policy: only bedrock-agentcore.amazonaws.com, limited by aws:SourceAccount
 ## D27. Controls on changes written by AI
 - CI has a second job: gitleaks (secrets, full history), pip-audit (the pinned runtime dependencies), bandit (medium and high findings fail). All three were run locally first and are clean.
 - `CODEOWNERS` marks approval, limit, prompt, IAM, deploy and CI files for owner review. The PR template asks whether an AI wrote it, for a named regression test when a limit, retry or fallback changes,
-  for the golden diff when a prompt or the model changes, and for a rollback step. Dependabot opens weekly update PRs.
+  for the golden diff when a prompt or the model changes, and for a rollback step.
 - Branch protection on `main` was enabled on 2026-12-23 (PR, one code-owner review, `check` and `security` required, no force push; admin bypass left on, risk R4).
 
 ## D28. Which steps could be rules instead of a model

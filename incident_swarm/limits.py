@@ -58,7 +58,6 @@ class TokenBudgetHook(HookProvider):
             agent=name,
             input_tokens=delta["inputTokens"],
             output_tokens=delta["outputTokens"],
-            cache_read_tokens=delta["cacheReadInputTokens"],
             request_total_tokens=total,
         )
         cap = ctx.settings.limits.max_total_tokens

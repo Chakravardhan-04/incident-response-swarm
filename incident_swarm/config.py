@@ -73,13 +73,10 @@ class Settings:
     approver_key: str | None = None
     require_signed_approvals: bool = False  # deployed runtimes set this: refuse to start without an approver key
     audit_stdout: bool = False
-    agent_model_ids: dict[str, str] = field(default_factory=dict)  # optional per-agent model id (INCIDENT_MODEL_ID_<AGENT>)
-    prompt_cache: bool = False  # Bedrock prompt caching (INCIDENT_PROMPT_CACHE=1)
     price_input_per_mtok: float = 1.0  # USD per million tokens, only used for the cost estimate in the audit log
     price_output_per_mtok: float = 5.0
     release_id: str = "local"  # set by scripts/deploy.sh (INCIDENT_RELEASE_ID); names the artifact in S3, used for rollback
     git_sha: str = "unknown"  # INCIDENT_GIT_SHA
-    approver_key_secret_id: str | None = None  # Secrets Manager secret holding the approver key (INCIDENT_APPROVER_KEY_SECRET_ID)
 
     @classmethod
     def from_env(cls, secret_loader: Callable[[str], str] = load_secret) -> Settings:
@@ -95,8 +92,6 @@ class Settings:
             execution_timeout_s=float(os.environ.get("INCIDENT_EXECUTION_TIMEOUT_S", Limits.execution_timeout_s)),
             max_total_tokens=int(os.environ.get("INCIDENT_MAX_TOTAL_TOKENS", Limits.max_total_tokens)),
         )
-        prefix = "INCIDENT_MODEL_ID_"
-        agent_models = {k[len(prefix) :].lower(): v for k, v in os.environ.items() if k.startswith(prefix) and v}
         return cls(
             limits=limits,
             bedrock_max_attempts=int(os.environ.get("INCIDENT_BEDROCK_MAX_ATTEMPTS", cls.bedrock_max_attempts)),
@@ -105,13 +100,10 @@ class Settings:
             region=os.environ.get("INCIDENT_REGION"),
             approvers=approvers,
             approver_key=approver_key,
-            approver_key_secret_id=secret_id,
             release_id=os.environ.get("INCIDENT_RELEASE_ID", cls.release_id),
             git_sha=os.environ.get("INCIDENT_GIT_SHA", cls.git_sha),
             require_signed_approvals=os.environ.get("INCIDENT_REQUIRE_SIGNED_APPROVALS", "") == "1",
             audit_stdout=os.environ.get("INCIDENT_AUDIT_STDOUT", "") == "1",
-            agent_model_ids=agent_models,
-            prompt_cache=os.environ.get("INCIDENT_PROMPT_CACHE", "") == "1",
             price_input_per_mtok=float(os.environ.get("INCIDENT_PRICE_INPUT_PER_MTOK", cls.price_input_per_mtok)),
             price_output_per_mtok=float(os.environ.get("INCIDENT_PRICE_OUTPUT_PER_MTOK", cls.price_output_per_mtok)),
         )
