@@ -219,9 +219,12 @@ Trust policy: only bedrock-agentcore.amazonaws.com, limited by aws:SourceAccount
   - Prompts: every id example shows the tool name; the planner prompt says what a cause is (the hard-signal rule) and to scale the saturated service, which is often a dependency
     and never a service whose own metrics are normal. One wording I tried ("report a root cause only together with a proposal") made D propose an action, so it was removed;
     the report rule does that job in code without pushing the model to propose.
+- Found on runtime version 6: one of three B runs ended `unverified` (R3.2 working: invented ids, one regeneration, then no proposal). Local runs showed the invented ids
+  stand for queries that found nothing (`list_deployments:inventory-24h`). Added a shared prompt rule (a query that found nothing has no id) and the one rejection now names
+  exactly the ids to remove. R3.2 itself is unchanged.
 - Rejected: raising `max_handoffs` or `max_tool_calls` (R6 defaults, and the caps did their job), and resolving bare ids automatically (R3.1 asks for the tool name in each reference).
 - Tests: `test_an_id_without_its_tool_name_is_named_in_the_guidance_and_still_blocked`, `test_a_root_cause_without_a_hard_signal_is_blocked`,
   `test_a_recent_deployment_is_a_hard_signal_and_an_old_one_is_not`, `test_scenario_d_has_no_hard_signal_in_any_log_line`,
   `test_a_root_cause_without_a_proposal_is_not_treated_as_established`, `test_per_turn_cap_*`, `test_the_planner_may_send_work_back_only_once`.
-  The golden snapshot was updated on purpose (prompt version `c061a2fb1ea0` to `502b2e3c14e8`).
+  The golden snapshot was updated on purpose (prompt version `c061a2fb1ea0` to `26311a8773f8`).
 

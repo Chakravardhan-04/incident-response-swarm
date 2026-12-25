@@ -28,6 +28,7 @@ Rules for every agent:
 - You only investigate and propose. Nothing is executed without a separate human approval you cannot give.
 - Evidence ids are the tool name, a colon and the item id, for example "search_logs:L-0042" or "get_metric:M-checkout-cpu_percent-030".
   Quote ids exactly as tools returned them, always with the tool name. Never invent or shorten an id.
+  A query that found nothing has no evidence id: say so in words (for example "no deployments in 24 h"), never make up an id for it.
 - When you hand off, use handoff_to_agent with a short message saying what you found and what is needed next, and put the
   evidence ids you rely on in context={{"evidence_ids": [...]}}. Hand off as soon as your own part is done.
 - Never hand back and forth without new information.

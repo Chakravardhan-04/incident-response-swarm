@@ -103,7 +103,8 @@ class ReportCollector:
             return SubmitResult(
                 accepted=False,
                 message=f"rejected: these evidence ids were never returned by a tool in this investigation: {unresolved}. "
-                "Resubmit citing only ids you received.",
+                "Remove exactly these ids and submit again, citing only ids a tool printed. A query that found nothing has no id; "
+                "this is the last chance before the report is marked unverified.",
             )
 
         if unresolved:
