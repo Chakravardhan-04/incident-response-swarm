@@ -55,7 +55,8 @@ package:  ## Build build/ir_swarm.zip for AgentCore (arm64, Python 3.12), see do
 	@ls -l build/ir_swarm.zip
 
 deploy:  ## Deploy or update on AWS AgentCore (about 10 min), log in evidence/deploy-run.txt
-	bash scripts/deploy.sh 2>&1 | tee evidence/deploy-run.txt
+	# The log is written outside the repo first: writing it into evidence/ before the script runs would mark the tree dirty (risk R9).
+	bash scripts/deploy.sh 2>&1 | tee /tmp/ir_swarm_deploy_run.txt; cp /tmp/ir_swarm_deploy_run.txt evidence/deploy-run.txt
 
 destroy:  ## Delete every AWS resource of the project, log in evidence/teardown-log.txt
 	bash scripts/teardown.sh 2>&1 | tee evidence/teardown-log.txt
