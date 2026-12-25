@@ -4,15 +4,18 @@ from __future__ import annotations
 
 from strands.vended_plugins.steering import Guide, Proceed
 
+from incident_swarm.config import Settings
 from incident_swarm.evidence import EvidenceRegistry
+from incident_swarm.scenario import load_scenario
 from incident_swarm.steering import PlannerSteering
+from incident_swarm.telemetry_tools import TelemetryService
 
 from conftest import call, final, first_log_id, handoff, investigate, make_service, report_payload, run, say
 
 
 def reg() -> EvidenceRegistry:
     r = EvidenceRegistry()
-    r.add("search_logs", "checkout", "L-1", "e")
+    r.add("search_logs", "checkout", "L-1", "ERROR e", signal=True)
     r.add("get_metric", "checkout", "M-1", "m")
     r.add("list_deployments", "checkout", "D-1", "d")
     r.add("get_topology", "checkout", "checkout", "t")
@@ -49,9 +52,36 @@ async def test_unresolved_ids_do_not_count_as_support():
     assert isinstance(action, Guide)
 
 
+async def test_an_id_without_its_tool_name_is_named_in_the_guidance_and_still_blocked():
+    action = await steer(PlannerSteering(reg()), tool_use(evidence_ids=["search_logs:L-1", "M-1"]))
+    assert isinstance(action, Guide) and "['M-1']" in action.reason and "tool name before the colon" in action.reason
+
+
 async def test_two_sources_proceed():
     action = await steer(PlannerSteering(reg()), tool_use(evidence_ids=["search_logs:L-1", "get_metric:M-1"]))
     assert isinstance(action, Proceed)
+
+
+async def test_a_root_cause_without_a_hard_signal_is_blocked():
+    r = reg()
+    r.add("search_logs", "checkout", "L-2", "WARN slow")
+    action = await steer(PlannerSteering(r), tool_use(evidence_ids=["search_logs:L-2", "get_metric:M-1"]))
+    assert isinstance(action, Guide) and "ERROR log line or a deployment" in action.reason and "root_cause=null" in action.reason
+
+
+def test_a_recent_deployment_is_a_hard_signal_and_an_old_one_is_not():
+    for name, dep, expected in (("A_bad_deployment", "D-A04", True), ("D_no_clear_cause", "D-D01", False)):
+        r = EvidenceRegistry()
+        TelemetryService(load_scenario(Settings().scenarios_dir, name), r, Settings().bounds).list_deployments("checkout", 168)
+        assert r.get(f"list_deployments:{dep}").signal is expected
+
+
+def test_scenario_d_has_no_hard_signal_in_any_log_line():
+    r = EvidenceRegistry()
+    tools = TelemetryService(load_scenario(Settings().scenarios_dir, "D_no_clear_cause"), r, Settings().bounds)
+    for service in ("checkout", "inventory", "payments", "api-gateway"):
+        tools.search_logs(service, "", 1440)
+    assert len(r) > 0 and not r.has_signal(r.ids())
 
 
 async def test_no_root_cause_needs_no_support():

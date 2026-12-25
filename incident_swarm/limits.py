@@ -1,4 +1,4 @@
-"""Hooks that enforce the caps the Swarm does not (R6): tool calls per request, node time."""
+"""Hooks that enforce the caps the Swarm does not (R6): tool calls per request and per agent turn, tokens, node time."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from typing import Any
 from strands.hooks import (
     AfterInvocationEvent,
     AfterNodeCallEvent,
+    BeforeInvocationEvent,
     BeforeModelCallEvent,
     BeforeNodeCallEvent,
     BeforeToolCallEvent,
@@ -16,8 +17,10 @@ from strands.hooks import (
 )
 
 from .context import IncidentContext
+from .telemetry_tools import TELEMETRY_TOOLS
 
 TOKEN_LIMIT = "max_total_tokens"
+PLANNER = "remediation_planner"
 
 
 class TokenBudgetHook(HookProvider):
@@ -66,19 +69,56 @@ class TokenBudgetHook(HookProvider):
 
 
 class ToolLimitHook(HookProvider):
-    """Cancel every tool call beyond the cap. Handoffs are capped by the Swarm's max_handoffs."""
+    """Cancel tool calls beyond the caps. Handoffs are capped by the Swarm's max_handoffs.
+
+    Per turn: an agent may make `max_tool_calls_per_turn` telemetry calls in one turn; further calls in that turn are cancelled
+    (they run nothing and do not use the request budget) and the agent is told to hand off. The request itself goes on.
+    Per request: every other tool call counts toward `max_tool_calls`; beyond it the investigation stops (`max_tool_calls`).
+    Planner: it may hand work back to a specialist `max_planner_handoffs` times; a further handoff is cancelled and the planner is
+    told to submit with what it has (or root_cause=null). This keeps the run inside max_handoffs.
+    """
 
     def __init__(self, ctx: IncidentContext) -> None:
         self._ctx = ctx
+        self._turn_calls: dict[str, int] = {}
+        self._planner_handoffs = 0
 
     def register_hooks(self, registry: HookRegistry, **kwargs: Any) -> None:
+        registry.add_callback(BeforeInvocationEvent, self._new_turn)
         registry.add_callback(BeforeToolCallEvent, self._before_tool)
 
+    def _new_turn(self, event: BeforeInvocationEvent) -> None:
+        with self._ctx.lock:
+            self._turn_calls[getattr(event.agent, "name", "unknown")] = 0
+
+    def _over_turn_cap(self, agent: str) -> bool:
+        per_turn = self._ctx.settings.limits.max_tool_calls_per_turn
+        with self._ctx.lock:
+            used = self._turn_calls.get(agent, 0)
+            if per_turn and used >= per_turn:
+                return True
+            self._turn_calls[agent] = used + 1
+            return False
+
     def _before_tool(self, event: BeforeToolCallEvent) -> None:
-        if event.tool_use["name"] == "handoff_to_agent":
+        name = event.tool_use["name"]
+        if name == "handoff_to_agent":
+            if getattr(event.agent, "name", "") == PLANNER:
+                with self._ctx.lock:
+                    self._planner_handoffs += 1
+                    over = self._planner_handoffs > self._ctx.settings.limits.max_planner_handoffs
+                if over:
+                    event.cancel_tool = (
+                        "You already sent the investigation back to a specialist. Do not hand off again: call submit_report now "
+                        "with the evidence you have, or with root_cause=null and no proposal if the cause is not established."
+                    )
             return
         if self._ctx.limit_hit == TOKEN_LIMIT:
             event.cancel_tool = "Token budget reached. Stop investigating and finish."
+            return
+        if name in TELEMETRY_TOOLS and self._over_turn_cap(getattr(event.agent, "name", "unknown")):
+            per_turn = self._ctx.settings.limits.max_tool_calls_per_turn
+            event.cancel_tool = f"Only {per_turn} tool calls per turn. Call no more tools now: hand off with what you found."
             return
         cap = self._ctx.settings.limits.max_tool_calls
         with self._ctx.lock:

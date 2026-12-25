@@ -39,7 +39,7 @@ Format: decision, options considered, choice, consequence. Requirement ids refer
   Swap point: implement `ProposalStore` against a persistent store.
 
 ## D5. Which tool calls count toward the 20-call cap
-- Every tool call except `handoff_to_agent` counts, including `submit_report`. Handoffs have their own cap (8). This also bounds
+- Every tool call except `handoff_to_agent` counts, including `submit_report`. Handoffs have their own cap (8). Since D29, telemetry calls beyond 4 in one agent turn are cancelled before they run and do not count. This also bounds
   steering retry loops on `submit_report`. Calls over the cap are cancelled, `limit_reached` fires once, and no further node starts.
 
 ## D6. Handoff cap vs iteration cap
@@ -199,3 +199,29 @@ Trust policy: only bedrock-agentcore.amazonaws.com, limited by aws:SourceAccount
 - Candidate: triage (read the alarm, pick the first specialist). Not replaced, because the assignment asks for model-chosen handoffs and triage used 9.6 % of tokens. The specialists need the model:
   log and metric reading is open-ended, and a rule would hard-code the four scenarios.
 - Revisit when triage cost or latency matters: a lookup from alarm type to first specialist, with the model only as the fallback for unknown alarms.
+
+## D29. Scenarios B and D made reliable: three code rules and a prompt fix (2026-12-25)
+- Found on runtime version 5 (same prompts as the 4/4 run): B passed 1 of 3 live runs, D 2 of 3. Live reproduction with the steering decisions printed showed four causes:
+  1. The planner cited metric ids without the tool name (`M-inventory-cpu_percent-024` instead of `get_metric:M-...`). Steering counts only ids that tools returned,
+     saw one source, and told the planner to gather more evidence. The planner sent specialists out again until `max_handoffs` or `max_tool_calls` fired.
+  2. The prompt rule "at most 4 tool calls per turn" was only a hint. The metrics analyst made 8 to 12 calls per turn, which used up the 20-call budget.
+  3. The prompt rule "hand off ONCE" for the planner was also only a hint. The planner handed off up to three times.
+  4. In D the planner could name a cause from warnings and normal metrics, because two sources (logs, metrics) were enough for steering.
+- Changes, each one a stricter rule, none looser:
+  - Steering's guidance names the cited ids that no tool returned and shows the full `tool:id` form, so the planner fixes ids instead of re-collecting evidence. The two-source rule is unchanged.
+  - Hard-signal rule (steering): a root cause must cite at least one ERROR log line or a deployment from the 24 hours before the alarm. The tool marks this when it returns the
+    item (`Evidence.signal`), so the model cannot claim it. D's data has neither, so D can never report a cause or a proposal. A, B and C each have ERROR lines.
+  - Report rule (`report.py`): a root cause without a proposal is accepted as `incomplete`, with the root cause cleared and a note. This only ever downgrades a report.
+  - Per-turn cap (`ToolLimitHook`): an agent may make `max_tool_calls_per_turn` (4) telemetry calls in one turn. Further calls in that turn are cancelled, run nothing,
+    do not use the 20-call budget, and the agent is told to hand off. The investigation goes on.
+  - Planner handoff cap (`ToolLimitHook`): the planner may hand work back `max_planner_handoffs` (1) time. A second handoff is cancelled and the planner is told to submit now
+    (with the evidence it has, or `root_cause=null`). A full pass then needs at most 6 or 7 nodes, below the 8-handoff cap.
+  - Prompts: every id example shows the tool name; the planner prompt says what a cause is (the hard-signal rule) and to scale the saturated service, which is often a dependency
+    and never a service whose own metrics are normal. One wording I tried ("report a root cause only together with a proposal") made D propose an action, so it was removed;
+    the report rule does that job in code without pushing the model to propose.
+- Rejected: raising `max_handoffs` or `max_tool_calls` (R6 defaults, and the caps did their job), and resolving bare ids automatically (R3.1 asks for the tool name in each reference).
+- Tests: `test_an_id_without_its_tool_name_is_named_in_the_guidance_and_still_blocked`, `test_a_root_cause_without_a_hard_signal_is_blocked`,
+  `test_a_recent_deployment_is_a_hard_signal_and_an_old_one_is_not`, `test_scenario_d_has_no_hard_signal_in_any_log_line`,
+  `test_a_root_cause_without_a_proposal_is_not_treated_as_established`, `test_per_turn_cap_*`, `test_the_planner_may_send_work_back_only_once`.
+  The golden snapshot was updated on purpose (prompt version `c061a2fb1ea0` to `502b2e3c14e8`).
+

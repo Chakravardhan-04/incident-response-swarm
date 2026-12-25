@@ -33,7 +33,8 @@ class Limits:
     execution_timeout_s: float = 90.0
     node_timeout_s: float = 30.0
     max_tool_calls: int = 20
-    tool_calls_per_turn_hint: int = 4  # prompt guidance for one agent turn; the enforced cap is max_tool_calls
+    max_tool_calls_per_turn: int = 4  # telemetry tool calls one agent may make in one turn (enforced by ToolLimitHook)
+    max_planner_handoffs: int = 1  # times the planner may send work back to a specialist (enforced by ToolLimitHook)
     max_description_chars: int = 8000
     handoff_reason_chars: int = 200  # handoff reason length streamed to callers (the audit log keeps only its length)
     max_total_tokens: int = 150_000  # per request, all agents together; the worst measured run used about 116k (docs/cost-estimate.md)

@@ -1,11 +1,11 @@
 {
   "model_id": "in.anthropic.claude-haiku-4-5-20251001-v1:0",
-  "prompt_version": "c061a2fb1ea0",
+  "prompt_version": "502b2e3c14e8",
   "prompts": {
-    "deployment_reviewer": "edf42203a539fea2",
-    "log_analyst": "ebfff74c88edbeb9",
-    "metrics_analyst": "e970b9a535477392",
-    "remediation_planner": "0f24483b935fb874",
-    "triage": "f59bdf6c6ded78c8"
+    "deployment_reviewer": "f60af7122068efef",
+    "log_analyst": "1d20a1f116b502e6",
+    "metrics_analyst": "871738bae085c95e",
+    "remediation_planner": "c91f13525abf3452",
+    "triage": "381ddb40dbdd1288"
   }
 }

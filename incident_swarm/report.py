@@ -120,11 +120,20 @@ class ReportCollector:
             self.report = Report(**sub.model_dump(), status="incomplete", notes=["no root cause established"])
             return SubmitResult(accepted=True, message="report accepted as incomplete", report=self.report)
 
-        if sub.proposal is not None:
-            try:
-                self._validate(sub.proposal)
-            except ValueError as exc:
-                return SubmitResult(accepted=False, message=f"proposal rejected: {exc}")
+        if sub.proposal is None:
+            # A cause the planner would not act on is not treated as established (scenario D). This only ever downgrades a report.
+            self.report = Report(
+                **sub.model_dump(exclude={"root_cause"}),
+                root_cause=None,
+                status="incomplete",
+                notes=["no action was proposed, so the candidate cause is not treated as established (see hypotheses)"],
+            )
+            return SubmitResult(accepted=True, message="report accepted as incomplete: a root cause needs a proposal", report=self.report)
+
+        try:
+            self._validate(sub.proposal)
+        except ValueError as exc:
+            return SubmitResult(accepted=False, message=f"proposal rejected: {exc}")
 
         self.report = Report(**sub.model_dump(), status="complete")
         return SubmitResult(accepted=True, message="report accepted", report=self.report)

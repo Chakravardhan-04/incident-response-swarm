@@ -62,7 +62,7 @@ async def test_node_timeout(tmp_path):
 async def test_tool_call_cap_cancels_calls_beyond_the_limit(tmp_path):
     spam = [call("search_logs", service="checkout", query="", minutes=5)] * 25
     scripts = {"triage": [handoff("log_analyst"), say()], "log_analyst": [*spam, say()]}
-    service = make_service(tmp_path, scripts)
+    service = make_service(tmp_path, scripts, max_tool_calls_per_turn=0)  # 0 turns the per-turn cap off, to test the request cap alone
     events = await run(service, investigate("A_bad_deployment", "checkout"))
     end = final(events)
     assert end["status"] == "incomplete" and end["limit"] == "max_tool_calls"
@@ -70,6 +70,43 @@ async def test_tool_call_cap_cancels_calls_beyond_the_limit(tmp_path):
     assert len(calls) == 25
     assert sum(not r["cancelled"] for r in calls) == 20
     assert sum(r["cancelled"] for r in calls) == 5
+
+
+async def test_per_turn_cap_cancels_extra_calls_without_using_the_request_budget(tmp_path):
+    batch = [call("search_logs", service="checkout", query="", minutes=5)] * 7
+    scripts = {"triage": [handoff("log_analyst"), say()], "log_analyst": [*batch, say()]}
+    service = make_service(tmp_path, scripts)
+    end = final(await run(service, investigate("A_bad_deployment", "checkout")))
+    calls = [r for r in service.audit.read() if r["type"] == "tool_call" and r["agent"] == "log_analyst"]
+    assert [r["cancelled"] for r in calls] == [False] * 4 + [True] * 3
+    assert end["limit"] is None  # the per-turn cap tells the agent to hand off; it does not stop the investigation
+    assert end["status"] == "incomplete"  # this script never reaches the planner
+
+
+async def test_per_turn_cap_starts_again_on_the_next_turn(tmp_path):
+    four = [call("search_logs", service="checkout", query="", minutes=5)] * 4
+    scripts = {
+        "triage": [handoff("log_analyst"), say()],
+        "log_analyst": [*four, handoff("metrics_analyst"), say(), *four, say()],
+        "metrics_analyst": [handoff("log_analyst"), say()],
+    }
+    service = make_service(tmp_path, scripts)
+    await run(service, investigate("A_bad_deployment", "checkout"))
+    calls = [r for r in service.audit.read() if r["type"] == "tool_call" and r["agent"] == "log_analyst"]
+    assert len(calls) == 8 and not any(r["cancelled"] for r in calls)
+
+
+async def test_the_planner_may_send_work_back_only_once(tmp_path):
+    scripts = {
+        "triage": [handoff("remediation_planner"), say()],
+        "remediation_planner": [handoff("log_analyst", "need logs"), say(), handoff("metrics_analyst", "need more"), say("stopped")],
+        "log_analyst": [handoff("remediation_planner"), say()],
+    }
+    service = make_service(tmp_path, scripts)
+    end = final(await run(service, investigate("A_bad_deployment", "checkout")))
+    planner = [r for r in service.audit.read() if r["type"] == "handoff" and r["from_agent"] == "remediation_planner"]
+    assert [r["cancelled"] for r in planner] == [False, True]
+    assert end["path"] == ["triage", "remediation_planner", "log_analyst", "remediation_planner"]
 
 
 async def test_limit_hit_means_no_proposal_is_stored(tmp_path):
