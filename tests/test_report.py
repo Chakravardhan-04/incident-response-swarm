@@ -22,8 +22,16 @@ def collector(reg=None, validate=lambda spec: None) -> ReportCollector:
 
 def test_valid_report_is_complete():
     c = collector()
-    res = c.submit(report_payload(evidence_ids=["search_logs:L-1", "list_deployments:D-1"])["report"])
+    proposal = {"action": "rollback_deployment", "target": "D-1", "parameters": {}, "evidence_ids": ["list_deployments:D-1"], "risk": "low"}
+    res = c.submit(report_payload(evidence_ids=["search_logs:L-1", "list_deployments:D-1"], proposal=proposal)["report"])
     assert res.accepted and c.report.status == "complete" and c.report.unresolved_refs == []
+
+
+def test_a_root_cause_without_a_proposal_is_not_treated_as_established():
+    c = collector()
+    res = c.submit(report_payload(root_cause="probably inventory", evidence_ids=["search_logs:L-1", "list_deployments:D-1"])["report"])
+    assert res.accepted and c.report.status == "incomplete" and c.report.root_cause is None and c.report.proposal is None
+    assert "not treated as established" in c.report.notes[0]
 
 
 def test_unresolved_reference_is_rejected_once_then_flagged_unverified():

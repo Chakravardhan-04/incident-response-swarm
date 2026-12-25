@@ -7,8 +7,8 @@
 #
 # Needs: aws CLI v2, uv, zip, python3, make, git, and scripts/aws.env (copy scripts/aws.env.example) for the profile and account.
 # The shell's AWS_PROFILE is ignored on purpose so this can never deploy into another account.
-# Optional shell variables: INCIDENT_MODEL_ID (the model pin), INCIDENT_MODEL_ID_<AGENT> (cheaper model for one agent),
-# INCIDENT_PROMPT_CACHE=1, INCIDENT_MAX_TOTAL_TOKENS, IR_ALERT_EMAIL (subscribe this address to the alarm topic).
+# Optional shell variables: INCIDENT_MODEL_ID (overrides the model pin below), INCIDENT_MAX_TOTAL_TOKENS,
+# IR_ALERT_EMAIL (subscribe this address to the alarm topic).
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=scripts/aws_env.sh
@@ -23,6 +23,8 @@ BUCKET=ir-swarm-artifacts-$ACCOUNT
 KEY_FILE="${IR_APPROVER_KEY_FILE:-$HOME/.ir_swarm_approver_key}"
 SECRET_NAME=IR_Swarm/approver-key
 TOPIC=IR_Swarm_Alerts
+# The model pin. This is a deploy-time default only: the runtime code has no default and refuses to start without INCIDENT_MODEL_ID.
+# tests/golden/release.json records this value, so changing it fails `make test` until `make golden-update` is run on purpose.
 MODEL_ID="${INCIDENT_MODEL_ID:-in.anthropic.claude-haiku-4-5-20251001-v1:0}"
 ROLLBACK_TO="${IR_ROLLBACK_TO:-}"
 LOG_RETENTION_DAYS="${IR_LOG_RETENTION_DAYS:-30}"
@@ -88,13 +90,15 @@ env = {
     "INCIDENT_REQUIRE_SIGNED_APPROVALS": "1",
     "INCIDENT_RELEASE_ID": os.environ["RELEASE_ID"], "INCIDENT_GIT_SHA": os.environ["GIT_SHA"],
     "INCIDENT_AUDIT_STDOUT": "1", "INCIDENT_AUDIT_PATH": "/tmp/audit.jsonl", "INCIDENT_BEDROCK_MAX_ATTEMPTS": "8",
+    # Deliberate deviation from the R6 defaults (30 s per node, 90 s per run): the Bedrock quota is 10 requests a minute, and a call that
+    # backs off after a 429 must not be cut off (decisions D11, D12). The code defaults stay at the R6 values.
     "INCIDENT_NODE_TIMEOUT_S": "120", "INCIDENT_EXECUTION_TIMEOUT_S": "600",
     "AGENT_OBSERVABILITY_ENABLED": "true", "OTEL_PYTHON_DISTRO": "aws_distro", "OTEL_PYTHON_CONFIGURATOR": "aws_configurator",
     "OTEL_SERVICE_NAME": "IR_Swarm_incident", "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf", "OTEL_TRACES_EXPORTER": "otlp",
     "OTEL_LOGS_EXPORTER": "none",
 }
 for key, value in os.environ.items():  # optional pass-through from the shell
-    if (key.startswith("INCIDENT_MODEL_ID_") or key in ("INCIDENT_PROMPT_CACHE", "INCIDENT_MAX_TOTAL_TOKENS")) and value:
+    if key == "INCIDENT_MAX_TOTAL_TOKENS" and value:
         env[key] = value
 print(json.dumps(env))
 EOF
@@ -107,12 +111,12 @@ cat > "$TMP/trust.json" <<EOF
 {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"bedrock-agentcore.amazonaws.com"},"Action":"sts:AssumeRole",
  "Condition":{"StringEquals":{"aws:SourceAccount":"$ACCOUNT"},"ArnLike":{"aws:SourceArn":"arn:aws:bedrock-agentcore:$REGION:$ACCOUNT:*"}}}]}
 EOF
-# The model statement lists exactly the models in the runtime settings (the pin and any per-agent models), nothing broader.
+# The model statement lists exactly the model in the runtime settings, nothing broader.
 ENV_JSON="$TMP/env.json" REGION="$REGION" ACCOUNT="$ACCOUNT" SECRET_NAME="$SECRET_NAME" python3 - > "$TMP/policy.json" <<'EOF'
 import json, os
 env = json.load(open(os.environ["ENV_JSON"]))
 region, account = os.environ["REGION"], os.environ["ACCOUNT"]
-ids = sorted({v for k, v in env.items() if k == "INCIDENT_MODEL_ID" or k.startswith("INCIDENT_MODEL_ID_")})
+ids = [env["INCIDENT_MODEL_ID"]]
 resources = []
 for mid in ids:
     head, _, rest = mid.partition(".")
@@ -238,7 +242,7 @@ import json, os, datetime
 env = json.load(open(os.environ["ENV_JSON"]))
 print(json.dumps({
     "release_id": os.environ["RELEASE_ID"], "git_sha": os.environ["GIT_SHA"], "prompt_version": os.environ["PROMPT_VERSION"],
-    "model_id": env["INCIDENT_MODEL_ID"], "agent_models": {k: v for k, v in env.items() if k.startswith("INCIDENT_MODEL_ID_")},
+    "model_id": env["INCIDENT_MODEL_ID"],
     "zip_sha256": os.environ["ZIP_SHA"], "runtime_version": os.environ["VERSION"],
     "created_at": datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds"),
 }, indent=2))

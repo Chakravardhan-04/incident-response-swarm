@@ -1,0 +1,36 @@
+{
+  "runtime": "arn:aws:bedrock-agentcore:ap-south-1:705229834629:runtime/IR_Swarm_incident-W34KTB30Aw",
+  "results": [
+    {
+      "scenario": "B_resource_exhaustion",
+      "pass": false,
+      "problems": [
+        "status 'incomplete', expected 'complete' (limit: max_tool_calls)",
+        "action None, expected 'scale_service'",
+        "target None, expected 'inventory'"
+      ],
+      "warnings": [],
+      "status": "incomplete",
+      "limit": "max_tool_calls",
+      "path": [
+        "triage",
+        "metrics_analyst",
+        "remediation_planner",
+        "log_analyst",
+        "remediation_planner",
+        "metrics_analyst",
+        "remediation_planner",
+        "metrics_analyst"
+      ],
+      "total_tokens": 96435,
+      "est_cost_usd": 0.141443,
+      "seconds": 115.5,
+      "release": {
+        "release_id": "c618338d7044-20261225T154519Z",
+        "git_sha": "c618338d7044",
+        "model_id": "in.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_version": "c061a2fb1ea0"
+      }
+    }
+  ]
+}

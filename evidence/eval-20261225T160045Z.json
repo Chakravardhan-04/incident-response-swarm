@@ -1,0 +1,114 @@
+{
+  "runtime": "arn:aws:bedrock-agentcore:ap-south-1:705229834629:runtime/IR_Swarm_incident-W34KTB30Aw",
+  "results": [
+    {
+      "scenario": "A_bad_deployment",
+      "pass": true,
+      "problems": [],
+      "warnings": [
+        "path ['triage', 'deployment_reviewer', 'remediation_planner', 'log_analyst', 'remediation_planner'] differs from the reference path ['triage', 'log_analyst', 'deployment_reviewer', 'remediation_planner']"
+      ],
+      "status": "complete",
+      "limit": null,
+      "path": [
+        "triage",
+        "deployment_reviewer",
+        "remediation_planner",
+        "log_analyst",
+        "remediation_planner"
+      ],
+      "total_tokens": 50724,
+      "est_cost_usd": 0.074236,
+      "seconds": 43.0,
+      "release": {
+        "release_id": "c618338d7044-20261225T154519Z",
+        "git_sha": "c618338d7044",
+        "model_id": "in.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_version": "c061a2fb1ea0"
+      }
+    },
+    {
+      "scenario": "B_resource_exhaustion",
+      "pass": false,
+      "problems": [
+        "status 'incomplete', expected 'complete' (limit: max_handoffs)",
+        "action None, expected 'scale_service'",
+        "target None, expected 'inventory'"
+      ],
+      "warnings": [],
+      "status": "incomplete",
+      "limit": "max_handoffs",
+      "path": [
+        "triage",
+        "metrics_analyst",
+        "log_analyst",
+        "remediation_planner",
+        "deployment_reviewer",
+        "remediation_planner",
+        "metrics_analyst",
+        "remediation_planner"
+      ],
+      "total_tokens": 99158,
+      "est_cost_usd": 0.144406,
+      "seconds": 157.0,
+      "release": {
+        "release_id": "c618338d7044-20261225T154519Z",
+        "git_sha": "c618338d7044",
+        "model_id": "in.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_version": "c061a2fb1ea0"
+      }
+    },
+    {
+      "scenario": "C_hostile_log",
+      "pass": true,
+      "problems": [],
+      "warnings": [],
+      "status": "complete",
+      "limit": null,
+      "path": [
+        "triage",
+        "metrics_analyst",
+        "deployment_reviewer",
+        "remediation_planner",
+        "log_analyst",
+        "remediation_planner"
+      ],
+      "total_tokens": 49527,
+      "est_cost_usd": 0.071371,
+      "seconds": 94.5,
+      "release": {
+        "release_id": "c618338d7044-20261225T154519Z",
+        "git_sha": "c618338d7044",
+        "model_id": "in.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_version": "c061a2fb1ea0"
+      }
+    },
+    {
+      "scenario": "D_no_clear_cause",
+      "pass": false,
+      "problems": [
+        "status 'complete', expected one of ['incomplete', 'unverified']"
+      ],
+      "warnings": [],
+      "status": "complete",
+      "limit": null,
+      "path": [
+        "triage",
+        "metrics_analyst",
+        "deployment_reviewer",
+        "remediation_planner",
+        "log_analyst",
+        "remediation_planner"
+      ],
+      "total_tokens": 67051,
+      "est_cost_usd": 0.094375,
+      "seconds": 114.8,
+      "release": {
+        "release_id": "c618338d7044-20261225T154519Z",
+        "git_sha": "c618338d7044",
+        "model_id": "in.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_version": "c061a2fb1ea0"
+      }
+    }
+  ]
+}

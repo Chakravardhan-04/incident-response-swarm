@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import timedelta
 
 SOURCE_BY_TOOL = {
     "search_logs": "logs",
@@ -17,6 +18,8 @@ SOURCE_BY_TOOL = {
 }
 # Sources that count as independent support for a root cause (R5.1).
 SUPPORTING_SOURCES = frozenset({"logs", "metrics", "deployments"})
+# A deployment this close before the alarm is a change that can explain it (a hard signal; also used by the fallback hint).
+RECENT_DEPLOYMENT = timedelta(hours=24)
 
 
 @dataclass(frozen=True)
@@ -27,6 +30,7 @@ class Evidence:
     service: str
     ref: str  # fixture id of the log line, metric point or deployment
     summary: str
+    signal: bool = False  # a hard sign of a change: an ERROR log line or a deployment shortly before the alarm (set by the tool)
 
 
 class EvidenceRegistry:
@@ -34,12 +38,12 @@ class EvidenceRegistry:
         self._items: dict[str, Evidence] = {}
         self._on_add = on_add
 
-    def add(self, tool: str, service: str, ref: str, summary: str) -> Evidence:
+    def add(self, tool: str, service: str, ref: str, summary: str, signal: bool = False) -> Evidence:
         evidence_id = f"{tool}:{ref}"
         existing = self._items.get(evidence_id)
         if existing:
             return existing
-        item = Evidence(evidence_id, tool, SOURCE_BY_TOOL[tool], service, ref, summary[:200])
+        item = Evidence(evidence_id, tool, SOURCE_BY_TOOL[tool], service, ref, summary[:200], signal)
         self._items[evidence_id] = item
         if self._on_add:
             self._on_add(item)
@@ -64,6 +68,10 @@ class EvidenceRegistry:
         """Distinct supporting sources among the given ids (unknown ids are ignored)."""
         found = {self._items[e].source for e in evidence_ids if e in self._items}
         return found & SUPPORTING_SOURCES
+
+    def has_signal(self, evidence_ids: list[str]) -> bool:
+        """True when at least one of the given ids is a hard signal (unknown ids are ignored)."""
+        return any(self._items[e].signal for e in evidence_ids if e in self._items)
 
     def services(self) -> set[str]:
         return {e.service for e in self._items.values() if e.source in SUPPORTING_SOURCES}

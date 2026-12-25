@@ -15,7 +15,7 @@ from typing import Any
 from strands import tool
 
 from .config import ToolBounds
-from .evidence import EvidenceRegistry
+from .evidence import RECENT_DEPLOYMENT, EvidenceRegistry
 from .scenario import Scenario, parse_ts
 
 QUERY_RE = re.compile(r"^[A-Za-z0-9 _.:=/\-]*$")
@@ -96,7 +96,8 @@ class TelemetryService:
             notes.append(f"truncated: showing the newest {len(shown)} of {len(matches)} matches")
         rows = []
         for r in shown:
-            ev = self._reg.add("search_logs", service, _sanitise(r["id"], SHORT_FIELD_CHARS), f"{r['level']} {r['message']}")
+            is_error = str(r["level"]).upper() == "ERROR"
+            ev = self._reg.add("search_logs", service, _sanitise(r["id"], SHORT_FIELD_CHARS), f"{r['level']} {r['message']}", is_error)
             rows.append(
                 f"[{ev.evidence_id}] {_sanitise(r['ts'], SHORT_FIELD_CHARS)} {_sanitise(r['level'], SHORT_FIELD_CHARS)} "
                 f"{_sanitise(r['message'], self._b.max_line_chars)}"
@@ -135,7 +136,11 @@ class TelemetryService:
         rows = []
         for d in shown:
             ev = self._reg.add(
-                "list_deployments", service, _sanitise(d["id"], SHORT_FIELD_CHARS), f"deploy {d['version']} at {d['ts']}: {d['note']}"
+                "list_deployments",
+                service,
+                _sanitise(d["id"], SHORT_FIELD_CHARS),
+                f"deploy {d['version']} at {d['ts']}: {d['note']}",
+                self._s.now - RECENT_DEPLOYMENT <= parse_ts(d["ts"]) <= self._s.now,
             )
             rows.append(
                 f"[{ev.evidence_id}] {_sanitise(d['ts'], SHORT_FIELD_CHARS)} version={_sanitise(d['version'], SHORT_FIELD_CHARS)} "

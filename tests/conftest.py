@@ -100,6 +100,7 @@ def script_a() -> dict:
 def script_b() -> dict:
     metric_id = f"get_metric:{last_metric_id('B_resource_exhaustion', 'inventory', 'cpu_percent')}"
     log_id = f"search_logs:{first_log_id('B_resource_exhaustion', 'inventory', 'saturated')}"
+    error_id = f"search_logs:{first_log_id('B_resource_exhaustion', 'inventory', 'timed out')}"  # an ERROR line: the hard signal
     proposal = {
         "action": "scale_service",
         "target": "inventory",
@@ -115,14 +116,14 @@ def script_b() -> dict:
             say(),
         ],
         "log_analyst": [
-            call("search_logs", service="inventory", query="saturated", minutes=60),
-            handoff("remediation_planner", "pool saturated", [metric_id, log_id]),
+            call("search_logs", service="inventory", query="worker", minutes=60),
+            handoff("remediation_planner", "pool saturated, requests time out", [metric_id, log_id, error_id]),
             say(),
         ],
         "remediation_planner": [
             call(
                 "submit_report",
-                **report_payload(root_cause="inventory cpu exhaustion", evidence_ids=[metric_id, log_id], proposal=proposal),
+                **report_payload(root_cause="inventory cpu exhaustion", evidence_ids=[metric_id, log_id, error_id], proposal=proposal),
             ),
             say("submitted"),
         ],

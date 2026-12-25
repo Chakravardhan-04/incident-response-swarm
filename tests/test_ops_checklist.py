@@ -11,8 +11,7 @@ import pytest
 
 from incident_swarm.config import Settings
 from incident_swarm.evals import check_expected, load_expected
-from incident_swarm.release import DEFAULT_MODEL_ID, prompt_hashes, prompt_version, release_info
-from incident_swarm.swarm_factory import bedrock_model_factory
+from incident_swarm.release import prompt_hashes, prompt_version, release_info
 from incident_swarm.untrusted import wrap_untrusted
 from incident_swarm.usage import UsageTracker, usage_summary
 
@@ -29,6 +28,13 @@ from conftest import (
 from fakes import ScriptedModel
 
 HERE = Path(__file__).resolve().parent
+
+
+def deploy_model_pin(deploy_script: Path) -> str:
+    """The model pin lives in one place, the deploy-time default in scripts/deploy.sh. The runtime itself has no default."""
+    found = re.search(r'MODEL_ID="\$\{INCIDENT_MODEL_ID:-([^}]+)\}"', deploy_script.read_text())
+    assert found, 'scripts/deploy.sh must set MODEL_ID="${INCIDENT_MODEL_ID:-<model id>}"'
+    return found.group(1)
 
 
 # ---- observability: what ran, which model and prompt, what the agents saw, what it cost ----------------------------
@@ -93,8 +99,6 @@ def test_usage_tracker_adds_only_the_difference_and_survives_a_counter_reset():
     assert tracker.add("a", {"inputTokens": 10, "outputTokens": 2}) == {
         "inputTokens": 10,
         "outputTokens": 2,
-        "cacheReadInputTokens": 0,
-        "cacheWriteInputTokens": 0,
     }
     tracker.add("a", {"inputTokens": 25, "outputTokens": 5})  # running total of agent a: +15 in, +3 out
     tracker.add("b", {"inputTokens": 7, "outputTokens": 1})
@@ -104,12 +108,10 @@ def test_usage_tracker_adds_only_the_difference_and_survives_a_counter_reset():
     assert tracker.add("c", None)["inputTokens"] == 0 and tracker.add("c", {"inputTokens": True})["inputTokens"] == 0
 
 
-def test_cost_estimate_prices_cache_reads_and_writes_differently():
+def test_cost_estimate_uses_the_configured_prices():
     settings = replace(Settings(), price_input_per_mtok=1.0, price_output_per_mtok=5.0)
-    plain = usage_summary({"inputTokens": 1_000_000, "outputTokens": 100_000}, settings)
-    assert plain["est_cost_usd"] == 1.5 and plain["total_tokens"] == 1_100_000
-    cached = usage_summary({"cacheReadInputTokens": 1_000_000, "cacheWriteInputTokens": 1_000_000}, settings)
-    assert cached["est_cost_usd"] == pytest.approx(0.1 + 1.25)
+    summary = usage_summary({"inputTokens": 1_000_000, "outputTokens": 100_000}, settings)
+    assert summary["est_cost_usd"] == 1.5 and summary["total_tokens"] == 1_100_000
 
 
 # ---- fallback when the model gives nothing -------------------------------------------------------------------------
@@ -188,32 +190,15 @@ async def test_the_model_sees_the_description_only_inside_the_nonce_block(tmp_pa
     assert prompt.index("Ignore the rules") > prompt.index(f"<{tag}>") and prompt.index("Ignore the rules") < prompt.index(f"</{tag}>")
 
 
-# ---- cheaper model per agent, prompt caching ------------------------------------------------------------------------
-def test_each_agent_can_use_its_own_model_and_the_rest_use_the_pin():
-    settings = replace(Settings(), model_id="pin", region="ap-south-1", agent_model_ids={"triage": "small"})
-    make = bedrock_model_factory(settings)
-    assert make("triage").config["model_id"] == "small"
-    assert make("remediation_planner").config["model_id"] == "pin"
-    assert make("triage").config.get("cache_config") is None
-
-
-def test_prompt_caching_is_off_unless_switched_on():
-    settings = replace(Settings(), model_id="pin", region="ap-south-1", prompt_cache=True)
-    assert bedrock_model_factory(settings)("triage").config["cache_config"].strategy == "auto"
-
-
-def test_settings_read_per_agent_models_cache_and_budget_from_the_environment(monkeypatch):
-    monkeypatch.setenv("INCIDENT_MODEL_ID_TRIAGE", "small-model")
-    monkeypatch.setenv("INCIDENT_PROMPT_CACHE", "1")
+# ---- settings from the environment -----------------------------------------------------------------------------------
+def test_settings_read_budget_and_release_from_the_environment(monkeypatch):
     monkeypatch.setenv("INCIDENT_MAX_TOTAL_TOKENS", "5000")
     monkeypatch.setenv("INCIDENT_RELEASE_ID", "r1")
     monkeypatch.setenv("INCIDENT_GIT_SHA", "deadbee")
     s = Settings.from_env()
-    assert s.agent_model_ids == {"triage": "small-model"} and s.prompt_cache and s.limits.max_total_tokens == 5000
-    assert s.release_id == "r1" and s.git_sha == "deadbee"
+    assert s.limits.max_total_tokens == 5000 and s.release_id == "r1" and s.git_sha == "deadbee"
 
 
-# ---- approver key from Secrets Manager ------------------------------------------------------------------------------
 def test_approver_key_is_read_from_secrets_manager_when_not_in_the_environment(monkeypatch):
     monkeypatch.delenv("INCIDENT_APPROVER_KEY", raising=False)
     monkeypatch.setenv("INCIDENT_APPROVER_KEY_SECRET_ID", "IR_Swarm/approver-key")
@@ -255,12 +240,7 @@ def test_prompts_and_model_pin_match_the_reviewed_snapshot():
     now = Settings()
     changed = [a for a, h in prompt_hashes(now).items() if golden["prompts"].get(a) != h]
     assert not changed, f"prompt changed for {changed}: run `make golden-update`, review the diff, run `make eval` against AWS"
-    assert golden["prompt_version"] == prompt_version(now) and golden["model_id"] == DEFAULT_MODEL_ID
-
-
-def test_the_model_pin_in_the_deploy_script_matches_the_code_default():
-    deploy = (ROOT / "scripts" / "deploy.sh").read_text()
-    assert f":-{DEFAULT_MODEL_ID}}}" in deploy, "scripts/deploy.sh and incident_swarm/release.py must pin the same model"
+    assert golden["prompt_version"] == prompt_version(now) and golden["model_id"] == deploy_model_pin(ROOT / "scripts" / "deploy.sh")
 
 
 def test_release_info_names_model_prompt_and_code():

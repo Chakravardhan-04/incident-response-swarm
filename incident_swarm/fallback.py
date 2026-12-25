@@ -7,12 +7,12 @@ evidence id, creates no proposal, and only short fixture fields are copied (no f
 
 from __future__ import annotations
 
-from datetime import timedelta
 from typing import Any
 
+from .evidence import RECENT_DEPLOYMENT
 from .scenario import Scenario, parse_ts
 
-WINDOW = timedelta(hours=24)
+WINDOW = RECENT_DEPLOYMENT
 _FIELD_CHARS = 64
 
 

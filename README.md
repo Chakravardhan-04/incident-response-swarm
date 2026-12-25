@@ -10,7 +10,7 @@ Assignment files: `requirements.md` (what to build), `design.md` (reference desi
 ```bash
 cd P03-incident-response-swarm
 make install     # .venv with the exact versions in uv.lock (needs uv)
-make check       # lint, strict type check, pinned-deps check, 154 offline tests with coverage (97 %), no AWS needed (CI runs the same)
+make check       # lint, strict type check, pinned-deps check, 159 offline tests with coverage (97 %), no AWS needed (CI runs the same)
 make ui          # demo page on http://127.0.0.1:8765 (live on AWS or replay of saved runs)
 cp scripts/aws.env.example scripts/aws.env   # once: your AWS profile and account id (git-ignored)
 make deploy      # create or update everything on AWS (about 10 min)
@@ -24,12 +24,14 @@ AI-ops checklist (observability, security, reliability, cost, ownership) with ev
 ## How it works
 1. `investigate` request: validated, then a fresh case file is created (incident id, evidence registry, counters).
 2. `triage` reads the alarm and hands off. Each agent picks the next one itself; the code fixes no order.
-3. Tools read the scenario files and give every returned item an evidence id, for example `search_logs:L-0042`.
+3. Tools read the scenario files and give every returned item an evidence id, for example `search_logs:L-0042`. An ERROR line, or a deployment in the 24 hours before the alarm, is marked as a hard signal.
 4. `remediation_planner` calls `submit_report`. Code checks the schema, that every cited id was really returned in this run,
-   and that two evidence sources support the cause. Then the proposal is stored as `pending` for 15 minutes.
+   that two evidence sources support the cause, and that at least one cited item is a hard signal. A cause without a proposal is recorded as `incomplete`. Then the proposal is stored as `pending` for 15 minutes.
 5. `approve` request: needs a signed approver token, a pending proposal of the same incident, and passes the action rules again.
    It then simulates the action once and writes the audit log.
-Limits (8 handoffs, 20 tool calls, 150,000 tokens, timeouts, ping-pong) stop a run with `status: incomplete` and the limit name. A run that ends without a report also returns a rule-based lead (`fallback`), never a proposal.
+Limits (8 handoffs, 20 tool calls, 150,000 tokens, timeouts, ping-pong) stop a run with `status: incomplete` and the limit name.
+Two smaller caps redirect an agent without stopping the run: at most 4 telemetry calls per agent turn, and one handoff back from the planner (D29). A run that ends without a report also returns a rule-based lead (`fallback`), never a proposal.
+The code defaults are the R6 values (30 s per node, 90 s per run). The deployed runtime sets 120 s and 600 s in `scripts/deploy.sh` because of the 10 requests a minute model quota (a recorded deviation, `docs/decisions.md` D11 and D12).
 Every request writes audit lines (release, evidence ids, tokens per call, a final summary with cost) that CloudWatch metric filters and alarms read.
 
 ## Folder layout
@@ -37,13 +39,13 @@ Every request writes audit lines (release, evidence ids, tokens per call, a fina
 |---|---|
 | `entrypoint.py` | AgentCore Runtime entrypoint, a thin adapter around `IncidentService` |
 | `pyproject.toml`, `uv.lock`, `requirements.txt` | Dependencies (locked), tool settings (pytest, coverage, ruff, mypy strict); `requirements.txt` is exported from `uv.lock` (`make requirements`, drift checked) and feeds the AgentCore package |
-| `Makefile`, `.github/` | One-command tasks; CI runs `make check` and a security job (secrets, dependencies, static analysis) on every push; `CODEOWNERS`, PR template, Dependabot |
+| `Makefile`, `.github/` | One-command tasks; CI runs `make check` and a security job (secrets, dependencies, static analysis) on every push; `CODEOWNERS`, PR template |
 | `incident_swarm/` | All logic (one module per component, see the map below) |
 | `scenarios/` | Four fake incidents, 6 files each: logs, metrics, deployments, topology, alarm, expected answer |
 | `tests/` | Offline tests with a scripted fake model (`fakes.py`, `conftest.py`); `golden/release.json` is the reviewed prompt and model-pin snapshot |
 | `scripts/` | `make_fixtures.py` (rebuild scenarios), `sign_approval.py` (approver token), `deploy.sh`, `rollback.sh`, `teardown.sh`, `create_budget.sh`, `run_eval.py` (live golden set), `cost_per_outcome.py`, `update_golden.py`; `aws_env.sh` loads `aws.env` (your profile and account id, git-ignored, template `aws.env.example`) |
 | `ui/` | Local demo web page |
-| `docs/` | `decisions.md` (D1-D28), `ai-ops-checklist.md`, `risk-register.md`, `ai-notes.md`, `deploy.md`, `demo-console.md`, `cost-estimate.md` |
+| `docs/` | `decisions.md` (D1-D29), `ai-ops-checklist.md`, `risk-register.md`, `ai-notes.md`, `deploy.md`, `demo-console.md`, `cost-estimate.md` |
 | `evidence/` | Proof from the live runtime: `smoke-test.txt` first, then traces, audit, caps, services, deploy log; raw streams in `v7/`; from 2026-12-23: `smoke-live-*`, `eval-*.json`, `rollback-drill-*` |
 
 ## Requirement coverage
@@ -60,8 +62,8 @@ Every request writes audit lines (release, evidence ids, tokens per call, a fina
 | R4.3 | rollback / scale / restart rules | `proposals.py` | `test_rollback_target_must_come_from_list_deployments`, `test_scale_stays_within_min_and_max`, `test_restart_is_allowed_once_per_service_per_incident` | |
 | R4.4 | expired, used, unknown, other incident rejected | `proposals.py` | `test_expired_proposal_is_rejected`, `test_second_approval_is_rejected_as_used`, `test_unknown_proposal_is_rejected`, `test_proposal_from_another_incident_is_rejected` | `v7/A-approval.txt` |
 | R4.5 | idempotent, audited | `proposals.py`, `audit.py` | `test_concurrent_approvals_execute_exactly_once`, `test_audit_log_records_proposal_and_every_decision` | `audit-deployed.jsonl` |
-| R5.1-5.3 | two sources, target justification, fails closed | `steering.py` | `test_one_source_is_blocked`, `test_target_not_in_evidence_needs_justification`, `test_swarm_fails_closed_when_steering_raises` | |
-| R6 | all limits, named in the result | `limits.py`, `swarm_factory.py`, `service.py` | `tests/test_limits.py` (every cap) | `caps-proof.txt`, `live-limit-max_tool_calls-B-v3.txt` |
+| R5.1-5.3 | two sources, target justification, fails closed; a hard signal for any root cause (D29) | `steering.py` | `test_one_source_is_blocked`, `test_target_not_in_evidence_needs_justification`, `test_swarm_fails_closed_when_steering_raises`, `test_a_root_cause_without_a_hard_signal_is_blocked` | |
+| R6 | all limits, named in the result; per-turn and planner-handoff caps (D29) | `limits.py`, `swarm_factory.py`, `service.py` | `tests/test_limits.py` (every cap) | `caps-proof.txt`, `live-limit-max_tool_calls-B-v3.txt` |
 | R7.1 | streamed events | `events.py`, `audit.py` | `test_stream_contains_expected_event_types_in_order` | `v7/*.txt` |
 | R7.2-7.3 | audit log by hook, no raw telemetry | `audit.py` | `test_every_tool_call_and_handoff_has_an_audit_line`, `test_audit_log_never_contains_raw_telemetry_text`, `test_audit_is_written_without_any_model_cooperation` | `audit-deployed.jsonl` |
 | R8.1 | approver role outside the model (signed token) | `authz.py`, `service.py` | `tests/test_identity.py` | `smoke-test.txt` step 5 |
@@ -83,5 +85,7 @@ Region ap-south-1 (Mumbai). Profile and account id come from `scripts/aws.env` (
 | Observability | CloudWatch Transaction Search, runtime log group (30-day retention), 6 metric filters, 5 alarms, SNS topic `IR_Swarm_Alerts` |
 | Model | `in.anthropic.claude-haiku-4-5-20251001-v1:0` |
 
-Current state (2026-12-23): **deployed**, runtime version 4, release `e1cd6fba2f04-20261223T144121Z` (built from a clean commit), live golden set 4/4
-(`evidence/eval-20261223T050328Z.json`, scenarios C and D re-checked on version 4). Details: `docs/deploy.md`.
+Current state (2026-12-25): **deployed**, runtime version 7, release `74bada0ebad3-20261225T175015Z` (clean commit), prompt version `26311a8773f8`.
+Live golden set on version 7: full run 4/4 (`evidence/eval-20261225T180215Z.json`), plus two more runs each of B and D, all passed: B 3/3, D 3/3
+(`evidence/eval-20261225T180324Z.json` to `evidence/eval-20261225T180745Z.json`). No run hit a limit: at most 7 nodes and 18 tool calls.
+Before the D29 fixes, version 5 passed B 1/3 and D 2/3 (`evidence/eval-20261225T16*.json`). Details: `docs/deploy.md`.

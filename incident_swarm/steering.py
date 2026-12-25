@@ -3,6 +3,8 @@
 R5.1: a root cause must be supported by at least two different evidence sources.
 R5.2: a proposal may only target a service that appears in the evidence, unless the
       planner gives a justification.
+Signal: a root cause must cite at least one hard sign of a change (an ERROR log line or a deployment in the 24 hours before the
+      alarm). Warnings and metrics alone never establish a cause (scenario D: no invented root cause).
 R5.3: fail closed. The stock SteeringHandler swallows exceptions from steer_before_tool
       and lets the call through. We catch every error ourselves and block instead.
 """
@@ -49,11 +51,26 @@ class PlannerSteering(SteeringHandler):
             cited += list(proposal.get("evidence_ids", []))
         sources = self._registry.sources(cited)
         if len(sources) < self._min_sources:
+            unknown = self._registry.unresolved(cited)
+            fix_ids = (
+                f"These cited ids were never returned by a tool, so they count for nothing: {unknown[:5]}. "
+                "Quote each id exactly as the tool printed it, with the tool name before the colon, for example "
+                "get_metric:M-inventory-cpu_percent-030. Fix the ids and submit again before you ask for more evidence. "
+                if unknown
+                else ""
+            )
             return Guide(
                 reason=f"The root cause is supported by {len(sources)} evidence source(s) ({sorted(sources) or 'none'}). "
-                f"At least {self._min_sources} different sources (logs, metrics, deployments) are required. "
-                "Hand off to a specialist to gather the missing kind of evidence, then submit again, "
+                f"At least {self._min_sources} different sources (logs, metrics, deployments) are required. {fix_ids}"
+                "If a kind of evidence is really missing, hand off to the specialist who can get it, then submit again, "
                 "or submit root_cause=null if the cause cannot be established."
+            )
+
+        if not self._registry.has_signal(cited):
+            return Guide(
+                reason="No cited evidence shows a change. A root cause needs at least one ERROR log line or a deployment from the "
+                "24 hours before the alarm; warnings and metrics alone are background noise. Cite the error lines or the recent "
+                "deployment you were given, or, if there are none, submit root_cause=null and no proposal now."
             )
 
         if proposal and not report.get("justification"):
