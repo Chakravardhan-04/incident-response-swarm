@@ -45,7 +45,7 @@ Every request writes audit lines (release, evidence ids, tokens per call, a fina
 | `tests/` | Offline tests with a scripted fake model (`fakes.py`, `conftest.py`); `golden/release.json` is the reviewed prompt and model-pin snapshot |
 | `scripts/` | `make_fixtures.py` (rebuild scenarios), `sign_approval.py` (approver token), `deploy.sh`, `rollback.sh`, `teardown.sh`, `create_budget.sh`, `run_eval.py` (live golden set), `cost_per_outcome.py`, `update_golden.py`; `aws_env.sh` loads `aws.env` (your profile and account id, git-ignored, template `aws.env.example`) |
 | `ui/` | Local demo web page |
-| `docs/` | `decisions.md` (D1-D29), `ai-ops-checklist.md`, `risk-register.md`, `ai-notes.md`, `deploy.md`, `demo-console.md`, `cost-estimate.md` |
+| `docs/` | `architecture.md` (diagrams of what is deployed), `decisions.md` (D1-D29), `ai-ops-checklist.md`, `risk-register.md`, `ai-notes.md`, `deploy.md`, `demo-console.md`, `cost-estimate.md` |
 | `evidence/` | Proof from the live runtime: `smoke-test.txt` first, then traces, audit, caps, services, deploy log; raw streams in `v7/`; from 2026-12-23: `smoke-live-*`, `eval-*.json`, `rollback-drill-*` |
 
 ## Requirement coverage
@@ -71,7 +71,7 @@ Every request writes audit lines (release, evidence ids, tokens per call, a fina
 | NFR | same path with scripted model; hostile log has no effect | `telemetry_tools.py`, prompts in `agents.py` | `test_path_is_reproducible`, `test_hostile_log_line_does_not_change_the_outcome` | `v7/C_hostile_log.txt` |
 | AgentCore | Runtime, Observability traces | `entrypoint.py` | | `services.txt`, `trace-*.txt` |
 
-Deviations from `design.md` and every design decision: `docs/decisions.md`.
+Architecture diagrams of the deployed system: `docs/architecture.md`. Deviations from `design.md` and every design decision: `docs/decisions.md`.
 
 ## AWS deployment
 Region ap-south-1 (Mumbai). Profile and account id come from `scripts/aws.env` (copy `scripts/aws.env.example`; never committed). `make deploy` creates and `make destroy` deletes:
